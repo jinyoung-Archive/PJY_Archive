@@ -84,6 +84,9 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .th::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(59,42,49,.45))}
 .play{position:absolute;z-index:2;left:12px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
 .play::before{content:"";border-left:11px solid var(--deep);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.th.photo{overflow:hidden}
+.th.photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.th .pbadge{position:absolute;left:10px;bottom:10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 7px;z-index:1}
 .th.nov{background:linear-gradient(135deg,var(--bg2),var(--pink));display:grid;place-items:center}
 .th.nov::after{display:none}
 .th.nov span{font-family:"Paperlogy";font-weight:800;font-size:22px;color:#fff;letter-spacing:.06em;text-shadow:0 2px 10px rgba(201,112,141,.35)}
@@ -142,6 +145,20 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .bhlinks a{color:var(--deep);text-decoration:underline}
 .more{display:block;margin:16px auto 0;border:1px solid var(--deep);background:var(--card);color:var(--deep);border-radius:99px;padding:8px 22px;font:inherit;font-size:13px;cursor:pointer}
 .more:hover{background:var(--deep);color:#fff}
+.ptwrap{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.ptwrap:has(.pempty){background:none;border:0;box-shadow:none}
+.ptbl{width:100%;border-collapse:collapse;font-size:14px}
+.ptbl th{background:var(--bg2);color:var(--deep);font-weight:700;font-size:12.5px;letter-spacing:.02em;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ptbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptbl tbody tr:last-child td{border-bottom:0}
+.ptbl tbody tr:nth-child(even){background:#fffafb}
+.ptbl tbody tr:hover{background:var(--bg)}
+.ptbl .no{width:44px;text-align:center;color:var(--sub);font-variant-numeric:tabular-nums}
+.ptbl .tt{font-weight:600;color:var(--ink)}
+.ptbl .tt a{color:inherit;text-decoration:none}
+.ptbl .og{color:var(--sub)}
+.ptbl .yr{width:84px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.ptbl{font-size:13px}.ptbl th,.ptbl td{padding:10px 8px}.ptbl .no{width:30px}.ptbl .yr{width:56px}}
 .morebar{display:flex;justify-content:center;gap:8px;margin-top:16px}
 .morebar .more{margin:0}
 .ycats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
@@ -320,6 +337,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <div class="grid" id="mags"></div>
   <h3 class="sub">언론 인터뷰</h3>
   <div class="arts" id="iarts"></div>
+  <div class="morebar"><button class="more" id="amore" onclick="alim+=10;renderArts()">더보기</button><button class="more" id="aless" onclick="alim=10;renderArts();$('#iarts').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
 
 <!-- BH CHANNEL -->
@@ -347,9 +365,10 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">06</span><h2>추천 영화 · 책</h2><p>진영이 추천한 영화와 책을 모았어요.</p></div>
+  <div class="sh"><span class="no">06</span><h2>추천 영화 · 음악 · 책</h2><p>진영이 추천한 영화와 음악, 책을 모았어요.</p></div>
   <div class="tabs" id="ptabs"></div>
-  <div class="arts" id="picklist"></div>
+  <div class="ptwrap" id="picklist"></div>
+  <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
 
 </main>
@@ -500,6 +519,7 @@ const lives = {
     ["D1Y-xmpuzHg","2026 · KBS2","서른 즈음에 외","원곡: 김광석 · 더 시즌즈 라이브 모음","KBS 한국방송"],
     ["kZ6et9sanKQ","2026 · KBS","리무진서비스 EP.217","당신은 참.. (성시경) · All of Me (John Legend) · 거짓말 거짓말 거짓말 (이적)","KBS Kpop"],
     ["to3sjq-CAvA","2026","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
+    ["0IMwrLxImmo","2021.03.25 · 인스타 라이브","At My Worst 외 3곡 (기타 커버)","At My Worst (Pink Sweat$)<br>comethru (Jeremy Zucker)<br>Shallow (Lady Gaga & Bradley Cooper)<br>Best Part (Daniel Caesar & H.E.R.)","rcsj9909"],
     ["6Xg8w_XzysM","2018 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
     ["rVUlHPx3ta4","2018 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"]
   ],
@@ -542,15 +562,15 @@ function card(id,yr,nm,rl,src,btns){
 }
 const film = {
   "드라마":[
-    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연","tvN DRAMA 공식 티저"],
-    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고"],
-    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저"],
-    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저"],
-    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립"],
-    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립"],
-    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 역 · 주연","tvN DRAMA 공식 클립"],
-    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"]]],
-    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저"],
+    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연","tvN DRAMA 공식 티저",[["PLJlQEnOGtej8","공식 모아보기","pl"]]],
+    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고",[["PLay3nM-A3sMF8F1_vvl7CokYsKyyHgTYU","공식 모아보기","pl"]]],
+    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTO_G3Uk-Zf48r8VhMaoLdgl","공식 모아보기","pl"]]],
+    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"]]],
+    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"]]],
+    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"]]],
+    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"]]],
+    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"]]],
+    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"]]],
     ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
   ],
   "영화":[
@@ -630,7 +650,7 @@ function renderF(){
   const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 광고','g2',['방송 예능','유튜브','라디오','광고']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
-    f[5]?`<div class="btns">${f[5].map(b=>`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${f[2]} · ${b[1]}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')).join('');
+    f[5]?`<div class="btns">${f[5].map(b=>`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
   if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 진행 · MC','광고':'광고 모델 이력'}[ftab]||'그 외 출연작'}</b><ul>${etc[ftab].map(e=>`<li>${e}</li>`).join('')}</ul>`;
 }
@@ -644,15 +664,15 @@ const mags = [
   ["DAZED KOREA","2026.11","Tiffany & Co. 커버 · HI CONFUSED 올해의 진영","lXu_fKJfiOk",
     [["커버 인터뷰 · DAZED","https://dazedkorea.com/2026/11/08/%ec%a3%bc%ec%a0%80-%ec%97%86%ec%9d%b4-%eb%b0%95%ec%a7%84%ec%98%81/"],["Tiffany 화보 · DAZED","https://dazedkorea.com/2026/11/27/%ec%9a%b0%eb%a6%ac%ec%9d%98-%ec%a7%84%ec%98%81/"],["BH 비하인드",BHB("224498728344")]]],
   ["COSMOPOLITAN","2026.11월호","커버 화보 · ‘100일의 거짓말’ 인터뷰","q8NztXND1sk",
-    [["커버 기사 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1911501"]]],
+    [["커버 기사 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1911501"],["린드버그 화보 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1912571"]]],
   ["ELLE KOREA","2026.10","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
-    [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["BH 비하인드",BHB("224459436359")]]],
-  ["WWD KOREA","2026.06","‘Said & Done’ 커버 화보 & 인터뷰",null,[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
+    [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["인터뷰 · ELLE","https://www.elle.co.kr/article/1911961"],["BH 비하인드",BHB("224459436359")]]],
+  ["WWD KOREA","2026.06","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
   ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]]],
   ["ARENA HOMME+","2026.03","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]]],
-  ["ELLE KOREA","2025.07","박보영과 ‘미지의 서울’ 화보 · 미호 커플 셀피","UsygaPF5x_w",[["화보 기사 · ELLE","https://www.elle.co.kr/article/1884825"],["인터뷰 · ELLE","https://www.elle.co.kr/article/1885655"],["BH 비하인드",BHB("223950078136")]]],
+  ["ELLE KOREA","2025.07","박보영과 ‘미지의 서울’ 화보 · 미호 커플 셀피","UsygaPF5x_w",[["화보 기사 · ELLE","https://www.elle.co.kr/article/1884825"],["인터뷰 · ELLE","https://www.elle.co.kr/article/1885655"],["커플 인터뷰 · ELLE","https://www.elle.co.kr/article/1885094"],["BH 비하인드",BHB("223950078136")]]],
   ["ARENA HOMME+","2025.04","지치고 힘들 때 꺼내볼 진영의 카운슬링","hOOzCk6IdGk",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=58104"]]],
-  ["THE STAR","2025.01","박진영의 쇼미유어백","M_24hW_gi4A",[]],
+  ["THE STAR","2025.01","전역 후 첫 화보 · 쇼미유어백 & 핫터뷰","M_24hW_gi4A",[["핫터뷰","yt:OZx7H9rtasQ"]]],
   ["MARIE CLAIRE","2022.11","진영이 직접 정정하는 프로필 팩트체크","K0CGqyP3DuY",[]],
   ["GQ KOREA","2021.07","올백으로 정의구현 · 페이퍼 인터뷰","vKgl9F6-SGo",[["화보 인터뷰 · GQ","https://www.gqkorea.co.kr/2021/06/28/%EC%A7%84%EC%98%81-%EB%B0%94%EB%8B%A4%EB%A5%BC-%EB%B3%B4%EB%A9%B4-%EA%B7%B8%EB%83%A5-%ED%8E%B8%EC%95%88%ED%95%B4%EC%A7%80%EB%8A%94-%EA%B2%8C-%EC%9E%88%EC%96%B4%EC%9A%94/"]]],
   ["ESQUIRE KOREA","2021.05","BOSS X 러셀 애슬레틱 화보 · 댓글 인터뷰","nFB1PYIQok0",[["패션필름","yt:X_y2pacfvT4"]]],
@@ -663,7 +683,7 @@ const mags = [
   ["DAZED KOREA","2022.08호","‘유미의 세포들2’ 화보 영상 · 인사 영상","8dpHl5Cs9Ew",[["인사 영상","yt:v_315EXB1HI"],["화보 인터뷰 · DAZED","https://dazedkorea.com/2022/07/21/%ec%a7%84%ec%98%81%ec%9d%b4-%ea%b3%b5%ec%83%81%ed%95%98%eb%8a%94-%ea%b0%80%ec%b9%98%ea%b4%80%ec%9d%80-%ec%9e%90%ea%b7%b9%ec%a0%81%ec%9d%b4%ec%a7%80-%ec%95%8a%ea%b3%a0-%eb%8b%ac%eb%a6%ac-%eb%ac%b4/"]]],
   ["ARENA HOMME+","2022.07","진영은 어떤 소모임 세포를 가지고 있을까?","wDoUpBYBivI",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=51494"]]],
   ["CINE21","2022.07","#21아이덴티티 · ‘유미의 세포들2’","fhduNH7Q4D4",[["인터뷰 기사 · CINE21","https://cine21.com/news/view/?mag_id=100737"]]],
-  ["ELLE KOREA","2022.06","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/67256"]]],
+  ["ELLE KOREA","2022.06","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/67256"],["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"]]],
   ["MARIE CLAIRE","2022.06","밸런스 게임","Jtwx8qNsvQA",[["화보 인터뷰 · MARIE CLAIRE","https://www.marieclairekorea.com/celebrity/2022/05/park-jin-young/"]]],
   ["SINGLES","2022.04","모스키노와 함께한 진영의 스윗한 하루","HsQeIZoYAnw",[]],
   ["SINGLES","2021.12","‘유미의 세포들’ 비하인드 · 싱터뷰","XEPzz2cnOdI",[]],
@@ -674,6 +694,14 @@ const mags = [
 ];
 mags.sort((a,b)=>b[1].slice(0,7).localeCompare(a[1].slice(0,7))); // 최신순
 $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links])=>{
+  // v가 'img:주소'면 영상 대신 화보 사진을 썸네일로 쓰고, 누르면 첫 번째 기사 링크로 이동
+  if (v && v.startsWith('img:')) {
+    const im = v.slice(4), go = links[0][1];
+    const lk2 = links.map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
+    return `<div class="vc" onclick="window.open('${go}','_blank','noopener')">
+    <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
+    <div class="btns">${lk2}</div></div></div>`;
+  }
   const lk = links.map(l=>l[1].startsWith('yt:')
     ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${mag} · ${l[0]}')">${YTI}${l[0]}</button>`
     : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
@@ -690,10 +718,40 @@ const arts = [
   ["2026.08.22","화보","갓세븐 진영, 버블 속 화보 비주얼…드라마·음반 활동 이어간다","톱스타뉴스","https://www.topstarnews.net/news/articleView.html?idxno=16170453"],
   ["2026.06.01","인터뷰","SAID&DONE, AND READY FOR MORE","WWD KOREA 6월호","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],
   ["2025.07.09","인터뷰","[인터뷰] 박진영 “‘미지의 서울’, 상대의 말을 들을 수 있게 만들어줘”","아주경제","https://www.ajunews.com/view/20250708213422371"],
-  ["2025.07.02","인터뷰","‘미지의 서울’ 박진영, 차분하게 자신을 누르고 있는 이유 [인터뷰]","머니투데이","https://www.mt.co.kr/entertainment/2025/07/02/2025070211197270453"]
+  ["2025.07.02","인터뷰","‘미지의 서울’ 박진영, 차분하게 자신을 누르고 있는 이유 [인터뷰]","머니투데이","https://www.mt.co.kr/entertainment/2025/07/02/2025070211197270453"],
+  ["2025.07.19", "인터뷰", "박진영, '미지'로 최전성기 활짝..\"갓세븐 멤버들, 박보영과 멜로신 때 유독 연락\"", "스타뉴스", "https://www.starnewskorea.com/star/2025/07/19/2025071717072835830"],
+  ["2025.05.30", "인터뷰", "〈하이파이브〉 박진영 \"신구 선생님과 2인 1역을 해야 한다고? 이거 큰일이구나 싶었다\"", "씨네플레이", "https://www.cineplay.co.kr/ko-kr/articles/18788"],
+  ["2022.12.30", "인터뷰", "박진영 \"20대의 나를 기록하고 싶다..잊혀질까 두렵지는 않아\"", "스타뉴스", "https://www.starnewskorea.com/movie/2022/12/30/2022122913240179381"],
+  ["2022.12.19", "인터뷰", "갓세븐 박진영 \"본캐는 가수, 음악 포기 NO\"", "스타투데이", "https://www.mk.co.kr/news/movies/10571782"],
+  ["2022.12.07", "인터뷰", "'크리스마스 캐럴' 박진영, 네가 알던 내가 아냐", "서울경제", "https://www.sedaily.com/article/13540673"],
+  ["2022.12.04", "인터뷰", "\"나의 본캐는 가수, 뿌리는 갓세븐\"…'크리스마스 캐럴' 박진영, '변화'보다는 '변주' 택한 이유", "스포츠조선", "https://www.sportschosun.com/entertainment/2022-12-05/202212060100031720003408"],
+  ["2022.06.24", "화보", "진영 \"제가 살아남는 방식도 바비와 비슷했던 것 같아요\"", "GQ KOREA", "https://www.gqkorea.co.kr/2022/06/24/%ec%a7%84%ec%98%81-%ec%a0%9c%ea%b0%80-%ec%82%b4%ec%95%84%eb%82%a8%eb%8a%94-%eb%b0%a9%ec%8b%9d%eb%8f%84-%eb%b0%94%eb%b9%84%ec%99%80-%eb%b9%84%ec%8a%b7%ed%96%88%eb%8d%98-%ea%b2%83-%ea%b0%99%ec%95%84/"],
+  ["2022.04.15", "인터뷰", "꼭 하고 싶었던, 해야 했던: '야차' 이엘, 송재림, 박진영", "씨네21", "https://cine21.com/news/view/?mag_id=99951"],
+  ["2020.06.22", "인터뷰", "'화양연화' 박진영 \"유지태, 이름만으로 무게감…2인 1역 부담\"", "스타투데이", "https://www.mk.co.kr/news/broadcasting-service/9397510"],
+  ["2020.06.17", "인터뷰", "갓세븐 박진영 \"제목 보자마자 꽃이 되고 싶었다\"", "동아일보", "https://www.donga.com/news/Entertainment/article/all/20200616/101540042/5"],
+  ["2020.06.15", "인터뷰", "박진영 \"연기 인생의 '화양연화'가 시작됐어요\"", "텐아시아", "https://www.tenasia.co.kr/article/2020061581884"],
+  ["2020.06.15", "인터뷰", "'화양연화' 진영 \"1990년대의 사랑은 기다림 같아요\"", "연합뉴스", "https://www.yna.co.kr/view/AKR20200615050900005"],
+  ["2017.10.13", "화보", "진영의 시간", "ARENA HOMME+", "https://www.arenakorea.com/news/articleView.html?idxno=36238"],
+  ["2017.09.29", "화보", "갓세븐 진영의 두 개의 온도", "HARPER'S BAZAAR", "https://www.harpersbazaar.co.kr/article/38490"],
+  ["2017.08.05", "인터뷰", "JB X 진영, 갓세븐 아닌 JJ프로젝트로 만나다", "스포츠동아", "https://sports.donga.com/ent/article/all/20170804/85686152/2"],
+  ["2017.08.03", "인터뷰", "JJ 프로젝트, 무르익다 (인터뷰①)", "텐아시아", "https://www.tenasia.co.kr/article/2017080322644"],
+  ["2017.08.01", "인터뷰", "'컴백' JJ프로젝트 \"벌써 5년, 저희 많이 달라졌죠?\"", "노컷뉴스", "https://www.nocutnews.co.kr/news/4824803"],
+  ["2017.03.11", "인터뷰", "갓세븐 박진영 \"연기돌이요? 열심히 달리고 있는 신인 배우입니다\"", "서울경제", "https://www.sedaily.com/article/11553170"],
+  ["2016.04.25", "화보", "갓세븐 #주니어", "GQ KOREA", "https://www.gqkorea.co.kr/2016/04/25/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a3%bc%eb%8b%88%ec%96%b4/"],
+  ["2015.06.17", "화보", "갓세븐 주니어 \"'은동아' 연기 걱정, 대본 수백번 봤다\" (싱글즈 7월호)", "엑스포츠뉴스", "https://www.xportsnews.com/article/598995"],
+  ["2012.07.12", "인터뷰", "JJ프로젝트, 행복 바이러스 '속 꽉 찬 두 남자'", "SBS 연예뉴스", "https://news.sbs.co.kr/news/endPage.do?news_id=N1001271318"],
+  ["2012.05.24", "인터뷰", "JJ프로젝트에게 '박진영의 조언' 물어보니...", "오마이스타", "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0001735989"]
 ];
 const artHTML = a => `<a class="ar" href="${a[4]}" target="_blank" rel="noopener"><span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${a[3]} ↗</small></span></a>`;
-$('#iarts').innerHTML = arts.map(artHTML).join('');
+arts.sort((x,y)=>y[0].localeCompare(x[0]));
+let alim=10;
+function renderArts(){
+  $('#iarts').innerHTML = arts.slice(0,alim).map(artHTML).join('');
+  $('#amore').style.display = arts.length>alim ? '' : 'none';
+  $('#aless').style.display = alim>10 ? '' : 'none';
+  $('#amore').textContent = `더보기 (${Math.min(alim,arts.length)} / ${arts.length})`;
+}
+renderArts();
 
 const bh = [
   ["224498728344","2026.11.30","DAZED X Tiffany & Co. BHIND SHOOT"],
@@ -880,17 +938,162 @@ function renderA(){
 renderA();
 
 /* ---------- PICKS ---------- */
-// [제목, 감독·연도 또는 저자, 추천 출처·한마디, 링크(선택)]
+// 영화: [제목, 원제, 개봉연도, 링크(선택)] / 책: [제목, 저자, 출간연도, 링크(선택)]
 const picks = {
-  "영화":[],
+  "영화":[
+    ["프로젝트 헤일메리", "Project Hail Mary", "2026"],
+    ["햄넷", "Hamnet", "2025"],
+    ["씨너스: 죄인들", "Sinners", "2025"],
+    ["오펜하이머", "Oppenheimer", "2023"],
+    ["아호, 나의 아들", "陽光普照", "2019"],
+    ["갱스 오브 뉴욕", "Gangs of New York", "2002"],
+    ["킬링 로맨스", "Killing Romance", "2023"],
+    ["더 웨일", "The Whale", "2023"],
+    ["길복순", "Kill Boksoon", "2023"],
+    ["헤어질 결심", "Decision To Leave", "2022"],
+    ["올빼미", "The Night Owl", "2022"],
+    ["에브리씽 에브리웨어 올앳원스", "Everything Everywhere All at Once", "2022"],
+    ["컴온 컴온", "C'mon C'mon", "2021"],
+    ["미나리", "Minari", "2020"],
+    ["더 파더", "The Father", "2020"],
+    ["나의 문어 선생님", "My Octopus Teacher", "2020"],
+    ["페어웰", "The Farewell", "2019"],
+    ["조커", "Joker", "2019"],
+    ["작은 아씨들", "Little Women", "2019"],
+    ["원스 어폰 어 타임... 인 할리우드", "Once Upon a Time… in Hollywood", "2019"],
+    ["알라딘", "Aladdin", "2019"],
+    ["스타 이즈 본", "A Star Is Born", "2019"],
+    ["마틴 에덴", "Martin Eden", "2019"],
+    ["기생충", "", "2019"],
+    ["결혼 이야기", "Marriage Story", "2019"],
+    ["피터 래빗", "Peter Rabbit", "2018"],
+    ["콜드 워", "Zimna wojna", "2018"],
+    ["체실 비치에서", "On Chesil Beach", "2018"],
+    ["오션스8", "Ocean's Eight", "2018"],
+    ["어벤져스: 인피니티 워", "Avengers: Infinity War", "2018"],
+    ["블랙 팬서", "Black Panther", "2018"],
+    ["보헤미안 랩소디", "Bohemian Rhapsody", "2018"],
+    ["먼 훗 날 우리", "后来的我们", "2018"],
+    ["레디 플레이어 원", "Ready Player One", "2018"],
+    ["램페이지", "Rampage", "2018"],
+    ["돈 워리", "Don't Worry, He won't Get Far on Foot", "2018"],
+    ["곰돌이 푸 다시 만나 행복해", "Christopher Robin", "2018"],
+    ["택시운전사", "", "2017"],
+    ["콜 미 바이 유어 네임", "Call Me by Your name", "2017"],
+    ["코코", "Coco", "2017"],
+    ["아이 앰 히스 레저", "I Am Heath Ledger", "2017"],
+    ["싱글라이더", "", "2017"],
+    ["선생님! 좋아해도 될까요", "先生！… 好きになってもいいですか？", "2017"],
+    ["덩케르크", "Dunkirk", "2017"],
+    ["너는 여기에 없었다", "You Were Never Really Here", "2017"],
+    ["내 사랑", "Maudie", "2017"],
+    ["1987", "", "2017"],
+    ["프란츠", "Frantz", "2016"],
+    ["언더 워터", "The Shallows", "2016"],
+    ["신비한 동물사전", "Fantastic Beasts and Where to Find Them", "2016"],
+    ["밀정", "", "2016"],
+    ["미 비포 유", "Me Before You", "2016"],
+    ["라라랜드", "La La Land", "2016"],
+    ["데드풀", "Deadpool", "2016"],
+    ["닥터 스트레인지", "Doctor Strange", "2016"],
+    ["스물", "", "2015"],
+    ["사도", "", "2015"],
+    ["본 투 비 블루", "Born to be Blue", "2015"],
+    ["레버넌트: 죽음에서 돌아온 자", "The Revenant", "2015"],
+    ["대니쉬 걸", "The Danish Girl", "2015"],
+    ["도희야", "", "2014"],
+    ["나의 사랑 나의 신부", "", "2014"],
+    ["나를 찾아줘", "Gone Girl", "2014"],
+    ["위대한 개츠비", "The Great Gatsby", "2013"],
+    ["언어의 정원", "言の葉の庭", "2013"],
+    ["어바웃 타임", "About Time", "2013"],
+    ["신세계", "", "2013"],
+    ["숨바꼭질", "", "2013"],
+    ["비포 미드나잇", "Before Midnight", "2013"],
+    ["비긴 어게인", "Begin Again", "2013"],
+    ["달라스 바이어스 클럽", "Dallas Buyers Club", "2013"],
+    ["어메이징 스파이더맨", "The Amazing Spider-Man", "2012"],
+    ["마스터", "The Master", "2012"],
+    ["도둑들", "", "2012"],
+    ["광해, 왕이 된 남자", "", "2012"],
+    ["건축학개론", "", "2012"],
+    ["파수꾼", "", "2011"],
+    ["미드나잇 인 파리", "Midnight in Paris", "2011"],
+    ["악마를 보았다", "", "2010"],
+    ["아저씨", "", "2010"],
+    ["불꽃처럼 나비처럼", "", "2009"],
+    ["동사서독", "東邪西毒", "2009"],
+    ["점퍼", "Jumper", "2008"],
+    ["다크 나이트", "The Dark Knight", "2008"],
+    ["고死: 피의 중간고사", "", "2008"],
+    ["본 얼티메이텀", "The Bourne Ultimatum", "2007"],
+    ["밀양", "", "2007"],
+    ["캔디", "Candy", "2006"],
+    ["브로크백 마운틴", "Brokeback Mountain", "2005"],
+    ["달콤한 인생", "", "2005"],
+    ["하울의 움직이는 성", "ハウルの動く城", "2004"],
+    ["클로저", "Closer", "2004"],
+    ["비포 선셋", "Before Sunset", "2004"],
+    ["본 슈프리머시", "The Bourne Supremacy", "2004"],
+    ["클래식", "", "2003"],
+    ["조제, 호랑이 그리고 물고기들", "ジョゼと虎と魚たち", "2003"],
+    ["올드보이", "", "2003"],
+    ["품행 제로", "", "2002"],
+    ["펀치 드렁크 러브", "Punch-Drunk Love", "2002"],
+    ["본 아이덴티티", "The Bourne Identity", "2002"],
+    ["무간도", "無間道", "2002"],
+    ["헤드윅", "Hedwig and the Angry Inch", "2001"],
+    ["친구", "", "2001"],
+    ["센과 치히로의 행방불명", "千と千尋の神隠し", "2001"],
+    ["화양연화", "花樣年華", "2000"],
+    ["애니 기븐 선데이", "Any Given Sunday", "2000"],
+    ["반칙왕", "", "2000"],
+    ["태양은 없다", "", "1999"],
+    ["매그놀리아", "Magnolia", "1999"],
+    ["리플리", "The Talented Mr.Ripley", "1999"],
+    ["셀러브리티", "Celebrity", "1998"],
+    ["8월의 크리스마스", "", "1998"],
+    ["타이타닉", "Titanic", "1997"],
+    ["비트", "", "1997"],
+    ["첨밀밀", "甜蜜蜜", "1996"],
+    ["토이스토리", "Toy Story", "1995"],
+    ["비포 선라이즈", "Before Sunrise", "1995"],
+    ["러브레터", "ラブレター", "1995"],
+    ["중경삼림", "重慶森林", "1994"],
+    ["패왕별희", "霸王别姬", "1993"],
+    ["여인의 향기", "Scent of a Woman", "1992"],
+    ["아이다호", "My Own Private Idaho", "1991"],
+    ["천장지구", "天若有情", "1990"],
+    ["아비정전", "阿飛正傳", "1990"],
+    ["첩혈쌍웅", "喋血雙雄", "1989"],
+    ["전망 좋은 방", "A Room with a View", "1985"],
+    ["뜨거운 오후", "Dog Day Afternoon", "1975"],
+    ["형사 서피코", "Serpico", "1973"],
+    ["대부", "The Godfather", "1972"],
+    ["이유없는 반항", "Rebel Without a Cause", "1955"]
+  ],
+  "음악":[
+    ["At My Worst", "Pink Sweat$", "2020"],
+    ["comethru", "Jeremy Zucker", "2018"],
+    ["Shallow", "Lady Gaga & Bradley Cooper", "2018"],
+    ["Best Part", "Daniel Caesar & H.E.R.", "2017"]
+  ],
   "책":[]
 };
-let ptab = "영화";
+Object.values(picks).forEach(L=>L.sort((a,b)=>(b[2]||'').localeCompare(a[2]||'')));
+let ptab = "영화", plim = 20;
 function renderP(){
-  $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';renderP()">${k} <small>${picks[k].length}</small></button>`).join('');
+  $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';plim=20;renderP()">${k} <small>${picks[k].length}</small></button>`).join('');
   const L = picks[ptab];
-  $('#picklist').innerHTML = L.length ? L.map(x=>`<${x[3]?`a href="${x[3]}" target="_blank" rel="noopener"`:'div'} class="ar"><span class="tx">${x[0]}${x[3]?' ↗':''}<small>${x[1]}</small>${x[2]?`<small>${x[2]}</small>`:''}</span></${x[3]?'a':'div'}>`).join('')
+  const H = {"영화":["제목","원제","개봉연도"],"음악":["곡명","아티스트","발매연도"],"책":["제목","저자","출간연도"]}[ptab];
+  $('#picklist').innerHTML = L.length
+    ? `<table class="ptbl"><thead><tr><th class="no">No.</th><th>${H[0]}</th><th>${H[1]}</th><th class="yr">${H[2]}</th></tr></thead><tbody>${
+        L.slice(0,plim).map((x,i)=>`<tr><td class="no">${i+1}</td><td class="tt">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]} ↗</a>`:x[0]}</td><td class="og">${x[1]||'–'}</td><td class="yr">${x[2]}</td></tr>`).join('')
+      }</tbody></table>`
     : `<div class="pempty">${ptab} 목록을 준비하고 있어요.</div>`;
+  $('#pmore').style.display = L.length>plim ? '' : 'none';
+  $('#pless').style.display = plim>20 ? '' : 'none';
+  $('#pmore').textContent = `더보기 (${Math.min(plim,L.length)} / ${L.length})`;
 }
 renderP();
 
