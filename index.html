@@ -547,7 +547,7 @@ const lives = {
 };
 let ltab="라이브";
 function renderL(){
-  $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k} <small>${lives[k].length}</small></button>`).join('');
+  $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
   $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], l[5]?`<div class="btns">${l[5].map(b=>`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${l[2]} · ${b[1]}'${b[2]?",'pl'":''})">${YTI}${b[1]}</button>`).join('')}</div>`:'')).join('');
 }
 
@@ -655,7 +655,7 @@ const etc = {
 };
 let ftab="드라마";
 function renderF(){
-  const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k} <small>${film[k].length}</small></button>`;
+  const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
   const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 오디오북 · 광고','g2',['방송 예능','유튜브','라디오','오디오북','광고']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
@@ -901,7 +901,7 @@ const bhyt = [
 let bhtab='유튜브', bhcat='전체', bhlim=20;
 function renderBH(){
   const n={유튜브:bhyt.length, 블로그:bh.length};
-  $('#bhtabs').innerHTML = Object.keys(n).map(k=>`<button class="tab ${k===bhtab?'on':''}" onclick="bhtab='${k}';renderBH()">${k} <small>${n[k]}</small></button>`).join('');
+  $('#bhtabs').innerHTML = Object.keys(n).map(k=>`<button class="tab ${k===bhtab?'on':''}" onclick="bhtab='${k}';renderBH()">${k}</button>`).join('');
   $('#bhyt-wrap').style.display = bhtab==='유튜브' ? '' : 'none';
   $('#bhbl-wrap').style.display = bhtab==='블로그' ? '' : 'none';
   const cats=['전체','비하인드','쇼츠','VLOG·기타','음악'];
@@ -1180,7 +1180,7 @@ const picks = {
 Object.entries(picks).forEach(([k,L])=>k!=='책'&&L.sort((a,b)=>(b[2]||'').localeCompare(a[2]||'')));
 let ptab = "영화", plim = 20;
 function renderP(){
-  $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';plim=20;renderP()">${k} <small>${picks[k].length}</small></button>`).join('');
+  $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';plim=20;renderP()">${k}</button>`).join('');
   const L = picks[ptab];
   const H = {"영화":["제목","원제","개봉연도"],"음악":["곡명","아티스트","발매연도"],"책":["제목","저자","장르"]}[ptab];
   $('#picklist').innerHTML = L.length
