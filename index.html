@@ -109,6 +109,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .etc li span{color:var(--ink);font-weight:600}
 .etc li a{color:var(--deep);font-size:12.5px}
 .etc li a:hover{text-decoration:underline}
+.ptbl .aud{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--bg2);color:var(--deep);font-size:.78em;text-decoration:none;white-space:nowrap}
+.etc .ebtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 
 /* music */
 .player{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
@@ -533,12 +535,12 @@ const lives = {
     ["CdMWg2Nb9gc","2019.05 · GOT7","ECLIPSE","〈SPINNING TOP〉 · 엠카운트다운 190523","M2 MPD직캠",[["YXOMZ9KRgmA","엠카운트다운 190523 · 입덕직캠"],["b6mVKJJjN7E","뮤직뱅크 190524"],["WXcMaBOITfc","인기가요 190526"],["ch3Jxvdlwv0","인기가요 190526 · 페이스캠"],["5zR1S_Tpe3A","음악중심 190601"],["eNkF-KU4SpI","인기가요 190602"],["eKzZLLZGV5I","가요대전 191225"]]],
     ["OhqjLjDy4lI","2018.12 · GOT7","MIRACLE","뮤직뱅크 181207","KBS Kpop",[["FA3Y8HCki8c","음악중심 181208"]]],
     ["p_sA9oFFivs","2018.09 · GOT7","Lullaby","〈Present : YOU〉 · 컴백쇼 180917","M2 MPD직캠",[["iM4ifPdTfWg","엠카운트다운 180920"],["ady0ZNsMXNs","뮤직뱅크 180921"],["2_XRFrKXTnc","음악중심 180922"],["aBcpvxNcvG0","뮤직뱅크 180928"],["hQ9IxKRvJX0","음악중심 180929"],["sVJoevWwvXs","음악중심 181006"]]],
-    ["FY7-o7SExjo","2018.03 · GOT7","Look","〈Eyes On You〉 · 엠카운트다운 180322","M2 MPD직캠",[["iOdmz832oS4","엠카운트다운 180315"],["P86Uqg3UwXM","음악중심 180331"]]],
+    ["FY7-o7SExjo","2018.03 · GOT7","Look","〈Eyes On You〉 · 엠카운트다운 180322","M2 MPD직캠",[["iOdmz832oS4","엠카운트다운 180315"],["EpYumXCSAtU","음악중심 180317"],["P86Uqg3UwXM","음악중심 180331"]]],
     ["mnOlhMy3cvo","2017.10 · GOT7","You Are","〈7 for 7〉 · 엠카운트다운 171019","M2 MPD직캠"],
     ["AjK8QqqD5v4","2017.08 · JJ Project","내일, 오늘 (Tomorrow, Today)","〈Verse 2〉 · 엠카운트다운 170810","M2 MPD직캠",[["LzU1MVih7mo","엠카운트다운 170803"],["CKlNKByi1I8","음악중심 170805"],["xgj185j4jiw","음악중심 170812"]]],
-    ["7REjtjU0NB0","2017.03 · GOT7","NEVER EVER","〈FLIGHT LOG : ARRIVAL〉 · 엠카운트다운 170316","M2 MPD직캠",[["9mBqhS63BNs","엠카운트다운 170323"]]],
+    ["7REjtjU0NB0","2017.03 · GOT7","NEVER EVER","〈FLIGHT LOG : ARRIVAL〉 · 엠카운트다운 170316","M2 MPD직캠",[["9mBqhS63BNs","엠카운트다운 170323"],["46uaxF5lgSk","음악중심 170325"]]],
     ["F_eB7pZSjwY","2016.09 · GOT7","하드캐리 (Hard Carry)","〈FLIGHT LOG : TURBULENCE〉 · 엠카운트다운 160929","M2 MPD직캠",[["VpIcPvcOeZk","GOT7 공식 161003 · 진영 ver. 세로캠"],["-cq4ZPeGS70","음악중심 161015"],["clPGmim4cps","엠카운트다운 161027"]]],
-    ["-GyKc034kys","2016.03 · GOT7","Fly","〈FLIGHT LOG : DEPARTURE〉 · 엠카운트다운 160324 (주니어)","M2 MPD직캠",[["YdLvvQH8XJg","엠카운트다운 160331"],["bZ3XISKI-sY","엠카운트다운 160428 · This Love"]]],
+    ["-GyKc034kys","2016.03 · GOT7","Fly","〈FLIGHT LOG : DEPARTURE〉 · 엠카운트다운 160324 (주니어)","M2 MPD직캠",[["79xxwCYgawc","음악중심 160329 · JYP"],["YdLvvQH8XJg","엠카운트다운 160331"],["bZ3XISKI-sY","엠카운트다운 160428 · This Love"]]],
     ["i1n12HDcw-g","2015.07 · GOT7","딱 좋아 (Just right)","〈MAD〉 · 엠카운트다운 150730 (주니어)","M2 MPD직캠",[["FyRYk6Df6cw","엠카운트다운 150716"],["9sJFrIo79No","음악중심 150720 · JYP"],["XvBG-qZNCB0","가요대전 201225"],["f3-gj6uzQmg","가요대전 201225 · 페이스캠"]]],
     ["PcocZdji5_s","2014.11 · GOT7","하지하지마 (Stop stop it)","〈IDENTIFY〉 · 엠카운트다운 141120 (주니어)","M2 MPD직캠",[["gEItp2zI08g","엠카운트다운 150423"]]]
   ]
@@ -598,6 +600,7 @@ const film = {
     ["KmIE9TaHyIw","2019.11.17 · SBS","런닝맨 477회","게스트 출연","런닝맨 - 스브스 공식 채널",[["nAkPso2t0l8","삼행시 & 신곡 댄스"]]],
     ["J69S3XyZBOA","2018.11.25 · 12.02 · MBC","복면가왕 179·180회","'할리우드 토끼' 출연","MBCentertainment"],
     ["-FrlTa2lsMA","2018.03.10 · JTBC","아는 형님 118회","GOT7 게스트 출연","JTBC Voyage"],
+    ["khUsz7tL4XE","2018.02.23 ~ 03.23 · MBC","발칙한 동거 빈방있음 30~33회","한혜연 · 피오와 동거 · 30회 Awkward first meeting","MBCentertainment",[["1b4F1IfnY8I","30회 · 선공개 동거 조건"],["phBxMMULoAQ","30회 · Can not you sleep a lot?"],["2Mo7EzVvlM0","30회 · Let’s learn to skate together"],["zWLd-xEP7fk","30회 · I’ll show you my room"],["iyseq9V3Qnw","31회 · 선공개 춤 선생 진영"],["xNuc1JfQ9dw","31회 · Let’s play with my sister"],["geQLs_qSKBA","31회 · You are so handsome!"],["jpqXIO1PFbQ","31회 · Learn to dance to me!"],["ybC2rtcVmAw","31회 · Take a picture before you eat!"],["J4jBsl4XSOs","32회 · 선공개 편집숍 나들이"],["MYGU4C3B_ZE","32회 · You are so cute!"],["QfFiHkmcmqg","32회 · Can we go to the movies?"],["mI0z6L4_uno","33회 · I’ll prepare breakfast"],["jElASgM4u4U","33회 · You are good at cooking!"],["q5YJBAT-JtM","33회 · Why are you surprised me!"]]],
     ["UAeCBXoVpLU","2017.11.04 · 11.18 · SBS","마스터키 4·6회","출연","SBS 옛날 예능 - 빽능"]
   ],
   "유튜브":[
@@ -625,8 +628,13 @@ const film = {
     ["wEtyNNvt9-0","2022.04.07 · MBC FM4U","GOT7 영재의 친한친구","토크 하이라이트","Mhz 므흐즈: MBC RADIO",[["_kOVVrl0pMc","OFF AIR · 레전드 텐션"]]],
     ["b2mQCo6a9J8","2022.03.31 · SBS 파워FM","김영철의 파워FM","‘야차’ 박해수와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"]
   ],
+  "오디오북":[
+    ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","으아 (팬 업로드)",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","모아보기","pl"],["QFT7nXT-QM0","소개"],["TvZchUENmgI","비하인드"],["BckdCLoP3PM","NG 모음"]]],
+    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","으아 (팬 업로드)",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","모아보기","pl"],["kmAfRNpoGEY","녹음 비하인드"]]]
+  ],
   "광고":[
     ["zPsW4UHFp_M","2026","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식"],
+    ["uTY5tnLydKI","2026","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식"],
     ["7drd9Ofl160","2025","덴티스테 미니무비 'Happy New Breath'","주연","덴티스테코리아 공식",[["DWf6ysvlr0U","티저"],["7y7jDDV0GqE","촬영 비하인드 · BH"]]]
   ]
 };
@@ -635,24 +643,24 @@ const etc = {
   "드라마":[`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
   "영화":[`2022 <span>프린세스 아야</span> 바리 왕자 (목소리) ${EV('7iBCzsuEVlc','프린세스 아야','메인 예고편')}`,`2017 <span>눈발</span> 민식 (주연) ${EV('6aZ51Qs50kw','눈발','메인 예고편')} ${EV('jZO0YT_C1uc','눈발','출발! 비디오여행')}`],
   "광고":[
-    `2026 <span>템퍼 TEMPUR</span> ${EV('uTY5tnLydKI','템퍼','TEMPUR X 진영')} · <a href='https://blog.naver.com/bhent/224270794015' target='_blank' rel='noopener'>VOGUE X TEMPUR 비하인드 ↗</a>`,
+    `2026 <span>템퍼 TEMPUR</span> · <a href='https://blog.naver.com/bhent/224270794015' target='_blank' rel='noopener'>VOGUE X TEMPUR 비하인드 ↗</a>`,
     "2026 <span>디오프러스</span> · <a href='https://blog.naver.com/bhent/224339240816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
     "2026 <span>네이버페이</span>",
     "2025 <span>덴티스테</span> · <a href='https://blog.naver.com/bhent/224055508816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
     "2025 <span>몰튼 브라운</span>",
-    "2022 <span>메디힐</span>","2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
+    "2022 <span>메디힐</span> · <a href='https://www.marieclairekorea.com/beauty/2022/09/mediheal_jinyoung/' target='_blank' rel='noopener'>마리끌레르 10월호 뷰티 화보 ↗</a>","2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
     "2020 <span>톰 포드 뷰티</span>","2015 <span>SK텔레콤</span> Let's Be Strange"],
   "방송 예능":["2023 <span>75회 위문열차</span> MC","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2015–2016 <span>엠카운트다운</span> MC"]
 };
 let ftab="드라마";
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k} <small>${film[k].length}</small></button>`;
-  const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 광고','g2',['방송 예능','유튜브','라디오','광고']]];
+  const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 오디오북 · 광고','g2',['방송 예능','유튜브','라디오','오디오북','광고']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     f[5]?`<div class="btns">${f[5].map(b=>`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
-  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 진행 · MC','광고':'광고 모델 이력'}[ftab]||'그 외 출연작'}</b><ul>${etc[ftab].map(e=>`<li>${e}</li>`).join('')}</ul>`;
+  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 진행 · MC','광고':'광고 모델 이력'}[ftab]||'그 외 출연작'}</b><ul>${etc[ftab].map(e=>`<li>${e.replace(/\s*(<button[\s\S]*)$/,'<div class="ebtns">$1</div>')}</li>`).join('')}</ul>`;
 }
 renderF();
 renderL();
@@ -938,7 +946,7 @@ function renderA(){
 renderA();
 
 /* ---------- PICKS ---------- */
-// 영화: [제목, 원제, 개봉연도, 링크(선택)] / 책: [제목, 저자, 출간연도, 링크(선택)]
+// 영화: [제목, 원제, 개봉연도, 링크(선택)] / 책: [제목, 저자, 장르, 링크(선택), 진영 낭독 재생목록(선택)] (번호순 유지)
 const picks = {
   "영화":[
     ["프로젝트 헤일메리", "Project Hail Mary", "2026"],
@@ -947,6 +955,7 @@ const picks = {
     ["오펜하이머", "Oppenheimer", "2023"],
     ["아호, 나의 아들", "陽光普照", "2019"],
     ["갱스 오브 뉴욕", "Gangs of New York", "2002"],
+    ["귀향", "", "2016"],
     ["킬링 로맨스", "Killing Romance", "2023"],
     ["더 웨일", "The Whale", "2023"],
     ["길복순", "Kill Boksoon", "2023"],
@@ -1078,17 +1087,104 @@ const picks = {
     ["Shallow", "Lady Gaga & Bradley Cooper", "2018"],
     ["Best Part", "Daniel Caesar & H.E.R.", "2017"]
   ],
-  "책":[]
+  "책":[
+    ["인간실격", "다자이 오사무", "소설"],
+    ["소년이 온다", "한강", "소설"],
+    ["왜 나는 너를 사랑하는가", "알랭 드 보통", "소설"],
+    ["낭만적 연애와 그 후의 일상", "알랭 드 보통", "소설"],
+    ["불안", "알랭 드 보통", "에세이"],
+    ["느림", "밀란 쿤데라", "소설"],
+    ["참을 수 없는 존재의 가벼움", "밀란 쿤데라", "소설"],
+    ["무의미의 축제", "밀란 쿤데라", "소설"],
+    ["태엽 감는 새", "무라카미 하루키", "소설"],
+    ["여자 없는 남자들", "무라카미 하루키", "소설"],
+    ["바람의 노래를 들어라", "무라카미 하루키", "소설"],
+    ["버스데이 걸", "무라카미 하루키", "소설"],
+    ["TV 피플", "무라카미 하루키", "소설"],
+    ["해변의 카프카", "무라카미 하루키", "소설"],
+    ["도쿄 기담집", "무라카미 하루키", "소설"],
+    ["상실의 시대", "무라카미 하루키", "소설"],
+    ["1Q84", "무라카미 하루키", "소설"],
+    ["미 비포 유(Me Before You)", "조조 모예스", "소설"],
+    ["당신이 남겨두고 간 소녀", "조조 모예스", "소설"],
+    ["달과 6펜스", "윌리엄 서머싯 몸", "소설"],
+    ["호밀밭의 파수꾼", "제롬 데이비드 샐린저", "소설"],
+    ["벤자민 버튼의 시간은 거꾸로 간다", "스콧 피츠제럴드", "소설"],
+    ["위대한 개츠비", "스콧 피츠제럴드", "소설"],
+    ["나의 라임 오렌지 나무", "조제 마우로 지 바스콘셀로스", "소설"],
+    ["엄마를 부탁해", "신경숙", "소설"],
+    ["살인자의 기억법", "김영하", "소설"],
+    ["천국에서 온 첫번째 전화", "미치 앨봄", "소설"],
+    ["냉정과 열정사이", "에쿠니 가오리, 츠지 히토나리", "소설"],
+    ["어린왕자", "앙투안 드 생텍쥐페리", "소설", "", "PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM"],
+    ["언제 들어도 좋은 말", "이석원", "산문"],
+    ["이 시 봐라", "최대호", "시"],
+    ["읽어보시집", "최대호", "시"],
+    ["나에게 고맙다", "전승환", "에세이"],
+    ["행복해지는 연습을 해요", "전승환", "에세이"],
+    ["쓸 만한 인간", "박정민", "산문"],
+    ["혼자 있는 시간의 힘", "사이토 다카시", "자기계발"],
+    ["데미안", "헤르만 헤세", "소설"],
+    ["감정교육", "귀스타브 플로베르", "소설"],
+    ["하쿠와 치히로", "배지환", "에세이"],
+    ["스물아홉 생일, 1년 후 죽기로 결심했다", "하야마 아마리", "소설"],
+    ["온", "안미옥", "시"],
+    ["구해줘", "기욤 뮈소", "소설"],
+    ["종이여자", "기욤 뮈소", "소설"],
+    ["지금 이 순간", "기욤 뮈소", "소설"],
+    ["내일", "기욤 뮈소", "소설"],
+    ["당신 거기 있어 줄래요", "기욤 뮈소", "소설"],
+    ["센트럴 파크", "기욤 뮈소", "소설"],
+    ["자기 앞의 생", "에밀 아자르(로맹 가리)", "소설"],
+    ["화차", "미야베 미유키", "소설"],
+    ["연금술사", "파울로 코엘료", "소설"],
+    ["11분", "파울로 코엘료", "소설"],
+    ["황태자비 납치사건", "김진명", "소설"],
+    ["불로의 인형", "장용민", "소설"],
+    ["아담도 이브도 없는", "아멜리 노통브", "소설"],
+    ["살인자의 건강법", "아멜리 노통브", "소설"],
+    ["적의 화장법", "아멜리 노통브", "소설"],
+    ["피노키오", "카를로 콜로디", "소설", "", "PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt"],
+    ["꾸뻬씨의 행복여행", "프랑수아 롤로르", "소설"],
+    ["롤리타", "블라디미르 나보코프", "소설"],
+    ["브람스를 좋아하세요", "프랑수아즈 사강", "소설"],
+    ["사랑하였으므로 행복하였네라 (시 ‘행복’ 언급)", "유치환", "시"],
+    ["남아있는 나날", "가즈오 이시구로", "소설"],
+    ["나를 보내지마", "가즈오 이시구로", "소설"],
+    ["약간의 거리를 두다", "소노 아야코", "에세이"],
+    ["작가 수첩", "알베르 카뮈", "에세이"],
+    ["오늘의 책은 어디로 사라졌을까", "김재엽", "희곡"],
+    ["불새 여인이 죽기 전에 죽도록 웃겨줄 생각이야", "바티스트 보리유", "소설"],
+    ["삼미 슈퍼스타즈의 마지막 팬클럽", "박민규", "소설"],
+    ["책은 도끼다", "박웅현", "교양"],
+    ["베르나르 베르베르의 상상력 사전", "베르나르 베르베르", "에세이"],
+    ["제3인류", "베르나르 베르베르", "소설"],
+    ["어디로 가야할지 모르는 당신에게", "변지영", "에세이"],
+    ["아버지에게 묻다", "빈센트 스태니포스", "에세이"],
+    ["체스 이야기", "슈테판 츠바이크", "소설"],
+    ["낯선 여인의 편지", "슈테판 츠바이크", "소설"],
+    ["시련", "아서 밀러", "희곡"],
+    ["술 취한 코끼리 길들이기", "아잔 브라흐마", "종교"],
+    ["박사가 사랑한 수식", "오가와 요코", "소설"],
+    ["공중그네", "오쿠다 히데오", "소설"],
+    ["네버랜드", "온다 리쿠", "소설"],
+    ["아내를 모자로 착각한 남자", "올리버 색스", "자연과학"],
+    ["창문 넘어 도망친 100세 노인", "요나스 요나손", "소설"],
+    ["파리대왕", "윌리엄 골딩", "소설"],
+    ["겨울 이야기", "윌리엄 셰익스피어", "희곡"],
+    ["눈물을 그치는 타이밍", "이애경", "에세이"],
+    ["메이즈 러너", "제임스 대시너", "소설"]
+  ]
 };
-Object.values(picks).forEach(L=>L.sort((a,b)=>(b[2]||'').localeCompare(a[2]||'')));
+Object.entries(picks).forEach(([k,L])=>k!=='책'&&L.sort((a,b)=>(b[2]||'').localeCompare(a[2]||'')));
 let ptab = "영화", plim = 20;
 function renderP(){
   $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';plim=20;renderP()">${k} <small>${picks[k].length}</small></button>`).join('');
   const L = picks[ptab];
-  const H = {"영화":["제목","원제","개봉연도"],"음악":["곡명","아티스트","발매연도"],"책":["제목","저자","출간연도"]}[ptab];
+  const H = {"영화":["제목","원제","개봉연도"],"음악":["곡명","아티스트","발매연도"],"책":["제목","저자","장르"]}[ptab];
   $('#picklist').innerHTML = L.length
     ? `<table class="ptbl"><thead><tr><th class="no">No.</th><th>${H[0]}</th><th>${H[1]}</th><th class="yr">${H[2]}</th></tr></thead><tbody>${
-        L.slice(0,plim).map((x,i)=>`<tr><td class="no">${i+1}</td><td class="tt">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]} ↗</a>`:x[0]}</td><td class="og">${x[1]||'–'}</td><td class="yr">${x[2]}</td></tr>`).join('')
+        L.slice(0,plim).map((x,i)=>`<tr><td class="no">${i+1}</td><td class="tt">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]} ↗</a>`:x[0]}${x[4]?` <a class="aud" href="https://www.youtube.com/playlist?list=${x[4]}" target="_blank" rel="noopener">🎧 진영 낭독 ↗</a>`:''}</td><td class="og">${x[1]||'–'}</td><td class="yr">${x[2]}</td></tr>`).join('')
       }</tbody></table>`
     : `<div class="pempty">${ptab} 목록을 준비하고 있어요.</div>`;
   $('#pmore').style.display = L.length>plim ? '' : 'none';
