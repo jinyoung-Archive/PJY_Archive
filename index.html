@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>PARK JINYOUNG ARCHIVE · 박진영 아카이브</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
@@ -98,6 +99,20 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .vc .src{font-size:12px;color:var(--sub);margin-top:auto;padding-top:6px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .mini{font:600 12px "Pretendard Variable";border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
+.vc.ivopen{grid-column:1/-1;cursor:default}
+.vc.ivopen:hover{transform:none}
+@media(min-width:760px){.vc.ivopen{display:grid;grid-template-columns:300px 1fr;align-items:start}}
+.ivt{margin-top:12px;padding:16px 18px;background:var(--bg);border-radius:12px;font-size:14.5px;line-height:1.85;max-height:75vh;overflow:auto;cursor:text;word-break:keep-all}
+.ivt p{margin:0 0 .95em}
+.ivt .q{font-weight:700;color:var(--deep);margin-top:1.4em}
+.ivt .tt{font-family:"Paperlogy";font-weight:800;font-size:21px;line-height:1.4;color:var(--ink);margin:4px 0 .5em}
+.ivt .tt b{font-weight:inherit}
+.ivt .lead{font-size:14px;line-height:1.75;color:var(--sub);padding-bottom:1.1em;border-bottom:1px solid var(--line);margin-bottom:.6em}
+.ivt .h{font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--sub);margin:1.6em 0 .4em}
+.ivt .h + p{font-size:12.5px;color:var(--sub)}
+.ivt .ivsrc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+.mini.ivb{background:var(--deep);border-color:var(--deep);color:#fff}
+.mini.ivb:hover{background:#b45a78;border-color:#b45a78;color:#fff}
 .mini:hover{border-color:var(--pink2);color:var(--deep)}
 .slinks{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 .mini .dsi{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
@@ -672,32 +687,36 @@ renderL();
 
 /* ---------- INTERVIEW ---------- */
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
-// [매거진, 날짜, 제목, 영상ID(없으면 null), [[버튼 이름, 링크], ...]]
+// [매거진, 날짜, 제목, 영상ID(없으면 null), [[버튼 이름, 링크], ...], 인터뷰 전문(선택) {f:"인터뷰 폴더의 txt 파일 이름", src:"출처"}]
 const mags = [
-  ["DAZED KOREA","2026.11","Tiffany & Co. 커버 · HI CONFUSED 올해의 진영","lXu_fKJfiOk",
-    [["커버 인터뷰 · DAZED","https://dazedkorea.com/2026/11/08/%ec%a3%bc%ec%a0%80-%ec%97%86%ec%9d%b4-%eb%b0%95%ec%a7%84%ec%98%81/"],["Tiffany 화보 · DAZED","https://dazedkorea.com/2026/11/27/%ec%9a%b0%eb%a6%ac%ec%9d%98-%ec%a7%84%ec%98%81/"],["BH 비하인드",BHB("224498728344")]]],
+  ["DAZED KOREA","2026.12월호","Tiffany & Co. 커버 · HI CONFUSED 올해의 진영","lXu_fKJfiOk",
+    [["Tiffany 화보 · DAZED","https://dazedkorea.com/2026/11/27/%ec%9a%b0%eb%a6%ac%ec%9d%98-%ec%a7%84%ec%98%81/"],["BH 비하인드",BHB("224498728344")]],
+    {f:"DAZED_2026.12.txt", src:"DAZED KOREA 2026년 12월호 · 「우리의 진영」 · 인쇄본"}],
   ["COSMOPOLITAN","2026.11월호","커버 화보 · ‘100일의 거짓말’ 인터뷰","q8NztXND1sk",
     [["커버 기사 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1911501"],["린드버그 화보 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1912571"]]],
-  ["ELLE KOREA","2026.10","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
-    [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["인터뷰 · ELLE","https://www.elle.co.kr/article/1911961"],["BH 비하인드",BHB("224459436359")]]],
-  ["ELLE MEN HK","2026.08","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"]]],
-  ["WWD KOREA","2026.06","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
+  ["ELLE KOREA","2026.11월호","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
+    [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["BH 비하인드",BHB("224459436359")]]],
+  ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"]]],
+  ["WWD KOREA","2026.06월호","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
   ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]]],
-  ["ARENA HOMME+","2026.03","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]]],
-  ["ELLE KOREA","2025.07","박보영과 ‘미지의 서울’ 화보 · 미호 커플 셀피","UsygaPF5x_w",[["화보 기사 · ELLE","https://www.elle.co.kr/article/1884825"],["인터뷰 · ELLE","https://www.elle.co.kr/article/1885655"],["커플 인터뷰 · ELLE","https://www.elle.co.kr/article/1885094"],["BH 비하인드",BHB("223950078136")]]],
+  ["ARENA HOMME+","2026.03월호","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]],
+    {f:"ARENA_2026.03.txt", src:"ARENA HOMME+ 2026년 3월호 · 「Shine Together」 · 에디터 김지수 · 2026.03.04"}],
+  ["ELLE KOREA","2025.08월호","박보영과 ‘미지의 서울’ 화보 · 미호 커플 셀피","UsygaPF5x_w",[["화보 기사 · ELLE","https://www.elle.co.kr/article/1884825"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1885094"],["BH 비하인드",BHB("223950078136")]],
+    {f:"ELLE_2025.07.txt", src:"ELLE KOREA · 「박보영과 박진영, ‘미지의 서울’ 커플을 만났다」 · 피처 에디터 정소진 · 2025.07.24"}],
   ["ARENA HOMME+","2025.04","지치고 힘들 때 꺼내볼 진영의 카운슬링","hOOzCk6IdGk",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=58104"]]],
   ["THE STAR","2025.01","전역 후 첫 화보 · 쇼미유어백 & 핫터뷰","M_24hW_gi4A",[["핫터뷰","yt:OZx7H9rtasQ"]]],
   ["MARIE CLAIRE","2022.11","진영이 직접 정정하는 프로필 팩트체크","K0CGqyP3DuY",[]],
   ["GQ KOREA","2021.07","올백으로 정의구현 · 페이퍼 인터뷰","vKgl9F6-SGo",[["화보 인터뷰 · GQ","https://www.gqkorea.co.kr/2021/06/28/%EC%A7%84%EC%98%81-%EB%B0%94%EB%8B%A4%EB%A5%BC-%EB%B3%B4%EB%A9%B4-%EA%B7%B8%EB%83%A5-%ED%8E%B8%EC%95%88%ED%95%B4%EC%A7%80%EB%8A%94-%EA%B2%8C-%EC%9E%88%EC%96%B4%EC%9A%94/"]]],
-  ["ESQUIRE KOREA","2021.05","BOSS X 러셀 애슬레틱 화보 · 댓글 인터뷰","nFB1PYIQok0",[["패션필름","yt:X_y2pacfvT4"]]],
-  ["W KOREA","2026.09","Vol.10 Best Performances 화보 & 인터뷰 · ‘100일의 거짓말’","kM2xa8X2EoM",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2026/09/19/%EB%8D%94%EB%B8%94%EC%9C%A0-%EC%BD%94%EB%A6%AC%EC%95%84-vol-10-%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%EB%B0%95%EC%A7%84%EC%98%81"],["화보 비하인드 · W KOREA","https://www.wkorea.com/2026/10/02/%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%ED%99%94%EB%B3%B4-%EB%92%A4%EC%9D%98-%EC%88%9C%EA%B0%84%EB%93%A4"]]],
+  ["ESQUIRE KOREA","2021.06월호","BOSS X 러셀 애슬레틱 화보 · 댓글 인터뷰","nFB1PYIQok0",[["패션필름","yt:X_y2pacfvT4"]]],
+  ["W KOREA","2026.10월호","Vol.10 Best Performances 화보 & 인터뷰 · ‘100일의 거짓말’","kM2xa8X2EoM",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2026/09/19/%EB%8D%94%EB%B8%94%EC%9C%A0-%EC%BD%94%EB%A6%AC%EC%95%84-vol-10-%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%EB%B0%95%EC%A7%84%EC%98%81"],["화보 비하인드 · W KOREA","https://www.wkorea.com/2026/10/02/%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%ED%99%94%EB%B3%B4-%EB%92%A4%EC%9D%98-%EC%88%9C%EA%B0%84%EB%93%A4"]],
+    {f:"W_2026.09.txt", src:"W KOREA Vol.10 · 「정답 없는 세상에서 결국 답에 가까운 것을 찾으려는 마음, 박진영」 · 에디터 이예지 · 인터뷰어 이마루 · 2026.09.19"}],
   ["MEN NOBLESSE","2025.05","Fill The Blank 인터뷰","GBpgBitR6co",[["화보 인터뷰 · MEN Noblesse","https://www.mennoblesse.com/article/%EC%82%AC%EC%9C%A0%ED%95%98%EB%8A%94-%EC%A7%84%EC%98%81/"]]],
-  ["W KOREA","2025.02","노정의와 ‘마녀’ 커플 케미","ecVqZDpFNLE",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2025/02/22/%EB%84%88%EB%8A%94-%EB%82%98%EC%9D%98-%EA%B5%AC%EC%9B%90-%EB%B0%95%EC%A7%84%EC%98%81%EA%B3%BC-%EB%85%B8%EC%A0%95%EC%9D%98/"],["영상 기사 · W KOREA","https://www.wkorea.com/2025/02/14/%EB%B0%95%EC%A7%84%EC%98%81%E2%99%A5%EB%85%B8%EC%A0%95%EC%9D%98-%EB%93%9C%EB%9D%BC%EB%A7%88-%EB%A7%88%EB%85%80%EC%BB%A4%ED%94%8C%EC%9D%98-%EC%84%A4%EB%A0%88%EB%8A%94-%EC%BC%80/"]]],
+  ["W KOREA","2025.03월호","노정의와 ‘마녀’ 커플 케미","ecVqZDpFNLE",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2025/02/22/%EB%84%88%EB%8A%94-%EB%82%98%EC%9D%98-%EA%B5%AC%EC%9B%90-%EB%B0%95%EC%A7%84%EC%98%81%EA%B3%BC-%EB%85%B8%EC%A0%95%EC%9D%98/"]]],
   ["HARPER'S BAZAAR","2022.10","진영이 추천하는 애정템 (제작비 지원)","OKymGACmuzU",[]],
-  ["DAZED KOREA","2022.08호","‘유미의 세포들2’ 화보 영상 · 인사 영상","8dpHl5Cs9Ew",[["인사 영상","yt:v_315EXB1HI"],["화보 인터뷰 · DAZED","https://dazedkorea.com/2022/07/21/%ec%a7%84%ec%98%81%ec%9d%b4-%ea%b3%b5%ec%83%81%ed%95%98%eb%8a%94-%ea%b0%80%ec%b9%98%ea%b4%80%ec%9d%80-%ec%9e%90%ea%b7%b9%ec%a0%81%ec%9d%b4%ec%a7%80-%ec%95%8a%ea%b3%a0-%eb%8b%ac%eb%a6%ac-%eb%ac%b4/"]]],
-  ["ARENA HOMME+","2022.07","진영은 어떤 소모임 세포를 가지고 있을까?","wDoUpBYBivI",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=51494"]]],
-  ["CINE21","2022.07","#21아이덴티티 · ‘유미의 세포들2’","fhduNH7Q4D4",[["인터뷰 기사 · CINE21","https://cine21.com/news/view/?mag_id=100737"]]],
-  ["ELLE KOREA","2022.06","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/67256"],["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"]]],
+  ["DAZED KOREA","2022.08월호","‘유미의 세포들2’ 화보 영상 · 인사 영상","8dpHl5Cs9Ew",[["인사 영상","yt:v_315EXB1HI"],["화보 인터뷰 · DAZED","https://dazedkorea.com/2022/07/21/%ec%a7%84%ec%98%81%ec%9d%b4-%ea%b3%b5%ec%83%81%ed%95%98%eb%8a%94-%ea%b0%80%ec%b9%98%ea%b4%80%ec%9d%80-%ec%9e%90%ea%b7%b9%ec%a0%81%ec%9d%b4%ec%a7%80-%ec%95%8a%ea%b3%a0-%eb%8b%ac%eb%a6%ac-%eb%ac%b4/"]]],
+  ["ARENA HOMME+","2022.08월호","진영은 어떤 소모임 세포를 가지고 있을까?","wDoUpBYBivI",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=51494"]]],
+  ["CINE21","2022.08 · 제1369호","#21아이덴티티 · ‘유미의 세포들2’","fhduNH7Q4D4",[["인터뷰 기사 · CINE21","https://cine21.com/news/view/?mag_id=100737"]]],
+  ["ELLE KOREA","2022.07월호","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"]]],
   ["MARIE CLAIRE","2022.06","밸런스 게임","Jtwx8qNsvQA",[["화보 인터뷰 · MARIE CLAIRE","https://www.marieclairekorea.com/celebrity/2022/05/park-jin-young/"]]],
   ["SINGLES","2022.04","모스키노와 함께한 진영의 스윗한 하루","HsQeIZoYAnw",[]],
   ["SINGLES","2021.12","‘유미의 세포들’ 비하인드 · 싱터뷰","XEPzz2cnOdI",[]],
@@ -707,14 +726,41 @@ const mags = [
   ["GRAZIA","2018.07","화보 메이킹 필름","Z-xeDuNJkn4",[]]
 ];
 mags.sort((a,b)=>b[1].slice(0,7).localeCompare(a[1].slice(0,7))); // 최신순
-$('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links])=>{
+// 인터뷰 전문 토글: 아카이브 폴더 안 '인터뷰\파일.txt'를 열어서 보여줌 (빈 줄 = 문단, Q로 시작하는 줄 = 질문)
+const ivBtn = (iv,i) => iv ? `<button class="mini ivb" onclick="event.stopPropagation();togIV(this,${i})">📖 인터뷰 전문</button>` : '';
+const ivBox = iv => iv ? `<div class="ivt" hidden onclick="event.stopPropagation()"></div>` : '';
+const esc = t => t.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function togIV(btn,i){
+  const card = btn.closest('.vc'), box = card.querySelector('.ivt'), iv = mags[i][5];
+  if (!box.hidden){ box.hidden = true; card.classList.remove('ivopen'); btn.textContent='📖 인터뷰 전문'; return; }
+  if (!box.dataset.ok){
+    box.innerHTML = '<p>불러오는 중…</p>';
+    try{
+      const r = await fetch('인터뷰/' + encodeURIComponent(iv.f)); if(!r.ok) throw 0;
+      const t = (await r.text()).replace(/\r/g,'').trim();
+      // 마크다운도 읽음: **굵게**, # 제목, 줄 끝 \ , \~ \_ 같은 기호 정리
+      box.innerHTML = t.replace(/&#x20;/g,'').replace(/\\\n/g,'\n').replace(/\\([~_*#\\-])/g,'$1').split(/\n\s*\n/).map((pa,j,all)=>{
+        // 맨 첫 줄이 # 제목이면 잡지 타이틀, 바로 다음 문단은 서브타이틀(리드)
+        const hd = /^#+\s*/.test(pa); pa = pa.replace(/^#+\s*/,'');
+        const tt = /^#/.test(all[0]);
+        const cls = j===0 && hd ? 'tt' : j===1 && tt && !hd ? 'lead' : hd ? 'h' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : '';
+        return `<p${cls?` class="${cls}"`:''}>${esc(pa).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;
+      }).join('')
+        + `<p class="ivsrc">출처 · ${esc(iv.src)}<br>* 본 글의 저작권은 해당 잡지사와 기자에게 있으며, 이 사이트는 검색엔진 수집이 차단되어 있습니다.</p>`;
+      box.dataset.ok = 1;
+    }catch(e){ box.innerHTML = '<p>전문 파일을 찾지 못했어요.</p>'; }
+  }
+  box.hidden = false; card.classList.add('ivopen'); btn.textContent='📖 접기';
+  card.scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv],i)=>{
   // v가 'img:주소'면 영상 대신 화보 사진을 썸네일로 쓰고, 누르면 첫 번째 기사 링크로 이동
   if (v && v.startsWith('img:')) {
     const im = v.slice(4), go = links[0][1];
     const lk2 = links.map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
     return `<div class="vc" onclick="window.open('${go}','_blank','noopener')">
     <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    <div class="btns">${lk2}</div></div></div>`;
+    <div class="btns">${lk2}${ivBtn(iv,i)}</div>${ivBox(iv)}</div></div>`;
   }
   const lk = links.map(l=>l[1].startsWith('yt:')
     ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${mag} · ${l[0]}')">${YTI}${l[0]}</button>`
@@ -724,7 +770,7 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links])=>{
     : `<div class="th nov"><span>${mag}</span></div>`;
   return `<div class="vc${v?'':' nolink'}" ${v?`onclick="openM('${v}','${mag} · ${ttl.replace(/'/g,"\\'")}')"`:''}>
     ${thumb}<div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    <div class="btns">${v?`<button class="mini" onclick="event.stopPropagation();openM('${v}','${mag}')">${YTI}영상</button>`:''}${lk}</div></div></div>`;
+    <div class="btns">${v?`<button class="mini" onclick="event.stopPropagation();openM('${v}','${mag}')">${YTI}유튜브</button>`:''}${lk}${ivBtn(iv,i)}</div>${ivBox(iv)}</div></div>`;
 }).join('');
 
 // 매거진 화보가 아닌 언론 인터뷰 기사
