@@ -109,6 +109,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .etc li span{color:var(--ink);font-weight:600}
 .etc li a{color:var(--deep);font-size:12.5px}
 .etc li a:hover{text-decoration:underline}
+.ptbl .gb{white-space:nowrap;text-align:center;font-size:.85em}
+.ptbl .psrc{display:block;margin-top:3px;font-size:.74em;font-weight:400;color:var(--deep);opacity:.65}
 .ptbl .aud{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--bg2);color:var(--deep);font-size:.78em;text-decoration:none;white-space:nowrap}
 .etc .ebtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 
@@ -367,7 +369,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">06</span><h2>추천 영화 · 음악 · 책</h2><p>진영이 추천한 영화와 음악, 책을 모았어요.</p></div>
+  <div class="sh"><span class="no">06</span><h2>추천 영화·드라마 · 음악 · 책</h2><p>진영이 추천한 영화·드라마와 음악, 책을 모았어요.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
   <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
@@ -410,6 +412,7 @@ const queue = [
   ["Znry9M_Hjek","너를 만남이란 기적","Chapter 0: WITH · 2023"],
   ["UCovC2Ss-pI","잘 자","Chapter 0: WITH · 2023"],
   ["N47XOdXFjks","편지","Chapter 0: WITH · 2023"],
+  ["b6RCtAC2ht4","You Can Be Loved (with 백아연)","프린세스 아야 OST · 2022"],
   ["Qb066IkiK60","달이 될게","유미의 세포들 2 OST · 2022"],
   ["NTCfR_pzawg","DIVE","싱글 · 2021"],
   ["RGoBuLUtr5Y","DIVE (Japanese ver.)","싱글 · 2021"],
@@ -470,12 +473,8 @@ const albums = [
    tr:["Christmas Fever"], v:[["z6mRky6QTCQ","SONG CLIP"]]},
   {t:"Chapter 0: WITH", sp:"30vQSjAJPOlFj0otYyvYki", am:"1664995963", type:"1st Mini Album", d:"2023.01.18", mel:11151380, art:"https://cdnimg.melon.co.kr/cm2/album/images/111/51/380/11151380_20230117172811_500.jpg", title:["Cotton Candy","편지"],
    tr:["Animal","Cotton Candy","너를 만남이란 기적","잘 자","편지"], v:[["vyLbnr3Ssjc","Cotton Candy MV"],["I4EC1mekSr4","PERFORMANCE"],["N47XOdXFjks","편지 MV"]]},
-  {t:"달이 될게", sp:"5mwZc68D7ZattMx8VPUDLN", am:"1631299630", type:"유미의 세포들 시즌2 OST Part 3", d:"2022.06.24", mel:10990141, art:"https://cdnimg.melon.co.kr/cm2/album/images/109/90/141/10990141_20220623190307_500.jpg", title:["달이 될게"],
-   tr:["달이 될게","달이 될게 (Inst.)"], v:[["Qb066IkiK60","OFFICIAL AUDIO"]]},
   {t:"DIVE", sp:"4uyM4cCQB9dS18W7YQ1MaH", am:"1578477148", type:"Digital Single (자작곡)", d:"2021.07.29", mel:10665086, art:"https://cdnimg.melon.co.kr/cm2/album/images/106/65/086/10665086_20210729133906_500.jpg", title:["DIVE"],
    tr:["DIVE"], v:[["2WLtAOR5vlE","SPECIAL CLIP"],["NTCfR_pzawg","OFFICIAL AUDIO"]], extra:[["DIVE -Japanese ver.-",MEL(10733307)]]},
-  {t:"이렇게 (Hold Me)", sp:"5pO92rNEMQ1tfV551EQ5c6", am:"1442491925", type:"탑매니지먼트 OST", d:"2018", mel:10222795, art:"https://cdnimg.melon.co.kr/cm/album/images/102/22/795/10222795_500.jpg", title:["이렇게"],
-   tr:["이렇게 (Hold Me)"], v:[["287DDtierH8","OFFICIAL AUDIO"]]},
   {t:"My Youth", sp:"76grHTOkwQm6biHpsUfYas", am:"1698316662", type:"GOT7 'Present : YOU' 수록 솔로곡", d:"2018.09.17", mel:10202720, art:"https://cdnimg.melon.co.kr/cm/album/images/102/02/720/10202720_500.jpg", title:["My Youth"],
    tr:["My Youth"], v:[["T2M6gcFh6Vs","My Youth MV · JYP"],["4-blAZ6y-dA","OFFICIAL AUDIO"]]},
   {t:"그날 (The Day)", sp:"1hS9sefIUJOnfG6qH7HXJ7", am:"1697823278", type:"JJ Project 'Verse 2' 수록 솔로곡", d:"2017.07.31", mel:10083805, art:"https://cdnimg.melon.co.kr/cm/album/images/100/83/805/10083805_500.jpg", title:["그날"],
@@ -509,21 +508,26 @@ $('#albums').innerHTML = albums.map(a=>`
 // [영상ID, 연도, 제목, 설명, 출처]
 const lives = {
   "라이브":[
-    ["zKBIspPTF3E","2026 · KBS2","EVERLOVE (Band VER.)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
-    ["RWH_gbXN3iw","2026 · KBS2","열일곱 (with 원필)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
-    ["W-YbtyjWSmo","2026","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","전체 연속재생","pl"],["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
-    ["vhIczTpSM9E","2026","열일곱 (with 원필) 선공개 라이브","뮤직레시피","1theK Live"],
-    ["Z8BJr3MEqXQ","2026","외사랑 (with 최유리) 선공개","들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
-    ["Zv7DIcQPJEI","2023","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"]
+    ["zKBIspPTF3E","2026.10.30 · KBS2","EVERLOVE (Band VER.)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
+    ["RWH_gbXN3iw","2026.10.30 · KBS2","열일곱 (with 원필)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
+    ["Z8BJr3MEqXQ","2026.05.28","외사랑 (with 최유리) 선공개","들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
+    ["vhIczTpSM9E","2026.05.26","열일곱 (with 원필) 선공개 라이브","뮤직레시피","1theK Live"],
+    ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","전체 연속재생","pl"],["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
+    ["Zv7DIcQPJEI","2023.01.20","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"]
   ],
   "커버":[
-    ["Ul5T41qRvkA","2026 · KBS2","영원히","원곡: 성시경 · 더 시즌즈-성시경의 고막남친","KBS Kpop"],
-    ["D1Y-xmpuzHg","2026 · KBS2","서른 즈음에 외","원곡: 김광석 · 더 시즌즈 라이브 모음","KBS 한국방송"],
-    ["kZ6et9sanKQ","2026 · KBS","리무진서비스 EP.217","당신은 참.. (성시경) · All of Me (John Legend) · 거짓말 거짓말 거짓말 (이적)","KBS Kpop"],
-    ["to3sjq-CAvA","2026","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
+    ["Ul5T41qRvkA","2026.10.30 · KBS2","영원히","원곡: 성시경 · 더 시즌즈-성시경의 고막남친","KBS Kpop"],
+    ["D1Y-xmpuzHg","2026.10.30 · KBS2","서른 즈음에 외","원곡: 김광석 · 더 시즌즈 라이브 모음","KBS 한국방송"],
+    ["kZ6et9sanKQ","2026.05.29 · KBS","리무진서비스 EP.217","당신은 참.. (성시경) · All of Me (John Legend) · 거짓말 거짓말 거짓말 (이적)","KBS Kpop"],
+    ["to3sjq-CAvA","2026.05.29","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
     ["0IMwrLxImmo","2021.03.25 · 인스타 라이브","At My Worst 외 3곡 (기타 커버)","At My Worst (Pink Sweat$)<br>comethru (Jeremy Zucker)<br>Shallow (Lady Gaga & Bradley Cooper)<br>Best Part (Daniel Caesar & H.E.R.)","rcsj9909"],
-    ["6Xg8w_XzysM","2018 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
-    ["rVUlHPx3ta4","2018 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"]
+    ["6Xg8w_XzysM","2018.12.02 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
+    ["rVUlHPx3ta4","2018.11.25 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"]
+  ],
+  "OST":[
+    ["b6RCtAC2ht4","2022.09.14 · CGV","You Can Be Loved (with 백아연)","프린세스 아야 OST · 바리 왕자 목소리 · 뮤직비디오","CGV 공식",[["HPvRF1vGNRo","더빙 메이킹 220906"],["9MmCsSzBcQQ","스페셜 예고편 220824"],["7-6IcBna21A","듀엣 챌린지 · 바리왕자 편 220929"]]],
+    ["Qb066IkiK60","2022.06.24","달이 될게","유미의 세포들 시즌2 OST Part 3 · OFFICIAL AUDIO","박진영 PJY"],
+    ["287DDtierH8","2018.11.15","이렇게 (Hold Me)","탑매니지먼트 OST · OFFICIAL AUDIO","박진영 PJY"]
   ],
   "음방 직캠":[
     ["tr1JfdQmErs","2025.01 · GOT7","PYTHON","〈WINTER HEPTAGON〉 · 엠카운트다운 250123","M2 MPD직캠",[["mEtVCIvOaD0","엠카운트다운 250123 · 입덕직캠"],["38ZsL_rRX9U","뮤직뱅크 250124"],["blWPe_yF_AY","뮤직뱅크 250124 · 얼빡직캠"],["tgKXrgTRpJw","음악중심 250125"],["jhZZURjxGSI","인기가요 250126"],["F5zsdYPV3tk","인기가요 250126 · 페이스캠"]]],
@@ -676,6 +680,7 @@ const mags = [
     [["커버 기사 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1911501"],["린드버그 화보 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1912571"]]],
   ["ELLE KOREA","2026.10","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
     [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["인터뷰 · ELLE","https://www.elle.co.kr/article/1911961"],["BH 비하인드",BHB("224459436359")]]],
+  ["ELLE MEN HK","2026.08","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"]]],
   ["WWD KOREA","2026.06","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
   ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]]],
   ["ARENA HOMME+","2026.03","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]]],
@@ -724,7 +729,6 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links])=>{
 
 // 매거진 화보가 아닌 언론 인터뷰 기사
 const arts = [
-  ["2026.08.22","화보","갓세븐 진영, 버블 속 화보 비주얼…드라마·음반 활동 이어간다","톱스타뉴스","https://www.topstarnews.net/news/articleView.html?idxno=16170453"],
   ["2026.06.01","인터뷰","SAID&DONE, AND READY FOR MORE","WWD KOREA 6월호","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],
   ["2025.07.09","인터뷰","[인터뷰] 박진영 “‘미지의 서울’, 상대의 말을 들을 수 있게 만들어줘”","아주경제","https://www.ajunews.com/view/20250708213422371"],
   ["2025.07.02","인터뷰","‘미지의 서울’ 박진영, 차분하게 자신을 누르고 있는 이유 [인터뷰]","머니투데이","https://www.mt.co.kr/entertainment/2025/07/02/2025070211197270453"],
@@ -947,10 +951,15 @@ function renderA(){
 renderA();
 
 /* ---------- PICKS ---------- */
-// 영화: [제목, 원제, 개봉연도, 링크(선택)] / 책: [제목, 저자, 장르, 링크(선택), 진영 낭독 재생목록(선택)] (번호순 유지)
+// 영화 · 드라마: [제목, 원제, 연도, 링크(선택), (비움), 출처(선택), 구분(없으면 영화)] / 책: [제목, 저자, 장르, 링크(선택), 진영 낭독 재생목록(선택)] (번호순 유지)
 const picks = {
-  "영화":[
+  "영화 · 드라마":[
     ["프로젝트 헤일메리", "Project Hail Mary", "2026"],
+    ["그 해 우리는", "", "2021", "", "", "〈샤이닝〉 인터뷰 · 아레나 옴므 플러스 2026.03 — “열 번은 봤어요”", "드라마"],
+    ["퍼펙트 데이즈", "Perfect Days", "2023", "", "", "〈하이파이브〉 인터뷰 · 씨네플레이 2025.05 — “마스터피스가 아닐까”"],
+    ["번지 점프를 하다", "", "2001", "", "", "〈샤이닝〉 인터뷰 · 아레나 옴므 플러스 2026.03 — 최애 멜로"],
+    ["봄날은 간다", "", "2001", "", "", "〈샤이닝〉 인터뷰 · 아레나 옴므 플러스 2026.03 — 최애 멜로로 먼저 꼽음"],
+    ["양들의 침묵", "The Silence of the Lambs", "1991", "", "", "〈하이파이브〉 인터뷰 · 씨네플레이·일간스포츠 2025 — 영춘 역 참고"],
     ["햄넷", "Hamnet", "2025"],
     ["씨너스: 죄인들", "Sinners", "2025"],
     ["오펜하이머", "Oppenheimer", "2023"],
@@ -1034,7 +1043,7 @@ const picks = {
     ["불꽃처럼 나비처럼", "", "2009"],
     ["동사서독", "東邪西毒", "2009"],
     ["점퍼", "Jumper", "2008"],
-    ["다크 나이트", "The Dark Knight", "2008"],
+    ["다크 나이트", "The Dark Knight", "2008", "", "", "〈백은하의 주고받고〉 2026.11 — 좋아하는 배우 히스 레저"],
     ["고死: 피의 중간고사", "", "2008"],
     ["본 얼티메이텀", "The Bourne Ultimatum", "2007"],
     ["밀양", "", "2007"],
@@ -1065,19 +1074,19 @@ const picks = {
     ["8월의 크리스마스", "", "1998"],
     ["타이타닉", "Titanic", "1997"],
     ["비트", "", "1997"],
-    ["첨밀밀", "甜蜜蜜", "1996"],
+    ["첨밀밀", "甜蜜蜜", "1996", "", "", "〈백은하의 주고받고〉 2026.11 — “맨날 다시 봐요”"],
     ["토이스토리", "Toy Story", "1995"],
     ["비포 선라이즈", "Before Sunrise", "1995"],
     ["러브레터", "ラブレター", "1995"],
     ["중경삼림", "重慶森林", "1994"],
     ["패왕별희", "霸王别姬", "1993"],
-    ["여인의 향기", "Scent of a Woman", "1992"],
-    ["아이다호", "My Own Private Idaho", "1991"],
+    ["여인의 향기", "Scent of a Woman", "1992", "", "", "〈백은하의 주고받고〉 2026.11 — 알 파치노 · 휴대폰 이름을 ‘Scent’로"],
+    ["아이다호", "My Own Private Idaho", "1991", "", "", "〈백은하의 주고받고〉 2026.11 — 리버 피닉스의 묘한 연약함"],
     ["천장지구", "天若有情", "1990"],
     ["아비정전", "阿飛正傳", "1990"],
     ["첩혈쌍웅", "喋血雙雄", "1989"],
     ["전망 좋은 방", "A Room with a View", "1985"],
-    ["뜨거운 오후", "Dog Day Afternoon", "1975"],
+    ["뜨거운 오후", "Dog Day Afternoon", "1975", "", "", "〈백은하의 주고받고〉 2026.11 — 좋아하는 배우 알 파치노"],
     ["형사 서피코", "Serpico", "1973"],
     ["대부", "The Godfather", "1972"],
     ["이유없는 반항", "Rebel Without a Cause", "1955"]
@@ -1086,7 +1095,28 @@ const picks = {
     ["At My Worst", "Pink Sweat$", "2020"],
     ["comethru", "Jeremy Zucker", "2018"],
     ["Shallow", "Lady Gaga & Bradley Cooper", "2018"],
-    ["Best Part", "Daniel Caesar & H.E.R.", "2017"]
+    ["Best Part", "Daniel Caesar & H.E.R.", "2017"],
+    ["Peaches", "Justin Bieber", "2021"],
+    ["Die For You", "Justin Bieber", "2021"],
+    ["Hold On", "Justin Bieber", "2021"],
+    ["걱정말아요 그대", "이적", "2015"],
+    ["We Don't Talk Anymore", "Charlie Puth", "2016"],
+    ["The Man Who Can't Be Moved", "The Script", "2008"],
+    ["Love Yourself", "Justin Bieber", "2015"],
+    ["Fix You", "Coldplay", "2005"],
+    ["Paradise", "Coldplay", "2011"],
+    ["Mirrors", "Justin Timberlake", "2013"],
+    ["My Love", "Justin Timberlake", "2006"],
+    ["Man in the Mirror", "Michael Jackson", "1987"],
+    ["Love Never Felt So Good", "Michael Jackson", "2014"],
+    ["Risk It All", "Bruno Mars", "2026"],
+    ["당신은 참..", "성시경", "2008"],
+    ["너의 모든 순간", "성시경", "2014"],
+    ["All of Me", "John Legend", "2013"],
+    ["거짓말 거짓말 거짓말", "이적", "2007"],
+    ["Feels Like Makin' Love", "D'Angelo", "2000"],
+    ["Mind Trick", "Jamie Cullum", "2005"],
+    ["니가 부르는 나의 이름", "GOT7", "2019"]
   ],
   "책":[
     ["인간실격", "다자이 오사무", "소설"],
@@ -1178,14 +1208,14 @@ const picks = {
   ]
 };
 Object.entries(picks).forEach(([k,L])=>k!=='책'&&L.sort((a,b)=>(b[2]||'').localeCompare(a[2]||'')));
-let ptab = "영화", plim = 20;
+let ptab = "영화 · 드라마", plim = 20;
 function renderP(){
   $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';plim=20;renderP()">${k}</button>`).join('');
   const L = picks[ptab];
-  const H = {"영화":["제목","원제","개봉연도"],"음악":["곡명","아티스트","발매연도"],"책":["제목","저자","장르"]}[ptab];
+  const H = {"영화 · 드라마":["제목","원제","연도","구분"],"음악":["곡명","아티스트","발매연도"],"책":["제목","저자","장르"]}[ptab];
   $('#picklist').innerHTML = L.length
-    ? `<table class="ptbl"><thead><tr><th class="no">No.</th><th>${H[0]}</th><th>${H[1]}</th><th class="yr">${H[2]}</th></tr></thead><tbody>${
-        L.slice(0,plim).map((x,i)=>`<tr><td class="no">${i+1}</td><td class="tt">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]} ↗</a>`:x[0]}${x[4]?` <a class="aud" href="https://www.youtube.com/playlist?list=${x[4]}" target="_blank" rel="noopener">🎧 진영 낭독 ↗</a>`:''}</td><td class="og">${x[1]||'–'}</td><td class="yr">${x[2]}</td></tr>`).join('')
+    ? `<table class="ptbl"><thead><tr><th class="no">No.</th><th>${H[0]}</th><th>${H[1]}</th><th class="yr">${H[2]}</th>${H[3]?`<th class="gb">${H[3]}</th>`:''}</tr></thead><tbody>${
+        L.slice(0,plim).map((x,i)=>`<tr><td class="no">${i+1}</td><td class="tt">${x[3]?`<a href="${x[3]}" target="_blank" rel="noopener">${x[0]} ↗</a>`:x[0]}${x[4]?` <a class="aud" href="https://www.youtube.com/playlist?list=${x[4]}" target="_blank" rel="noopener">🎧 진영 낭독 ↗</a>`:''}${x[5]?`<span class="psrc">${x[5]}</span>`:''}</td><td class="og">${x[1]||'–'}</td><td class="yr">${x[2]}</td>${H[3]?`<td class="gb">${x[6]||'영화'}</td>`:''}</tr>`).join('')
       }</tbody></table>`
     : `<div class="pempty">${ptab} 목록을 준비하고 있어요.</div>`;
   $('#pmore').style.display = L.length>plim ? '' : 'none';
