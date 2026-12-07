@@ -96,6 +96,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .vc .yr{font-size:12px;color:var(--deep);font-weight:600}
 .vc .nm{font-weight:700;font-size:16px;line-height:1.35}
 .vc .rl{font-size:13px;color:var(--sub)}
+.ott,.etc li .ott{color:var(--deep);font-weight:500;font-size:12.5px}
+.ottnote{font-size:11.5px;color:var(--sub);font-weight:400;margin-left:8px}
 .vc .src{font-size:12px;color:var(--sub);margin-top:auto;padding-top:6px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .mini{font:600 12px "Pretendard Variable";border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
@@ -111,8 +113,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ivt .h{font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--sub);margin:1.6em 0 .4em}
 .ivt .h + p{font-size:12.5px;color:var(--sub)}
 .ivt .ivsrc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
-.mini.ivb{background:var(--deep);border-color:var(--deep);color:#fff}
-.mini.ivb:hover{background:#b45a78;border-color:#b45a78;color:#fff}
+.mini.ivb{background:var(--pink);border-color:var(--pink2);color:#9e4a66}
+.mini.ivb:hover{background:var(--pink2);border-color:var(--pink2);color:#fff}
 .mini:hover{border-color:var(--pink2);color:var(--deep)}
 .slinks{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 .mini .dsi{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
@@ -127,7 +129,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ptbl .gb{white-space:nowrap;text-align:center;font-size:.85em}
 .ptbl .psrc{display:block;margin-top:3px;font-size:.74em;font-weight:400;color:var(--deep);opacity:.65}
 .ptbl .aud{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--bg2);color:var(--deep);font-size:.78em;text-decoration:none;white-space:nowrap}
-.etc .ebtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.etc li a.elk{cursor:pointer;white-space:nowrap}
 
 /* music */
 .player{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;background:var(--card);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
@@ -177,7 +179,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ptbl .tt a{color:inherit;text-decoration:none}
 .ptbl .og{color:var(--sub)}
 .ptbl .og.msrc{font-size:.86em;line-height:1.55}
-.ptbl .porig{display:block;margin-top:3px;font-size:.78em;font-weight:500;color:#8a9bb0;letter-spacing:.01em}
+.ptbl .porig{display:block;margin-top:3px;font-size:.78em;font-weight:500;color:#b98c9b;letter-spacing:.01em}
 .ptbl .yr{width:84px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.ptbl{font-size:13px}.ptbl th,.ptbl td{padding:10px 8px}.ptbl .no{width:30px}.ptbl .yr{width:56px}}
 .morebar{display:flex;justify-content:center;gap:8px;margin-top:16px}
@@ -537,9 +539,11 @@ const lives = {
     ["D1Y-xmpuzHg","2026.10.30 · KBS2","서른 즈음에 외","원곡: 김광석 · 더 시즌즈 라이브 모음","KBS 한국방송"],
     ["kZ6et9sanKQ","2026.05.29 · KBS","리무진서비스 EP.217","당신은 참.. (성시경) · All of Me (John Legend) · 거짓말 거짓말 거짓말 (이적)","KBS Kpop"],
     ["to3sjq-CAvA","2026.05.29","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
+    ["Lho0YdTRqwc","2025.06.06","City Of Stars (with 이재인 · 정용화)","원곡: Ryan Gosling & Emma Stone · 정용화의 엘피룸 EP.08","정용화의 엘피룸 LP Room"],
     ["0IMwrLxImmo","2021.03.25 · 인스타 라이브","At My Worst 외 3곡 (기타 커버)","At My Worst (Pink Sweat$)<br>comethru (Jeremy Zucker)<br>Shallow (Lady Gaga & Bradley Cooper)<br>Best Part (Daniel Caesar & H.E.R.)","rcsj9909"],
     ["6Xg8w_XzysM","2018.12.02 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
-    ["rVUlHPx3ta4","2018.11.25 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"]
+    ["rVUlHPx3ta4","2018.11.25 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"],
+    ["dkP1O3HqVPc","2017.03.24 · 채널A","I Love You","원곡: 포지션 · 싱데렐라 19회 개인기","play 채널A"]
   ],
   "OST":[
     ["b6RCtAC2ht4","2022.09.14 · CGV","You Can Be Loved (with 백아연)","프린세스 아야 OST · 바리 왕자 목소리 · 뮤직비디오","CGV 공식",[["HPvRF1vGNRo","더빙 메이킹 220906"],["9MmCsSzBcQQ","스페셜 예고편 220824"],["7-6IcBna21A","듀엣 챌린지 · 바리왕자 편 220929"]]],
@@ -573,6 +577,10 @@ function renderL(){
 }
 
 /* ---------- FILM ---------- */
+// OTT 시청처 (2026.12 기준) — N 넷플릭스 · T 티빙 · W 웨이브 · A 왓챠 · D 디즈니+ · C 쿠팡플레이
+const OTTN = {N:'넷플릭스',T:'티빙',W:'웨이브',A:'왓챠',D:'디즈니+',C:'쿠팡플레이'};
+const OTTS = {"100일의 거짓말":"TN","샤이닝":"N","미지의 서울":"TN","마녀":"TNC","유미의 세포들 시즌2":"T","유미의 세포들":"T","악마판사":"T","화양연화 - 삶이 꽃이 될 때":"T","사이코메트리 그녀석":"T","하이파이브":"D","크리스마스 캐럴":"TN","야차":"N","닭강정":"N","재벌집 막내아들":"TNDW","푸른 바다의 전설":"A","드림하이 2":"WA"};
+const OTT = t => OTTS[t] ? `<span class="ott" title="OTT 2026.12 기준">${[...OTTS[t]].map(c=>OTTN[c]).join(' · ')}</span>` : '';
 function card(id,yr,nm,rl,src,btns){
   // id 앞에 '!'가 붙으면 퍼가기가 막힌 영상 → 유튜브 새 창으로 열기
   const ext = id.startsWith('!'), v = ext ? id.slice(1) : id;
@@ -580,7 +588,7 @@ function card(id,yr,nm,rl,src,btns){
   if (ext) src += ' · 유튜브에서 보기 ↗';
   return `<div class="vc" onclick="${go}">
     <div class="th" style="background-image:url(${TH(v)})"><span class="play"></span></div>
-    <div class="bd"><span class="yr">${yr}</span><span class="nm">${nm}</span>${rl?`<span class="rl">${rl}</span>`:''}
+    <div class="bd"><span class="yr">${yr}</span><span class="nm">${nm}</span>${rl||OTT(nm)?`<span class="rl">${[rl,OTT(nm)].filter(Boolean).join(' · ')}</span>`:''}
     ${btns||''}<span class="src">${src}</span></div></div>`;
 }
 const film = {
@@ -591,7 +599,7 @@ const film = {
     ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"]]],
     ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"]]],
     ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"]]],
-    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"]]],
+    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 / 강이삭 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"]]],
     ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"]]],
     ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"]]],
     ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
@@ -602,7 +610,7 @@ const film = {
     ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"]]]
   ],
   "방송 예능":[
-    ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브"],
+    ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브",[["nldW557D3gE","쇼츠 · 하지하지마"],["Q8OxA7tfehA","쇼츠 · 다 사연이 있었던 퍼포먼스"],["5SyWeVnzxLw","쇼츠 · 물러설 수 없었던 ‘이 무대’"],["yltCIzphBSE","쇼츠 · 기본기 마스터하고 꺼드럭"]]],
     ["jA2APksEpJ4","2026.12.03 · JTBC","진선규 X 진영 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
     ["n39HwYP_xlM","2026.11.21 · SBS","런닝맨 박진영 모음집","옛날 예능 빽능 · 런닝맨 모음","SBS 옛날 예능 - 빽능"],
     ["EQyUprrNt04","2026.11.19 · JTBC","히데오상 박진영 춤사위 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
@@ -622,7 +630,8 @@ const film = {
     ["J69S3XyZBOA","2018.11.25 · 12.02 · MBC","복면가왕 179·180회","'할리우드 토끼' 출연","MBCentertainment"],
     ["-FrlTa2lsMA","2018.03.10 · JTBC","아는 형님 118회","GOT7 게스트 출연","JTBC Voyage"],
     ["khUsz7tL4XE","2018.02.23 ~ 03.23 · MBC","발칙한 동거 빈방있음 30~33회","한혜연 · 피오와 동거 · 30회 Awkward first meeting","MBCentertainment",[["1b4F1IfnY8I","30회 · 선공개 동거 조건"],["phBxMMULoAQ","30회 · Can not you sleep a lot?"],["2Mo7EzVvlM0","30회 · Let’s learn to skate together"],["zWLd-xEP7fk","30회 · I’ll show you my room"],["iyseq9V3Qnw","31회 · 선공개 춤 선생 진영"],["xNuc1JfQ9dw","31회 · Let’s play with my sister"],["geQLs_qSKBA","31회 · You are so handsome!"],["jpqXIO1PFbQ","31회 · Learn to dance to me!"],["ybC2rtcVmAw","31회 · Take a picture before you eat!"],["J4jBsl4XSOs","32회 · 선공개 편집숍 나들이"],["MYGU4C3B_ZE","32회 · You are so cute!"],["QfFiHkmcmqg","32회 · Can we go to the movies?"],["mI0z6L4_uno","33회 · I’ll prepare breakfast"],["jElASgM4u4U","33회 · You are good at cooking!"],["q5YJBAT-JtM","33회 · Why are you surprised me!"]]],
-    ["UAeCBXoVpLU","2017.11.04 · 11.18 · SBS","마스터키 4·6회","출연","SBS 옛날 예능 - 빽능"]
+    ["UAeCBXoVpLU","2017.11.04 · 11.18 · SBS","마스터키 4·6회","출연","SBS 옛날 예능 - 빽능"],
+    ["dkP1O3HqVPc","2017.03.24 · 채널A","싱데렐라 19회","GOT7 게스트 출연 · 진영 개인기 (포지션 ‘I Love You’)","play 채널A"]
   ],
   "유튜브":[
     ["mFHeXIbxhIM","2026.11.24 · 유튜브","데식이들 · 원필 x PARK JINYOUNG","[CODE#] IN SEOUL 콘서트 비하인드 · 원필(DAY6)","DAY6"],
@@ -637,6 +646,7 @@ const film = {
     ["Q_P1VA8aef0","2025.05.30 · 유튜브","할명수 EP.238","박보영 · 류경수와 함께","할명수"],
     ["YYI-fGoCGfI","2025.05.29 · 유튜브","정용화의 엘피룸 EP.08","이재인과 함께","정용화의 엘피룸 LP Room"],
     ["yXEahbDU4Tw","2025.05.23 · tvN DRAMA","티벤터뷰 · 미지의 서울","첫 방송 하루 전 · 박보영 · 류경수와 함께","tvN DRAMA"],
+    ["ENd-eMZUP3w","2025.02.20 · 유튜브","유인라디오 · 만날사람인나 EP.8","노정의와 함께 · ‘마녀’ 편","유인라디오"],
     ["!L9N4zQ0zDNM","2025.02.12 · 유튜브","나래식 EP.21","노정의와 함께 · 마녀 뒤풀이","나래식"],
     ["mzLqulK64tg","2021.07.13 · tvN DRAMA","티벤터뷰 · 악마판사","지성 · 김민정 · 박규영과 함께","tvN DRAMA"],
     ["aRVY5JvehLw","2020.04.03 · tvN DRAMA","티벤터뷰 · 화양연화","전소니와 함께","tvN DRAMA",[["f5kZRAezuis","2편 · 극강의 티키타카"]]]
@@ -650,39 +660,43 @@ const film = {
     ["b2mQCo6a9J8","2022.03.31 · SBS 파워FM","김영철의 파워FM","‘야차’ 박해수와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"]
   ],
   "오디오북":[
-    ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","으아 (팬 업로드)",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","모아보기","pl"],["QFT7nXT-QM0","소개"],["TvZchUENmgI","비하인드"],["BckdCLoP3PM","NG 모음"]]],
-    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","으아 (팬 업로드)",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","모아보기","pl"],["kmAfRNpoGEY","녹음 비하인드"]]]
+    ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","팬 업로드",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","모아보기","pl"],["QFT7nXT-QM0","소개"],["TvZchUENmgI","비하인드"],["BckdCLoP3PM","NG 모음"]]],
+    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","팬 업로드",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","모아보기","pl"],["kmAfRNpoGEY","녹음 비하인드"]]]
   ],
-  "광고":[
-    ["zPsW4UHFp_M","2026","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식"],
-    ["uTY5tnLydKI","2026","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식"],
-    ["7drd9Ofl160","2025","덴티스테 미니무비 'Happy New Breath'","주연","덴티스테코리아 공식",[["DWf6ysvlr0U","티저"],["7y7jDDV0GqE","촬영 비하인드 · BH"]]]
+  "광고 · 홍보":[
+    ["zPsW4UHFp_M","2026.07","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식"],
+    ["d8Dq7tNTsTQ","2026.06","네이버페이 Npay 마카오 편","진영이 알려주는 마카오 즐기는 방법 · WALK, EAT, TAP (쇼츠)","네이버페이 Npay 공식",[["eYseT5gKX1M","여행코스 대공개"],["-IS2VthmVPs","애프터눈 티 · QR 결제"]]],
+    ["uTY5tnLydKI","2026.04","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식"],
+    ["7drd9Ofl160","2025.10","덴티스테 미니무비 'Happy New Breath'","주연","덴티스테코리아 공식",[["PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4","광고 영상 모아보기","pl"],["DWf6ysvlr0U","티저"],["7y7jDDV0GqE","촬영 비하인드 · BH"]]],
+    ["-et5T6tjdqA","2021.09","컨셉코리아 뉴욕 2022 S/S · 노앙(NOHANT) 패션 필름","연출 구교환 × 이옥섭 [2x9HD] · 백성철과 함께","[2x9HD] 구교환 × 이옥섭",[["kVE4bx6ECX8","3개 브랜드 통합본 · KOCCA"],["l1GjxSSyVSk","티저"]]],
+    ["pMjscNVj4p0","2021.09","MMCA 현대차 시리즈 2021 · 「미지에서 온 소식: 자유의 마을」","문경원 & 전준호 2채널 영상 작품 screen B 주연 · 박정민과 함께 · 국립현대미술관 서울 전시 (2021.09.03~2022.02.20)","팬 업로드",[["Ss1aqrT3pbo","전시 홍보영상 · MMCA"]]]
   ]
 };
-const EV = (id,t,l) => `<button class="mini" onclick="openM('${id}','${t} · ${l}')">${YTI}${l}</button>`;
+const EV = (id,t,l) => `<a class="elk" href="https://www.youtube.com/watch?v=${id}" onclick="event.preventDefault();openM('${id}','${t} · ${l}')">${l} ↗</a>`;
 const etc = {
-  "드라마":[`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
+  "드라마":[`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,`2017 <span>마술학교</span> 이나라 (JTBC 웹드라마 · 주연) ${EV('MU1Gg4c1uko','마술학교','메이킹 · JTBC')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령","2015 <span>드림나이트</span> 주니어 (본인 역 · 웹드라마)",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
   "영화":[`2022 <span>프린세스 아야</span> 바리 왕자 (목소리) ${EV('7iBCzsuEVlc','프린세스 아야','메인 예고편')}`,`2017 <span>눈발</span> 민식 (주연) ${EV('6aZ51Qs50kw','눈발','메인 예고편')} ${EV('jZO0YT_C1uc','눈발','출발! 비디오여행')}`],
-  "광고":[
+  "광고 · 홍보":[
     "2026 <span>매일두유</span> · <a href='https://www.mt.co.kr/living/2026/12/01/2026120109293399302' target='_blank' rel='noopener'>모델 발탁 기사 ↗</a>",
-    `2026 <span>템퍼 TEMPUR</span> · <a href='https://blog.naver.com/bhent/224270794015' target='_blank' rel='noopener'>VOGUE X TEMPUR 비하인드 ↗</a>`,
-    "2026 <span>디오프러스</span> · <a href='https://blog.naver.com/bhent/224339240816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
-    "2026 <span>네이버페이</span>",
-    "2025 <span>덴티스테</span> · <a href='https://blog.naver.com/bhent/224055508816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
+    `2026 <span>템퍼 TEMPUR</span> · <a href='https://www.youtube.com/watch?v=uTY5tnLydKI' target='_blank' rel='noopener'>광고 영상 ↗</a> · <a href='https://blog.naver.com/bhent/224270794015' target='_blank' rel='noopener'>VOGUE X TEMPUR 비하인드 ↗</a>`,
+    "2026 <span>디오프러스</span> · <a href='https://www.youtube.com/watch?v=zPsW4UHFp_M' target='_blank' rel='noopener'>브랜드 영상 ↗</a> · <a href='https://blog.naver.com/bhent/224339240816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
+    "2026 <span>네이버페이</span> · <a href='https://www.youtube.com/shorts/d8Dq7tNTsTQ' target='_blank' rel='noopener'>마카오 광고 영상 ↗</a>",
+    "2025 <span>덴티스테</span> · <a href='https://www.youtube.com/playlist?list=PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4' target='_blank' rel='noopener'>광고 영상 모아보기 ↗</a> · <a href='https://blog.naver.com/bhent/224055508816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
     "2025 <span>몰튼 브라운</span>",
     "2022 <span>메디힐</span> · <a href='https://www.marieclairekorea.com/beauty/2022/09/mediheal_jinyoung/' target='_blank' rel='noopener'>마리끌레르 10월호 뷰티 화보 ↗</a>","2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
+    "2021 <span>노앙 NOHANT</span> 컨셉코리아 뉴욕 2022 S/S 패션 필름 · <a href='https://www.youtube.com/watch?v=-et5T6tjdqA' target='_blank' rel='noopener'>영상 ↗</a>","2021 <span>MMCA 현대차 시리즈 2021</span> 「미지에서 온 소식: 자유의 마을」 영상 작품 · <a href='https://www.youtube.com/watch?v=Ss1aqrT3pbo' target='_blank' rel='noopener'>전시 홍보영상 · MMCA ↗</a>",
     "2020 <span>톰 포드 뷰티</span>","2015 <span>SK텔레콤</span> Let's Be Strange"],
-  "방송 예능":["2023 <span>75회 위문열차</span> MC","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2015–2016 <span>엠카운트다운</span> MC"]
+  "방송 예능":["2023 <span>75회 위문열차</span> MC","2022 <span>잠적</span> 디스커버리 채널 코리아 · 박진영 편 2부작 (10.06 · 10.13)","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2015–2016 <span>엠카운트다운</span> MC"]
 };
 let ftab="드라마";
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
-  const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 오디오북 · 광고','g2',['방송 예능','유튜브','라디오','오디오북','광고']]];
+  const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 오디오북 · 광고 · 홍보','g2',['방송 예능','유튜브','라디오','오디오북','광고 · 홍보']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     f[5]?`<div class="btns">${f[5].map(b=>`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
-  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 진행 · MC','광고':'광고 모델 이력'}[ftab]||'그 외 출연작'}</b><ul>${etc[ftab].map(e=>`<li>${e.replace(/\s*(<button[\s\S]*)$/,'<div class="ebtns">$1</div>')}</li>`).join('')}</ul>`;
+  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.indexOf('<a class="elk"'), txt=(i<0?e:e.slice(0,i)).trim(), lk=i<0?'':e.slice(i).trim().replace(/\s+(?=<a class="elk")/g,' · ');return `<li>${[txt,OTT(t),lk].filter(Boolean).join(' · ')}</li>`}).join('')}</ul>`;
 }
 renderF();
 renderL();
@@ -1142,10 +1156,10 @@ const picks = {
     ["이유없는 반항", "Rebel Without a Cause", "1955"]
   ],
   "음악":[
-    ["At My Worst", "Pink Sweat$", "2020"],
-    ["comethru", "Jeremy Zucker", "2018"],
-    ["Shallow", "Lady Gaga & Bradley Cooper", "2018"],
-    ["Best Part", "Daniel Caesar & H.E.R.", "2017"],
+    ["At My Worst", "Pink Sweat$", "2020", "", "", "출처 · 인스타 라이브 기타 커버 (2021.03.25)"],
+    ["comethru", "Jeremy Zucker", "2018", "", "", "출처 · 인스타 라이브 기타 커버 (2021.03.25)"],
+    ["Shallow", "Lady Gaga & Bradley Cooper", "2018", "", "", "출처 · 인스타 라이브 기타 커버 (2021.03.25)"],
+    ["Best Part", "Daniel Caesar & H.E.R.", "2017", "", "", "출처 · 인스타 라이브 기타 커버 (2021.03.25)"],
     ["Peaches", "Justin Bieber", "2021"],
     ["Die For You", "Justin Bieber", "2021"],
     ["Hold On", "Justin Bieber", "2021"],
@@ -1158,15 +1172,42 @@ const picks = {
     ["Mirrors", "Justin Timberlake", "2013"],
     ["My Love", "Justin Timberlake", "2006"],
     ["Man in the Mirror", "Michael Jackson", "1987"],
-    ["Love Never Felt So Good", "Michael Jackson", "2014"],
-    ["Risk It All", "Bruno Mars", "2026"],
-    ["당신은 참..", "성시경", "2008"],
+    ["Love Never Felt So Good", "Michael Jackson", "2014", "", "", "출처 · 버블 라이브 (2026.06.29)"],
+    ["Risk It All", "Bruno Mars", "2026", "https://www.youtube.com/watch?v=kZ6et9sanKQ", "", "출처 · 〈리무진서비스〉 EP.217 최근 듣는 노래 (2026.05)"],
+    ["당신은 참..", "성시경", "2008", "https://www.youtube.com/watch?v=kZ6et9sanKQ&t=301s", "", "출처 · 〈리무진서비스〉 EP.217 라이브 (2026.05)"],
     ["너의 모든 순간", "성시경", "2014"],
-    ["All of Me", "John Legend", "2013"],
-    ["거짓말 거짓말 거짓말", "이적", "2007"],
+    ["All of Me", "John Legend", "2013", "https://www.youtube.com/watch?v=kZ6et9sanKQ&t=1209s", "", "출처 · 〈리무진서비스〉 EP.217 라이브 (2026.05)"],
+    ["거짓말 거짓말 거짓말", "이적", "2007", "https://www.youtube.com/watch?v=kZ6et9sanKQ&t=1852s", "", "출처 · 〈리무진서비스〉 EP.217 라이브 (2026.05) · 버블 라이브 직접 부름 (2026.08.25)"],
     ["Feels Like Makin' Love", "D'Angelo", "2000"],
     ["Mind Trick", "Jamie Cullum", "2005"],
-    ["니가 부르는 나의 이름", "GOT7", "2019"]
+    ["니가 부르는 나의 이름", "GOT7", "2019"],
+    ["Glimpse of Us", "Joji", "2022", "", "", "출처 · 버블 라이브 직접 부름 (2024.12.25)"],
+    ["L'AMOUR DE MA VIE", "Billie Eilish", "2024", "", "", "출처 · 버블 라이브 오늘의 노래 추천 (2025.01.14)"],
+    ["I Think They Call This Love", "Elliot James Reay", "2024", "", "", "출처 · 버블 라이브 (2025.01.14)"],
+    ["좋아해..", "죠지", "2021", "", "", "출처 · 버블 라이브 직접 부름 (2025.04.06 · 04.20)"],
+    ["멸종위기사랑", "이찬혁", "2025", "", "", "출처 · 버블 라이브 노래 추천 (2025.08.21)"],
+    ["동그라미", "최유리", "2020", "", "", "출처 · 버블 라이브 요즘 즐겨 듣는 노래 (2025.10.07 · 12.24)"],
+    ["GO BABY", "Justin Bieber", "2025", "", "", "출처 · 버블 라이브 (2025.10.07)"],
+    ["처음 느낌 그대로", "이소라", "1995", "", "", "출처 · 버블 라이브 직접 부름 (2025.10.07)"],
+    ["鱗 (우로코)", "하타 모토히로", "2007", "", "", "출처 · 버블 라이브 가장 좋아하는 일본 노래 (2025.10.07)"],
+    ["한번만 더", "소수빈", "2024", "", "", "출처 · 버블 라이브 최근 좋아하는 노래 (2025.12.30)"],
+    ["0+0", "한로로", "2025", "", "", "출처 · 버블 라이브 요즘 듣는 노래 (2026.06.29)"],
+    ["세월이 가면", "최호섭", "1988", "", "", "출처 · 버블 라이브 직접 부름 (2026.08.25)"],
+    ["luther", "Kendrick Lamar & SZA", "2024", "", "", "출처 · 버블 라이브 요즘 듣는 노래 (2026.09.08)"],
+    ["사랑한다는 말은 부끄러운 게 아냐", "구름", "2026", "", "", "출처 · 버블 생일 라이브 (2026.09.22)"],
+    ["막사랑", "최유리", "2026", "", "", "출처 · 버블 생일 라이브 (2026.09.22)"],
+    ["Somethin Bout It", "Blxst", "2026", "", "", "출처 · 버블 생일 라이브 (2026.09.22)"],
+    ["Let It Be (원곡: The Beatles)", "Music Travel Love", "2024", "", "", "출처 · 버블 생일 라이브 (2026.09.22)"],
+    ["《오디세이》 사운드트랙", "Ludwig Göransson", "2026", "", "", "출처 · 버블 생일 라이브 (2026.09.22)"],
+    ["Paris in the Rain", "Lauv", "2017", "https://www.youtube.com/watch?v=w94KfA_XDbo", "", "출처 · BH 〈BHIND〉 우중충한 날 추천곡 (2026.10)"],
+    ["ENCORE", "GOT7", "2021", "https://www.youtube.com/watch?v=Qu3NAL_-dfE", "", "출처 · BH 〈bH터뷰〉 지금 들려주고 싶은 갓세븐 곡 (2021.04)"],
+    ["It's Beginning to Look a Lot Like Christmas", "캐럴", "1951", "https://www.youtube.com/watch?v=lXu_fKJfiOk", "", "출처 · 데이즈드 2026.12월호 〈올해의 진영〉 끝인사 뒤 부른 캐럴 · 버블 라이브 직접 부름 (2024.12.25)"],
+    ["Hey Jude", "The Beatles", "1968", "https://www.youtube.com/watch?v=YYI-fGoCGfI&t=545s", "", "출처 · 〈정용화의 엘피룸〉 EP.08 (2025.05) 직접 고른 인생 OST"],
+    ["알 수 없는 인생", "이문세", "2006", "https://www.youtube.com/watch?v=YYI-fGoCGfI&t=1525s", "", "출처 · 〈정용화의 엘피룸〉 EP.08 (2025.05) 직접 고른 인생 OST · 버블 라이브 굿바이송 (2025.10.07)"],
+    ["바라봐줘요", "죠지", "2019", "https://www.youtube.com/watch?v=YYI-fGoCGfI&t=365s", "", "출처 · 〈정용화의 엘피룸〉 EP.08 (2025.05) 플레이리스트"],
+    ["아티스트 추천", "Jacob Collier", "–", "https://www.youtube.com/watch?v=Qu3NAL_-dfE", "", "출처 · BH 〈bH터뷰〉 요즘 듣는 가수 (2021.04)"],
+    ["아티스트 추천", "Bad Bunny", "–", "https://www.youtube.com/watch?v=kZ6et9sanKQ", "", "출처 · 〈리무진서비스〉 EP.217 최근 자주 듣는 음악 (2026.05) · 버블 라이브 (2026.06.29 · 08.25)"],
+    ["생각을 멈추다 보면", "최유리", "2023", "https://www.youtube.com/watch?v=YYI-fGoCGfI&t=365s", "", "출처 · 〈정용화의 엘피룸〉 EP.08 (2025.05) 플레이리스트"]
   ],
   "책":[
     ["비하인드 도어", "B. A. 패리스", "소설", "", "", "출처 · X @coded4d9dc"],
@@ -1175,13 +1216,13 @@ const picks = {
     ["나를 보내지마", "가즈오 이시구로", "소설", "", "", "출처 · X @coded4d9dc"],
     ["남아있는 나날", "가즈오 이시구로", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["사랑 후에 오는 것들", "공지영, 츠지 히토나리", "소설", "", "", "출처 · X @jy0922_mxm"],
-    ["감정교육", "귀스타브 플로베르", "소설", "", "", "출처 · minumworld 블로그"],
+    ["감정교육", "귀스타브 플로베르", "소설", "https://m.blog.naver.com/minumworld/221299613721", "", "출처 · 〈릿터〉 12호 인터뷰 (2018)"],
     ["미움받을 용기", "기시미 이치로, 고가 후미타케", "인문", "", "", "출처 · X @coded4d9dc"],
-    ["구해줘", "기욤 뮈소", "소설", "", "", "출처 · minumworld 블로그"],
+    ["구해줘", "기욤 뮈소", "소설", "https://m.blog.naver.com/minumworld/221299613721", "", "출처 · 〈릿터〉 12호 인터뷰 (2018)"],
     ["내일", "기욤 뮈소", "소설", "", "", "출처 · X @coded4d9dc"],
     ["당신 거기 있어 줄래요", "기욤 뮈소", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["센트럴 파크", "기욤 뮈소", "소설", "", "", "출처 · X @jy0922_mxm"],
-    ["종이여자", "기욤 뮈소", "소설", "", "", "출처 · minumworld 블로그"],
+    ["종이여자", "기욤 뮈소", "소설", "https://m.blog.naver.com/minumworld/221299613721", "", "출처 · 〈릿터〉 12호 인터뷰 (2018)"],
     ["지금 이 순간", "기욤 뮈소", "소설", "", "", "출처 · X @coded4d9dc"],
     ["인조이 싱가포르", "김미선, 임현지", "여행", "", "", "출처 · X @jy0922_mxm"],
     ["개그맨", "김성중", "소설", "", "", "출처 · X @coded4d9dc"],
@@ -1193,12 +1234,12 @@ const picks = {
     ["오늘의 책은 어디로 사라졌을까", "김재엽", "희곡", "", "", "출처 · X @jy0922_mxm"],
     ["작은 땅의 야수들", "김주혜", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["글자전쟁", "김진명", "소설", "", "", "출처 · X @dainty922"],
-    ["황태자비 납치사건", "김진명", "소설", "", "", "출처 · favorbook 독서 리스트"],
+    ["황태자비 납치사건", "김진명", "소설", "https://www.yes24.com/product/goods/118286898", "", "출처 · 〈읽는 사람〉(민음사) 인터뷰"],
     ["여름을 열어보니 이야기가 웅크리고 있었지", "김화진, 이희주, 박솔뫼, 정기현", "소설", "", "", "출처 · 인스타그램"],
     ["멀리서 빈다", "나태주", "시", "", "", "출처 · X @jy0922_mxm"],
     ["세상에서 가장 아름다운 이별", "노희경", "에세이", "", "", "출처 · X @coded4d9dc"],
     ["그리스인 조르바", "니코스 카잔차키스", "소설", "", "", "출처 · X @dainty922"],
-    ["인간실격", "다자이 오사무", "소설", "", "", "출처 · 유튜브 영상"],
+    ["인간실격", "다자이 오사무", "소설", "https://www.youtube.com/watch?v=0Pk19bJX8rQ", "", "출처 · 〈릿터〉 12호 ‘인생의 책’ · 책 읽어주는 남자 낭독 (2018.10)"],
     ["선한 권력의 탄생", "대커 켈트너", "인문", "", "", "출처 · X @dainty922"],
     ["빅 픽처", "더글라스 케네디", "소설", "", "", "출처 · X @coded4d9dc"],
     ["마네의 연인 올랭피아", "데브라 피너맨", "소설", "", "", "출처 · X @jy0922_mxm"],
@@ -1214,35 +1255,35 @@ const picks = {
     ["별을 담은 배", "무라야마 유카", "소설", "", "", "출처 · X @coded4d9dc"],
     ["69 sixty nine", "무라카미 류", "소설", "", "", "출처 · X @coded4d9dc"],
     ["1Q84", "무라카미 하루키", "소설", "", "", "출처 · X @dainty922"],
-    ["TV 피플", "무라카미 하루키", "소설", "", "", "출처 · favorbook 독서 리스트"],
+    ["TV 피플", "무라카미 하루키", "소설", "https://www.yes24.com/product/goods/118286898", "", "출처 · 〈읽는 사람〉(민음사) 인터뷰"],
     ["도쿄 기담집", "무라카미 하루키", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["바람의 노래를 들어라", "무라카미 하루키", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["버스데이 걸", "무라카미 하루키", "소설", "", "", "출처 · X @dainty922"],
     ["상실의 시대", "무라카미 하루키", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["여자 없는 남자들", "무라카미 하루키", "소설", "", "", "출처 · X @jy0922_mxm"],
-    ["태엽 감는 새", "무라카미 하루키", "소설", "", "", "출처 · favorbook 독서 리스트"],
+    ["태엽 감는 새", "무라카미 하루키", "소설", "https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/", "", "출처 · 〈얼루어〉 인터뷰 (2017.01)"],
     ["해변의 카프카", "무라카미 하루키", "소설", "", "", "출처 · X @coded4d9dc"],
     ["경우", "미나토 가나에", "소설", "", "", "출처 · X @dainty922"],
     ["화차", "미야베 미유키", "소설", "", "", "출처 · X @coded4d9dc"],
     ["천국에서 온 첫번째 전화", "미치 앨봄", "소설", "", "", "출처 · X @coded4d9dc"],
-    ["느림", "밀란 쿤데라", "소설", "", "", "출처 · favorbook 독서 리스트"],
+    ["느림", "밀란 쿤데라", "소설", "https://www.yes24.com/product/goods/118286898", "", "출처 · 〈읽는 사람〉(민음사) 인터뷰"],
     ["무의미의 축제", "밀란 쿤데라", "소설", "", "", "출처 · favorbook 독서 리스트"],
     ["참을 수 없는 존재의 가벼움", "밀란 쿤데라", "소설", "", "", "출처 · minjeong1018 블로그"],
     ["불새 여인이 죽기 전에 죽도록 웃겨줄 생각이야", "바티스트 보리유", "소설", "", "", "출처 · X @coded4d9dc"],
     ["삼미 슈퍼스타즈의 마지막 팬클럽", "박민규", "소설", "", "", "출처 · X @coded4d9dc"],
     ["책은 도끼다", "박웅현", "교양", "", "", "출처 · X @jy0922_mxm"],
-    ["쓸 만한 인간", "박정민", "산문", "", "", "출처 · favorbook 독서 리스트"],
-    ["하쿠와 치히로", "배지환", "에세이", "", "", "출처 · 유튜브 영상"],
+    ["쓸 만한 인간", "박정민", "산문", "https://www.yes24.com/product/goods/118286898", "", "출처 · 〈읽는 사람〉(민음사) 인터뷰"],
+    ["하쿠와 치히로", "배지환", "에세이", "https://www.youtube.com/watch?v=vVfMOKpui6E", "", "출처 · 책 읽어주는 남자 낭독 (2018.09)"],
     ["베르나르 베르베르의 상상력 사전", "베르나르 베르베르", "에세이", "", "", "출처 · X @jy0922_mxm"],
     ["제3인류", "베르나르 베르베르", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["어디로 가야할지 모르는 당신에게", "변지영", "에세이", "", "", "출처 · X @coded4d9dc"],
     ["롤리타", "블라디미르 나보코프", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["아버지에게 묻다", "빈센트 스태니포스", "에세이"],
     ["우리집", "사이바라 리에코", "만화", "", "", "출처 · X @jy0922_mxm"],
-    ["혼자 있는 시간의 힘", "사이토 다카시", "자기계발", "", "", "출처 · 유튜브 영상"],
+    ["혼자 있는 시간의 힘", "사이토 다카시", "자기계발", "https://www.youtube.com/watch?v=ylyZ9tI0H9w", "", "출처 · 책 읽어주는 남자 낭독 (2018.10)"],
     ["단순하게 살기", "샤를 와그너", "에세이", "", "", "출처 · X @0922_off"],
     ["투명인간", "성석제", "소설", "", "", "출처 · X @dainty922"],
-    ["약간의 거리를 두다", "소노 아야코", "에세이", "", "", "출처 · 유튜브 영상"],
+    ["약간의 거리를 둔다", "소노 아야코", "에세이", "https://www.youtube.com/watch?v=jRpMK6cptl8", "", "출처 · SBS 독서 캠페인 ‘책과 사람’ (2017.04)"],
     ["낯선 여인의 편지", "슈테판 츠바이크", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["체스 이야기", "슈테판 츠바이크", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["벤자민 버튼의 시간은 거꾸로 간다", "스콧 피츠제럴드", "소설", "", "", "출처 · X @jy0922_mxm"],
@@ -1255,14 +1296,14 @@ const picks = {
     ["시련", "아서 밀러", "희곡", "", "", "출처 · X @coded4d9dc"],
     ["술 취한 코끼리 길들이기", "아잔 브라흐마", "종교", "", "", "출처 · X @jy0922_mxm"],
     ["라쇼몬", "아쿠타가와 류노스케", "소설", "", "", "출처 · minumworld 블로그"],
-    ["온", "안미옥", "시", "", "", "출처 · 유튜브 영상"],
+    ["온", "안미옥", "시", "https://www.youtube.com/watch?v=9VHvImxqwLo", "", "출처 · 책 읽어주는 남자 낭독 (2018.11)"],
     ["벚꽃 동산", "안톤 체호프", "희곡", "", "", "출처 · X @dainty922"],
-    ["낭만적 연애와 그 후의 일상", "알랭 드 보통", "소설", "", "", "출처 · favorbook 독서 리스트"],
-    ["불안", "알랭 드 보통", "에세이", "", "", "출처 · favorbook 독서 리스트"],
-    ["왜 나는 너를 사랑하는가", "알랭 드 보통", "소설", "", "", "출처 · favorbook 독서 리스트"],
+    ["낭만적 연애와 그 후의 일상", "알랭 드 보통", "소설", "https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/", "", "출처 · 〈얼루어〉 인터뷰 (2017.01)"],
+    ["불안", "알랭 드 보통", "에세이", "https://www.harpersbazaar.co.kr/article/38490", "", "출처 · 〈하퍼스 바자〉 인터뷰 (2017.09)"],
+    ["왜 나는 너를 사랑하는가", "알랭 드 보통", "소설", "https://www.elle.co.kr/article/18396", "", "출처 · 〈엘르〉 ‘독서왕 아이돌이 읽는 책’ (2017.05)"],
     ["작가 수첩", "알베르 카뮈", "에세이", "", "", "출처 · X @jy0922_mxm"],
-    ["어린왕자", "앙투안 드 생텍쥐페리", "소설", "", "PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM", "출처 · minumworld 블로그"],
-    ["자기 앞의 생", "에밀 아자르(로맹 가리)", "소설", "", "", "출처 · favorbook 독서 리스트"],
+    ["어린왕자", "앙투안 드 생텍쥐페리", "소설", "https://m.blog.naver.com/minumworld/221299613721", "PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM", "출처 · 〈릿터〉 12호 인터뷰 (2018)"],
+    ["자기 앞의 생", "에밀 아자르(로맹 가리)", "소설", "https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/", "", "출처 · 〈얼루어〉 인터뷰 (2017.01)"],
     ["냉정과 열정사이", "에쿠니 가오리, 츠지 히토나리", "소설", "", "", "출처 · X @coded4d9dc"],
     ["박사가 사랑한 수식", "오가와 요코", "소설", "", "", "출처 · X @coded4d9dc"],
     ["공중그네", "오쿠다 히데오", "소설", "", "", "출처 · X @coded4d9dc"],
@@ -1278,14 +1319,14 @@ const picks = {
     ["눈물을 그치는 타이밍", "이애경", "에세이", "", "", "출처 · X @jy0922_mxm"],
     ["좋은 곳에서 만나요", "이유리", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["일의 기쁨과 슬픔", "장류진", "소설", "", "", "출처 · X @jy0922_mxm"],
-    ["불로의 인형", "장용민", "소설", "", "", "출처 · 유튜브 영상"],
-    ["나에게 고맙다", "전승환", "에세이", "", "", "출처 · 유튜브 영상"],
+    ["불로의 인형", "장용민", "소설", "https://www.youtube.com/watch?v=9yBWf7WAov0", "", "출처 · 책 읽어주는 남자 낭독 (2019.04)"],
+    ["나에게 고맙다", "전승환", "에세이", "https://www.youtube.com/watch?v=WWNObhLCbe0", "", "출처 · 책 읽어주는 남자 낭독 (2016.12)"],
     ["행복해지는 연습을 해요", "전승환", "에세이", "", "", "출처 · X @jy0922_mxm"],
     ["7년의 밤", "정유정", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["호밀밭의 파수꾼", "제롬 데이비드 샐린저", "소설", "", "", "출처 · minjeong1018 블로그"],
     ["오만과 편견", "제인 오스틴", "소설", "", "", "출처 · X @Peachedits922"],
     ["메이즈 러너", "제임스 대시너", "소설", "", "", "출처 · X @coded4d9dc"],
-    ["나의 라임 오렌지 나무", "조제 마우로 지 바스콘셀로스", "소설", "", "", "출처 · 유튜브 영상"],
+    ["나의 라임 오렌지 나무", "조제 마우로 지 바스콘셀로스", "소설", "https://www.youtube.com/watch?v=pRmN-KyMwBk", "", "출처 · 책 읽어주는 남자 낭독 (2018.09)"],
     ["당신이 남겨두고 간 소녀", "조조 모예스", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["미 비포 유(Me Before You)", "조조 모예스", "소설", "", "", "출처 · minjeong1018 블로그"],
     ["로기완을 만났다", "조해진", "소설", "", "", "출처 · 팬 제보"],
@@ -1296,7 +1337,7 @@ const picks = {
     ["해가 지는 곳으로", "최진영", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["밑줄 긋는 남자", "카롤린 봉그랑", "소설", "", "", "출처 · X @coded4d9dc"],
     ["피노키오", "카를로 콜로디", "소설", "", "PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt", "출처 · X @dainty922"],
-    ["Al Pacino: Anatomy of an Actor", "카리나 롱워스", "예술", "", "", "출처 · 유튜브 영상"],
+    ["Al Pacino: Anatomy of an Actor", "카리나 롱워스", "예술", "https://www.youtube.com/watch?v=E1DcNpBpwyI", "", "출처 · 〈백은하의 주고받고〉 (2026.11)"],
     ["11분", "파울로 코엘료", "소설", "", "", "출처 · X @coded4d9dc"],
     ["연금술사", "파울로 코엘료", "소설", "", "", "출처 · X @coded4d9dc"],
     ["로시니 혹은 누가 누구와 잤는가 하는 잔인한 문제", "파트리크 쥐스킨트", "시나리오", "", "", "출처 · X @jy0922_mxm"],
@@ -1306,12 +1347,12 @@ const picks = {
     ["꾸뻬씨의 행복여행", "프랑수아 롤로르", "소설", "", "", "출처 · X @coded4d9dc"],
     ["브람스를 좋아하세요", "프랑수아즈 사강", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["초역 니체의 말", "프리드리히 니체", "인문", "", "", "출처 · X @jy0922_mxm"],
-    ["스물아홉 생일, 1년 후 죽기로 결심했다", "하야마 아마리", "소설", "", "", "출처 · 유튜브 영상"],
+    ["스물아홉 생일, 1년 후 죽기로 결심했다", "하야마 아마리", "소설", "https://www.youtube.com/watch?v=PHDKrqMrxXE", "", "출처 · 책 읽어주는 남자 낭독 (2018.10)"],
     ["앵무새 죽이기", "하퍼 리", "소설", "", "", "출처 · X @jy0922_mxm"],
-    ["소년이 온다", "한강", "소설", "", "", "출처 · minumworld 블로그"],
+    ["소년이 온다", "한강", "소설", "https://m.blog.naver.com/minumworld/221299613721", "", "출처 · 〈릿터〉 12호 인터뷰 (2018)"],
     ["채식주의자", "한강", "소설", "", "", "출처 · X @coded4d9dc"],
     ["연을 쫓는 아이", "할레드 호세이니", "소설", "", "", "출처 · X @jy0922_mxm"],
-    ["슈퍼 만화 삼국지", "허웅", "만화", "", "", "출처 · favorbook 독서 리스트"],
+    ["슈퍼 만화 삼국지", "허웅", "만화", "https://www.yes24.com/product/goods/118286898", "", "출처 · 〈읽는 사람〉(민음사) 인터뷰"],
     ["데미안", "헤르만 헤세", "소설", "", "", "출처 · X @jy0922_mxm"],
     ["오사카 소년 탐정단", "히가시노 게이고", "소설", "", "", "출처 · X @0922_off"],
     ["용의자 X의 헌신", "히가시노 게이고", "소설", "", "", "출처 · X @0922_off"]
