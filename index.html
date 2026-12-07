@@ -17,8 +17,8 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{font-family:"Pretendard Variable",Pretendard,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.ttl{font-family:"Paperlogy","Pretendard Variable",sans-serif}
-body{min-width:1080px}
-.wrap{width:1080px;margin:0 auto;padding:0 20px}
+body{min-width:0}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
 
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:rgba(253,246,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -124,7 +124,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .etc{margin-top:22px;background:var(--card);border-radius:16px;padding:18px 20px;border:1px dashed var(--line)}
 .etc b{font-size:14px}
 .etc ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 20px;margin-top:10px}
-.etc li{font-size:13.5px;color:var(--sub)}
+.etc li{font-size:13.5px;color:var(--sub);position:relative;padding-left:12px}
+.etc li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--pink2)}
 .etc li span{color:var(--ink);font-weight:600}
 .etc li a{color:var(--deep);font-size:12.5px}
 .etc li a:hover{text-decoration:underline}
@@ -236,7 +237,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .mbar button{background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;color:var(--deep);flex-shrink:0}
 .mbar a{font-size:12.5px;color:#fff;opacity:.8;text-decoration:underline;white-space:nowrap}
 
-/* ---------- 휴대폰 (760px 이하) : PC는 1080px 고정 그대로 ---------- */
+/* ---------- 휴대폰 (760px 이하) : PC는 최대 1080px, 그보다 좁으면 화면에 맞춰 줄어듦 ---------- */
 @media (max-width:760px){
   .frow .flb,.lrow .llb{width:100%}
   body{min-width:0}
@@ -398,7 +399,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 4</footer>
+<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 8</footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -611,6 +612,9 @@ const film = {
     ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"]]],
     ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"]]]
   ],
+  "뮤직비디오":[
+    ["r3MVdGLkJFw","2026.07.09 · 최유리","최유리 〈막사랑〉 MV","미니앨범 〈머무름, 둘〉 타이틀곡 · 출연","최유리 Choi Yu Ree 공식",[["r3MVdGLkJFw","MV"],["UK6U_XmI43I","티저"]]]
+  ],
   "방송 예능":[
     ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브",[["qIAtbCyMlYE","〈100일의 거짓말〉 비화부터 〈외사랑〉 라이브까지 · 예고"],["nldW557D3gE","하지하지마 · 예고"],["Q8OxA7tfehA","다 사연이 있었던 퍼포먼스 · 예고"],["5SyWeVnzxLw","물러설 수 없었던 ‘이 무대’ · 예고"],["yltCIzphBSE","기본기 마스터하고 꺼드럭 · 예고"]]],
     ["jA2APksEpJ4","2026.12.03 · JTBC","진선규 X 진영 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
@@ -701,7 +705,7 @@ const etc = {
 let ftab="드라마";
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
-  const fg = [['연기','g1',['드라마','영화']],['예능 · 라디오 · 오디오북 · 광고 · 홍보','g2',['방송 예능','유튜브','라디오','오디오북','광고 · 홍보']]];
+  const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     f[5]?`<div class="btns">${f[5].map(b=>`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
@@ -807,9 +811,15 @@ const arts = [
   ["2025.07.09","인터뷰","[인터뷰] 박진영 “‘미지의 서울’, 상대의 말을 들을 수 있게 만들어줘”","아주경제","https://www.ajunews.com/view/20250708213422371"],
   ["2025.07.02","인터뷰","‘미지의 서울’ 박진영, 차분하게 자신을 누르고 있는 이유 [인터뷰]","머니투데이","https://www.mt.co.kr/entertainment/2025/07/02/2025070211197270453"],
   ["2025.07.19", "인터뷰", "박진영, '미지'로 최전성기 활짝..\"갓세븐 멤버들, 박보영과 멜로신 때 유독 연락\"", "스타뉴스", "https://www.starnewskorea.com/star/2025/07/19/2025071717072835830"],
+  ["2025.07.02", "인터뷰", "박진영, 모태 솔로 연기에 살린 디테일 [인터뷰①]", "스타투데이", "https://www.mk.co.kr/news/broadcasting-service/11357317"],
+  ["2025.07.02", "인터뷰", "박진영 “박보영과 뽀뽀신, 멤버들이 ‘비즈니스 잘 봤다’고” [인터뷰②]", "스타투데이", "https://www.mk.co.kr/news/broadcasting-service/11357322"],
+  ["2025.07.02", "인터뷰", "박진영 “박보영 1인 2역 촬영, 경이로웠다” [인터뷰③]", "스타투데이", "https://www.mk.co.kr/news/broadcasting-service/11357319"],
+  ["2025.07.02", "인터뷰", "박진영 “JYP 박진영 누르고 포털사이트 1등? 말도 안 돼” (인터뷰)", "MK스포츠", "https://www.mk.co.kr/news/broadcasting-service/11357392"],
+  ["2025.07.13", "인터뷰", "박진영 ‘미지의 서울’로 마주한 인생작 “호수 하기 참 잘했다” [MK★인터뷰]", "MK스포츠", "https://www.mk.co.kr/news/broadcasting-service/11366856"],
   ["2025.05.30", "인터뷰", "〈하이파이브〉 박진영 \"신구 선생님과 2인 1역을 해야 한다고? 이거 큰일이구나 싶었다\"", "씨네플레이", "https://www.cineplay.co.kr/ko-kr/articles/18788"],
   ["2022.12.30", "인터뷰", "박진영 \"20대의 나를 기록하고 싶다..잊혀질까 두렵지는 않아\"", "스타뉴스", "https://www.starnewskorea.com/movie/2022/12/30/2022122913240179381"],
-  ["2022.12.19", "인터뷰", "갓세븐 박진영 \"본캐는 가수, 음악 포기 NO\"", "스타투데이", "https://www.mk.co.kr/news/movies/10571782"],
+  ["2022.12.19", "인터뷰", "[인터뷰①] ‘크리스마스 캐럴’ 박진영 “1인2역 뿌듯, 평생 할 욕 다했죠”", "스타투데이", "https://www.mk.co.kr/news/movies/10571780"],
+  ["2022.12.19", "인터뷰", "[인터뷰②] 갓세븐 박진영 “본캐는 가수, 음악 포기 NO”", "스타투데이", "https://www.mk.co.kr/news/movies/10571782"],
   ["2022.12.07", "인터뷰", "'크리스마스 캐럴' 박진영, 네가 알던 내가 아냐", "서울경제", "https://www.sedaily.com/article/13540673"],
   ["2022.12.04", "인터뷰", "\"나의 본캐는 가수, 뿌리는 갓세븐\"…'크리스마스 캐럴' 박진영, '변화'보다는 '변주' 택한 이유", "스포츠조선", "https://www.sportschosun.com/entertainment/2022-12-05/202212060100031720003408"],
   ["2022.06.24", "화보", "진영 \"제가 살아남는 방식도 바비와 비슷했던 것 같아요\"", "GQ KOREA", "https://www.gqkorea.co.kr/2022/06/24/%ec%a7%84%ec%98%81-%ec%a0%9c%ea%b0%80-%ec%82%b4%ec%95%84%eb%82%a8%eb%8a%94-%eb%b0%a9%ec%8b%9d%eb%8f%84-%eb%b0%94%eb%b9%84%ec%99%80-%eb%b9%84%ec%8a%b7%ed%96%88%eb%8d%98-%ea%b2%83-%ea%b0%99%ec%95%84/"],
@@ -1043,17 +1053,17 @@ const picks = {
     ["킬링 로맨스", "Killing Romance", "2023", "", "", "버블 (2023.03.28)"],
     ["더 웨일", "The Whale", "2023", "", "", "버블 (2023.03.28)"],
     ["길복순", "Kill Boksoon", "2023", "", "", "버블 (2023.03.28)"],
-    ["헤어질 결심", "Decision To Leave", "2022", "https://www.arenakorea.com/news/articleView.html?idxno=51494", "", "〈아레나 옴므 플러스〉 2022.08 — 심리 묘사가 큰 자극이 된 영화"],
+    ["헤어질 결심", "Decision To Leave", "2022", "https://www.arenakorea.com/news/articleView.html?idxno=51494", "", "〈아레나 옴므 플러스〉 2022.08 — 심리 묘사가 큰 자극이 된 영화 · 〈씨네21〉 #21아이덴티티 (2022.07) — 올해 본 영화 중 제일 좋았던 영화"],
     ["브로커", "Broker", "2022", "https://www.arenakorea.com/news/articleView.html?idxno=51494", "", "〈아레나 옴므 플러스〉 2022.08 — 심리 묘사가 큰 자극이 된 영화"],
     ["올빼미", "The Night Owl", "2022", "", "", "버블 (2022.11.23)"],
     ["에브리씽 에브리웨어 올앳원스", "Everything Everywhere All at Once", "2022", "", "", "버블 (2022.11.23) — 보고 싶은 영화"],
     ["컴온 컴온", "C'mon C'mon", "2021", "", "", "디스커버리 〈잠적〉 박진영 편 (2022.10)"],
     ["미나리", "Minari", "2020"],
     ["더 파더", "The Father", "2020", "https://noblesse.com/%eb%8b%a4%ec%9e%ac%eb%8b%a4%eb%8a%a5%ed%95%9c-%ec%a7%84%ec%98%81/", "", "〈노블레스〉 2021.10 — 앤서니 홉킨스를 좋아해서 본 영화"],
-    ["나의 문어 선생님", "My Octopus Teacher", "2020"],
+    ["나의 문어 선생님", "My Octopus Teacher", "2020", "https://www.youtube.com/watch?v=fhduNH7Q4D4&t=55s", "", "〈씨네21〉 #21아이덴티티 (2022.07) — 보고 바다 수영을 꼭 배우고 싶어진 영화"],
     ["페어웰", "The Farewell", "2019", "https://www.youtube.com/watch?v=Qu3NAL_-dfE&t=141s", "", "BH 〈bH터뷰〉 2021.04 — 주말에 볼 작품 추천"],
     ["조커", "Joker", "2019", "https://www.youtube.com/watch?v=uD0c2WHqCpg&t=2160s", "", "V LIVE 〈배우What수다〉 부산국제영화제 특집 (2019.10) — 호아킨 피닉스 출연작은 무조건 · 방송 전날 관람"],
-    ["작은 아씨들", "Little Women", "2019"],
+    ["작은 아씨들", "Little Women", "2019", "https://www.youtube.com/watch?v=FsfUDCK8TDQ&t=211s", "", "GOT7 MONOGRAPH 〈DYE〉 EP.04 (2020.05) — 최근 가장 기억에 남는 영화 · 가장 따뜻한 영화"],
     ["원스 어폰 어 타임... 인 할리우드", "Once Upon a Time… in Hollywood", "2019"],
     ["알라딘", "Aladdin", "2019"],
     ["스타 이즈 본", "A Star Is Born", "2019", "https://www.youtube.com/watch?v=uD0c2WHqCpg&t=3150s", "", "V LIVE 〈배우What수다〉 부산국제영화제 특집 (2019.10) — OST 이야기"],
@@ -1278,9 +1288,9 @@ const picks = {
     ["경우", "미나토 가나에", "소설", "", "", "진영의 책장(인스타 사진)"],
     ["화차", "미야베 미유키", "소설", "", "", ""],
     ["천국에서 온 첫번째 전화", "미치 앨봄", "소설", "", "", ""],
-    ["느림", "밀란 쿤데라", "소설", "https://www.yes24.com/product/goods/118286898", "", "〈읽는 사람〉(민음사) 인터뷰북 · 〈코리아헤럴드〉 (2026.10)"],
-    ["무의미의 축제", "밀란 쿤데라", "소설", "", "", "favorbook 독서 리스트"],
-    ["참을 수 없는 존재의 가벼움", "밀란 쿤데라", "소설", "", "", ""],
+    ["느림", "밀란 쿤데라", "소설", "https://www.yes24.com/product/goods/118286898", "", "〈싱글즈〉 2015.07 — 제목에 메시지가 있는 것 같은 책 · 〈읽는 사람〉(민음사) 인터뷰북 · 〈코리아헤럴드〉 (2026.10)"],
+    ["무의미의 축제", "밀란 쿤데라", "소설", "", "", "〈싱글즈〉 2015.07 — 최근 줄까지 쳐가며 재미있게 읽은 책 · favorbook 독서 리스트"],
+    ["참을 수 없는 존재의 가벼움", "밀란 쿤데라", "소설", "", "", "〈싱글즈〉 2015.07 — 제목에 메시지가 있는 것 같은 책"],
     ["불새 여인이 죽기 전에 죽도록 웃겨줄 생각이야", "바티스트 보리유", "소설", "", "", ""],
     ["삼미 슈퍼스타즈의 마지막 팬클럽", "박민규", "소설", "", "", ""],
     ["책은 도끼다", "박웅현", "교양", "", "", ""],
@@ -1289,7 +1299,7 @@ const picks = {
     ["베르나르 베르베르의 상상력 사전", "베르나르 베르베르", "에세이", "", "", ""],
     ["제3인류", "베르나르 베르베르", "소설", "", "", ""],
     ["어디로 가야할지 모르는 당신에게", "변지영", "에세이", "", "", ""],
-    ["롤리타", "블라디미르 나보코프", "소설", "", "", ""],
+    ["롤리타", "블라디미르 나보코프", "소설", "", "", "〈싱글즈〉 2015.07 — 요즘 읽고 있는 책"],
     ["아버지에게 묻다", "빈센트 스태니포스", "에세이"],
     ["우리집", "사이바라 리에코", "만화", "", "", ""],
     ["혼자 있는 시간의 힘", "사이토 다카시", "자기계발", "https://www.youtube.com/watch?v=ylyZ9tI0H9w", "", "〈하퍼스 바자〉 인터뷰 (2017.09) — “한번 읽어보셨으면” · 책 읽어주는 남자 낭독 (2018.10)"],
