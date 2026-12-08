@@ -37,6 +37,9 @@ nav a.m:hover,nav a.m.on{color:var(--deep)}
 .chips{display:flex;flex-direction:column;gap:4px;margin:26px 0;font-size:14.5px}
 .chip{display:flex}
 .chip b{display:inline-block;flex:none;width:78px;color:var(--deep);font-weight:600}
+.nick{display:flex;flex-direction:column;gap:3px}
+.nick i{font-style:normal;font-weight:700;color:var(--ink);margin-right:7px}
+.nick small{color:var(--sub);font-size:.92em}
 .links{display:flex;flex-direction:column;gap:10px}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lrow .llb{width:96px;flex:none;font-size:12.5px;font-weight:600}
@@ -223,6 +226,12 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ai .av .lb{display:block;margin-top:4px;font-size:11.5px;line-height:1.35;color:var(--sub)}
 .ai .av:hover .lb{color:var(--deep)}
 .ai .c b{font-size:15px}
+/* concerts */
+.cs{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;font-size:13.5px;color:var(--sub)}
+.cs li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
+.cs .d{min-width:104px;font-variant-numeric:tabular-nums;color:var(--deep);font-weight:600}
+.cs .ct{min-width:58px;font-weight:600;color:var(--ink,#333)}
+.cs .soon{font-size:10.5px;background:var(--bg2);color:var(--deep);border-radius:6px;padding:1px 6px;font-weight:700}
 .ai .c div{font-size:13px;color:var(--sub)}
 .ai .c q{display:block;margin-top:6px;font-size:13.5px;color:var(--ink);background:var(--bg);border-left:3px solid var(--pink2);padding:6px 10px;border-radius:0 8px 8px 0;quotes:none}
 
@@ -292,6 +301,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <span class="logo">PJY ARCHIVE</span>
   <a class="m" href="#profile">프로필</a>
   <a class="m" href="#music">디스코그래피</a>
+  <a class="m" href="#concert">공연</a>
   <a class="m" href="#film">필모그래피</a>
   <a class="m" href="#interview">화보 & 인터뷰</a>
   <a class="m" href="#bh">BH 채널</a>
@@ -306,6 +316,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <div class="chips">
     <span class="chip"><b>생일</b><span>1994. 9. 22 <span id="age"></span></span></span>
     <span class="chip"><b>출생</b>경상남도 진해시 용원동 (현 창원시)</span>
+    <span class="chip"><b>별명</b><span class="nick"><span><i>녕긔탱긔</i><small>‘귀여운 진영이’를 줄인 ‘녕긔’에서 나온 말 · 세상에 하나뿐인 것 같다며 본인이 가장 좋아하는 별명</small></span></span></span>
     <span class="chip"><b>연기 데뷔</b>2012. 1. 30 〈드림하이 2〉</span>
     <span class="chip"><b>가수 데뷔</b><span>2012. 5. 20 JJ Project 〈Bounce〉<br>2014. 1. 16 GOT7</span></span>
     <span class="chip"><b>소속사</b>BH엔터테인먼트 (2021. 1. 28~)</span>
@@ -346,9 +357,15 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <div class="grid" id="lives"></div>
 </section>
 
+<!-- CONCERT -->
+<section id="concert">
+  <div class="sh"><span class="no">02</span><h2>공연</h2><p>단독 콘서트와 팬미팅 일정을 모았어요. 영상은 공연 비하인드예요.</p></div>
+  <div class="aw" id="cw"></div>
+</section>
+
 <!-- FILM -->
 <section id="film">
-  <div class="sh"><span class="no">02</span><h2>필모그래피</h2><p>공식 채널에 공개된 예고편과 클립입니다. 영화는 리뷰 영상도 함께 걸었어요.</p></div>
+  <div class="sh"><span class="no">03</span><h2>필모그래피</h2><p>공식 채널에 공개된 예고편과 클립입니다. 영화는 리뷰 영상도 함께 걸었어요.</p></div>
   <div class="ytnote yt"></div>
   <div class="ftabs" id="ftabs"></div>
   <div class="grid" id="fgrid"></div>
@@ -357,7 +374,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- INTERVIEW -->
 <section id="interview">
-  <div class="sh"><span class="no">03</span><h2>화보 & 인터뷰</h2><p>매거진별로 화보 영상, 인터뷰 기사, BH 촬영 비하인드를 한 카드에 묶었어요.</p></div>
+  <div class="sh"><span class="no">04</span><h2>화보 & 인터뷰</h2><p>매거진별로 화보 영상, 인터뷰 기사, BH 촬영 비하인드를 한 카드에 묶었어요.</p></div>
   <h3 class="sub">매거진 화보 & 인터뷰</h3>
   <div class="ytnote yt"></div>
   <div class="grid" id="mags"></div>
@@ -368,7 +385,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- BH CHANNEL -->
 <section id="bh">
-  <div class="sh"><span class="no">04</span><h2>BH 공식 채널</h2><p>BH엔터테인먼트 공식 유튜브와 네이버 블로그에 올라온 진영 콘텐츠만 모았어요. 누르면 원본으로 이동해요.</p></div>
+  <div class="sh"><span class="no">05</span><h2>BH 공식 채널</h2><p>BH엔터테인먼트 공식 유튜브와 네이버 블로그에 올라온 진영 콘텐츠만 모았어요. 누르면 원본으로 이동해요.</p></div>
   <div class="tabs" id="bhtabs"></div>
   <div id="bhyt-wrap">
     <div class="bhlinks"><a href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLl5Op18rRk4guWuyeHIR9VY983HG9B-ZD" target="_blank" rel="noopener">공식 ‘박진영 | ParkJinYoung’ 재생목록 ↗</a></div>
@@ -385,13 +402,13 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- AWARDS -->
 <section id="awards">
-  <div class="sh"><span class="no">05</span><h2>수상 내역</h2><p>배우 박진영의 수상과 주요 후보 기록입니다.</p></div>
+  <div class="sh"><span class="no">06</span><h2>수상 내역</h2><p>배우 박진영의 수상과 주요 후보 기록입니다.</p></div>
   <div class="tabs" id="atabs"></div>
   <div class="aw" id="aw"></div>
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">06</span><h2>추천 영화·드라마 · 음악 · 책</h2><p>진영이 추천한 영화·드라마와 음악, 그리고 추천하거나 읽은 책을 모았어요.</p><p class="cred">영화, 책 목록 일부는 팬분들의 기록을 참고했어요<br><a href="https://x.com/_puchi_b" target="_blank" rel="noopener">X @_puchi_b</a> · <a href="https://x.com/jy0922_mxm" target="_blank" rel="noopener">X @jy0922_mxm</a> · <a href="https://x.com/coded4d9dc" target="_blank" rel="noopener">X @coded4d9dc</a> · <a href="https://blog.naver.com/minjeong1018" target="_blank" rel="noopener">minjeong1018 블로그</a><br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p></div>
+  <div class="sh"><span class="no">07</span><h2>추천 영화·드라마 · 음악 · 책</h2><p>진영이 추천한 영화·드라마와 음악, 그리고 추천하거나 읽은 책을 모았어요.</p><p class="cred">영화, 책 목록 일부는 팬분들의 기록을 참고했어요<br><a href="https://x.com/_puchi_b" target="_blank" rel="noopener">X @_puchi_b</a> · <a href="https://x.com/jy0922_mxm" target="_blank" rel="noopener">X @jy0922_mxm</a> · <a href="https://x.com/coded4d9dc" target="_blank" rel="noopener">X @coded4d9dc</a> · <a href="https://blog.naver.com/minjeong1018" target="_blank" rel="noopener">minjeong1018 블로그</a><br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
   <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
@@ -616,7 +633,7 @@ const film = {
     ["r3MVdGLkJFw","2026.07.09 · 최유리","최유리 〈막사랑〉 MV","미니앨범 〈머무름, 둘〉 타이틀곡 · 출연","최유리 Choi Yu Ree 공식",[["r3MVdGLkJFw","MV"],["UK6U_XmI43I","티저"]]]
   ],
   "방송 예능":[
-    ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브",[["qIAtbCyMlYE","〈100일의 거짓말〉 비화부터 〈외사랑〉 라이브까지 · 예고"],["nldW557D3gE","하지하지마 · 예고"],["Q8OxA7tfehA","다 사연이 있었던 퍼포먼스 · 예고"],["5SyWeVnzxLw","물러설 수 없었던 ‘이 무대’ · 예고"],["yltCIzphBSE","기본기 마스터하고 꺼드럭 · 예고"]]],
+    ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브",[["qIAtbCyMlYE","〈100일의 거짓말〉 비화부터 〈외사랑〉 라이브까지 · 예고"],["nldW557D3gE","하지하지마 · 예고"],["Q8OxA7tfehA","다 사연이 있었던 퍼포먼스 · 예고"],["5SyWeVnzxLw","물러설 수 없었던 ‘이 무대’ · 예고"],["yltCIzphBSE","기본기 마스터하고 꺼드럭 · 예고"],["xlU4J9Z7vhk","진영의 라이브 커밍쑨 · 예고"]]],
     ["jA2APksEpJ4","2026.12.03 · JTBC","진선규 X 진영 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
     ["n39HwYP_xlM","2026.11.21 · SBS","런닝맨 박진영 모음집","옛날 예능 빽능 · 런닝맨 모음","SBS 옛날 예능 - 빽능"],
     ["EQyUprrNt04","2026.11.19 · JTBC","히데오상 박진영 춤사위 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
@@ -634,7 +651,10 @@ const film = {
     ["HeGxtgDFl8I","2022.06.18 · TVING","떴수다 4회","김고은과 함께","TVING"],
     ["it6PFlTKUZU","2021.05.21 · MBC","나 혼자 산다 397회","준호 편 출연","MBC 공식",[["gS8RSQOPHA4","준호에게 스윗한 잔소리"]]],
     ["u2QGnZKlOB0","2020.12.03 · MBC every1","주간아.zip 진영 모음","주간아이돌 갓세븐 출연분 중 진영 장면 모음","ALL THE K-POP"],
+    ["kxGNW9XLkxQ","2020.09.15 · 시상식","서울드라마어워즈 2020","김수로 · 박지민과 함께 MC","서울드라마어워즈 공식"],
     ["KmIE9TaHyIw","2019.11.17 · SBS","런닝맨 477회","게스트 출연","런닝맨 - 스브스 공식 채널",[["nAkPso2t0l8","삼행시 & 신곡 댄스"]]],
+    ["H4aedqOUGg4","2019.07.06 · 07.13 · tvN","놀라운 토요일 호구들의 감빵생활 17·18회","게스트 출연","tvN Joy",[["Wc_GPFB93DY","내 이름은 진영, 난 빅맥을 좋아하지 · 선공개"],["V7GZQsWyW-w","진영의 ‘피라미드’ 설명 · 디글"]]],
+    ["IJeSi3seuvA","2019.06.05 · MBC","라디오스타","스페셜 MC","MBC 공식"],
     ["J69S3XyZBOA","2018.11.25 · 12.02 · MBC","복면가왕 179·180회","'할리우드 토끼' 출연","MBCentertainment"],
     ["-FrlTa2lsMA","2018.03.10 · JTBC","아는 형님 118회","GOT7 게스트 출연","JTBC Voyage"],
     ["khUsz7tL4XE","2018.02.23 ~ 03.23 · MBC","발칙한 동거 빈방있음 30~33회","한혜연 · 피오와 동거 · 30회 Awkward first meeting","MBCentertainment",[["1b4F1IfnY8I","30회 · 슈스스 한혜연과 진영, 피오 자기들의 동거 조건 · 선공개"],["phBxMMULoAQ","30회 · Can not you sleep a lot?"],["2Mo7EzVvlM0","30회 · Let’s learn to skate together"],["zWLd-xEP7fk","30회 · I’ll show you my room"],["iyseq9V3Qnw","31회 · 이 구역의 춤 선생은 진영이야!! · 선공개"],["xNuc1JfQ9dw","31회 · Let’s play with my sister"],["geQLs_qSKBA","31회 · You are so handsome!"],["jpqXIO1PFbQ","31회 · Learn to dance to me!"],["ybC2rtcVmAw","31회 · Take a picture before you eat!"],["J4jBsl4XSOs","32회 · 혜연X피오X진영이 편집숍에 떴다 · 선공개"],["MYGU4C3B_ZE","32회 · You are so cute!"],["QfFiHkmcmqg","32회 · Can we go to the movies?"],["2B1nvemgoE4","33회 · 스케이트 타러 간 혜연X피오X진영 · 선공개"],["mI0z6L4_uno","33회 · I’ll prepare breakfast"],["jElASgM4u4U","33회 · You are good at cooking!"],["q5YJBAT-JtM","33회 · Why are you surprised me!"]]],
@@ -648,13 +668,16 @@ const film = {
     ["m7bg-LGDBoE","2026.10.16 · 유튜브","홍보하러 온 건 맞는데 (홍.건.데)","김유정과 함께","Netflix Korea 넷플릭스 코리아"],
     ["2E56HOgn4A0","2026.06.02 · 유튜브","데식이들 · 원필 x 박진영","‘열일곱 (with 원필 (DAY6))’ 녹음 비하인드","DAY6"],
     ["k-Ks61sJKEg","2026.05.28 · 유튜브","뮤직레시피 · 진영 X 원필","원필(DAY6)과 함께 · JYP 연습생 썰 · 보컬 팁 · 라이브","1theK Live",[["vhIczTpSM9E","열일곱 선공개 라이브"]]],
+    ["SXM8N6Y37uQ","2026.05.24 · 유튜브","빠더너스 · 취준생 브이로그","‘데이트 중에 불쑥 찾아온 존잘남’ 편","빠더너스 BDNS"],
     ["eNLf5h-6MZc","2026.05.13 · 유튜브","권또또 · 또 볼 수 있을까?","‘꿈속의 남자’ 재회 편","권또또 KWONTTOTTO"],
     ["OajRrR1olz4","2026.03.10 · 유튜브","살롱드립 EP.130","김민주와 함께","TEO 테오"],
     ["CFhzhbz1ZZQ","2026.02.28 · 유튜브","유연석의 주말연석극 영업 28일차","김민주와 함께","유연석의 '주말연석극'"],
+    ["6fQIhKGcebo","2025.12.10 · 유튜브","땡스버디클럽 EP.1","지수 · 도영 · 태하 · 조나단과 함께","TEO 테오"],
     ["9k171iKyTpw","2025.07.11 · 유튜브","디바마을 퀸가비 EP.46","또또의 예지몽 실현 편","가비 걸 GABEE GIRL"],
     ["Q_P1VA8aef0","2025.05.30 · 유튜브","할명수 EP.238","박보영 · 류경수와 함께","할명수"],
     ["YYI-fGoCGfI","2025.05.29 · 유튜브","정용화의 엘피룸 EP.08","이재인과 함께","정용화의 엘피룸 LP Room"],
     ["yXEahbDU4Tw","2025.05.23 · tvN DRAMA","티벤터뷰 · 미지의 서울","첫 방송 하루 전 · 박보영 · 류경수와 함께","tvN DRAMA"],
+    ["zsWa_29bjpA","2025.03.18 · 유튜브","대박쇼 S3 EP26","노정의와 함께 · ‘마녀’ 홍보","DIVE Studios"],
     ["ENd-eMZUP3w","2025.02.20 · 유튜브","유인라디오 · 만날사람인나 EP.8","노정의와 함께 · ‘마녀’ 편","유인라디오"],
     ["!L9N4zQ0zDNM","2025.02.12 · 유튜브","나래식 EP.21","노정의와 함께 · 마녀 뒤풀이","나래식"],
     ["mzLqulK64tg","2021.07.13 · tvN DRAMA","티벤터뷰 · 악마판사","지성 · 김민정 · 박규영과 함께","tvN DRAMA"],
@@ -662,13 +685,16 @@ const film = {
     ["uD0c2WHqCpg","2019.10.04 · V LIVE","배우What수다 · 부산국제영화제 특집","진영 편 풀버전 · 좋아하는 영화 이야기","팬 업로드"],
     ["_7f5GWd8S-o","2018.03.24 · 유튜브","딩고 · 행복한 사진관","진영 단독 · 팬들의 고민 상담","딩고 스튜디오"],
     ["FRyCqqOv6Zw","2017.10.23 · 유튜브","딩고 · 꽃인턴","잭슨과 함께 · ‘사랑둥이 vs 잘생쁨’ · 쿠키 영상","딩고 스튜디오"],
-    ["s24Qeea8FbE","2017.08.11 · 유튜브","딩고 팝핀 · 꽃인턴의 럭키박스","진영의 여행템","딩고 팝핀"]
+    ["s24Qeea8FbE","2017.08.11 · 유튜브","딩고 팝핀 · 꽃인턴의 럭키박스","진영의 여행템","딩고 팝핀"],
+    ["-eBrwXiTCa0","2017.04.11 · 유튜브","MOMO X · 존잘러","‘첫사랑 조작남’ 진영 편","MOMO X"],
+    ["cKlLCpv_lzU","2016.11.04 · V LIVE","[LieV] GOT7 진영의 눕방 라이브!","진영 단독 출연 · 좋아하는 영화·음악 이야기 · 전체 영상","팬 업로드"]
   ],
   "라디오":[
     ["YFFEUFLoZ1U","2025.06.03 · MBC FM4U","정오의 희망곡 김신영입니다","‘하이파이브’ 이재인 · 안재홍 · 라미란 · 김희원과 함께 · 보이는 라디오 FULL","Mhz 므흐즈: MBC RADIO"],
     ["j0lDwaZMbE4","2022.12.05 · SBS 파워FM","두시탈출 컬투쇼","‘크리스마스 캐럴’ 허동원 · 김동휘와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
     ["9nEXGY2WYgU","2022.09.16 · SBS 파워FM","박하선의 씨네타운","‘프린세스 아야’ 백아연과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
     ["GyagHpumm8o","2022.06.03 · SBS 파워FM","최화정의 파워타임","‘유미의 세포들 2’ 김고은과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
+    ["J3hp45bw7aQ","2022.04.21 · KBS CoolFM","STATION Z, JAY B의 R&B","JJ Project 10주년 · 보이는 라디오 FULL","KBS CoolFM",[["9XKffYfUz54","10년지기 티키타카 · 클립"]]],
     ["wEtyNNvt9-0","2022.04.07 · MBC FM4U","GOT7 영재의 친한친구","토크 하이라이트","Mhz 므흐즈: MBC RADIO",[["_kOVVrl0pMc","OFF AIR · 레전드 텐션"]]],
     ["b2mQCo6a9J8","2022.03.31 · SBS 파워FM","김영철의 파워FM","‘야차’ 박해수와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"]
   ],
@@ -700,7 +726,7 @@ const etc = {
     "2022 <span>메디힐</span> · <a href='https://www.marieclairekorea.com/beauty/2022/09/mediheal_jinyoung/' target='_blank' rel='noopener'>마리끌레르 10월호 뷰티 화보 ↗</a>","2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
     "2021 <span>노앙 NOHANT</span> 컨셉코리아 뉴욕 2022 S/S 패션 필름 · <a href='https://www.youtube.com/watch?v=-et5T6tjdqA' target='_blank' rel='noopener'>영상 ↗</a>","2021 <span>MMCA 현대차 시리즈 2021</span> 「미지에서 온 소식: 자유의 마을」 영상 작품 · <a href='https://www.youtube.com/watch?v=Ss1aqrT3pbo' target='_blank' rel='noopener'>전시 홍보영상 · MMCA ↗</a>",
     "2020 <span>톰 포드 뷰티</span>","2015 <span>SK텔레콤</span> Let's Be Strange"],
-  "방송 예능":["2023 <span>75회 위문열차</span> MC","2022 <span>잠적</span> 디스커버리 채널 코리아 · 박진영 편 2부작 (10.06 · 10.13)","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2015–2016 <span>엠카운트다운</span> MC"]
+  "방송 예능":["2023 <span>75회 위문열차</span> MC","2023 <span>건군 75주년·한미동맹 70주년 기념음악회</span> MC (09.15)","2022 <span>잠적</span> 디스커버리 채널 코리아 · 박진영 편 2부작 (10.06 · 10.13)","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2017 <span>섹션TV 연예통신</span> 바디톡 (04.23)","2016 <span>너의 목소리가 보여 3</span> 박진영 편 (06.30)","2015–2016 <span>엠카운트다운</span> MC","2015 <span>능력자들</span> (12.11)","2014 <span>밥상의 신</span> (01.31)"]
 };
 let ftab="드라마";
 function renderF(){
@@ -710,7 +736,7 @@ function renderF(){
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     f[5]?`<div class="btns">${f[5].map(b=>`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
-  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.indexOf('<a class="elk"'), txt=(i<0?e:e.slice(0,i)).trim(), lk=i<0?'':e.slice(i).trim().replace(/\s+(?=<a class="elk")/g,' · ');return `<li>${[txt,OTT(t),lk].filter(Boolean).join(' · ')}</li>`}).join('')}</ul>`;
+  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.indexOf('<a class="elk"'), txt=(i<0?e:e.slice(0,i)).trim(), lk=i<0?'':e.slice(i).trim().replace(/\s+(?=<a class="elk")/g,' · ');return `<li>${[txt,OTT(t),lk].filter(Boolean).join(' · ')}</li>`}).join('')}</ul>`;
 }
 renderF();
 renderL();
@@ -1034,11 +1060,39 @@ function renderA(){
 }
 renderA();
 
+/* ---------- CONCERTS ---------- */
+// [연도 표시, 구분, 공연명, 메모, [[날짜 YYYY.MM.DD(~DD), 도시, 공연장], ...], [[영상ID, 버튼 이름], ...]]
+const concerts = [
+  ["2026 – 2027","콘서트","PARK JINYOUNG 1ST CONCERT TOUR [CODE#]","첫 단독 콘서트 투어 · 7개 도시",
+    [["2026.11.07~08","서울","장충체육관"],["2026.11.15","오사카","Zepp Osaka Bayside"],["2026.12.05","마닐라","FYM Hall, EVM Convention Center"],["2026.12.20","도쿄","Zepp DiverCity"],["2026.12.26","타이베이","TICC"],["2027.01.09~10","방콕","IMPACT Arena"],["2027.01.23","마카오","Broadway Theater, Broadway Macau"]],
+    [["mFHeXIbxhIM","서울 공연 비하인드 · 원필(DAY6)"]]],
+  ["2023","팬콘서트","2023 PARK JINYOUNG FANCONCERT [RENDEZVOUS]","데뷔 10주년 팬콘서트 · 5개 도시",
+    [["2023.01.28~29","서울","블루스퀘어 마스터카드홀"],["2023.02.10","도쿄","Tachikawa Stage Garden"],["2023.02.18~19","방콕","Union Hall 2, Union Mall"],["2023.02.26","마닐라","New Frontier Theater"],["2023.02.28","타이베이","Zepp New Taipei (2회)"]],
+    [["QJfMWHDIAFg","서울 비하인드 · BH"],["UvLj76-9jgE","방콕 비하인드 · BH"],["AF21s8Hyx0Q","마닐라 · 타이베이 비하인드 · BH"]]],
+  ["2020","온라인 팬미팅","〈Hear, Here〉 온라인 팬미팅","포토북 〈Hear, Here〉 발매 기념",
+    [["2020.07","온라인","날짜 미확인"]],
+    [["PLB3zELA2-qH3i2qTgm4BR78twMxA5NfKx","전체 모아보기 · 팬 업로드","pl"],["BNdnaTWPBFo","Part 1 · 팬 업로드"],["6HW3QRUpXgo","My Youth 라이브 · 팬 업로드"]]],
+  ["2019","팬미팅","〈사이코메트리 그녀석〉 드라마 팬미팅","첫 단독 팬미팅",
+    [["2019.07.21","방콕","Union Hall 2, Union Mall"]]]
+];
+function renderC(){
+  const today=new Date(); today.setHours(0,0,0,0);
+  const soon=d=>{const [y,m,dd]=d.split("~")[0].split(".").map(Number);return new Date(y,m-1,dd||1)>today};
+  $("#cw").innerHTML = concerts.map(c=>`<div class="ay"><div class="y">${c[0]}</div>
+    <div class="ai"><span class="badge ${c[1].includes("팬미팅")?"n":"w"}">${c[1]}</span>
+      <div class="c"><b>${c[2]}</b><div>${c[3]}</div>
+        <ul class="cs">${c[4].map(t=>`<li><span class="d">${t[0]}</span><span class="ct">${t[1]}</span><span>${t[2]}</span>${soon(t[0])?`<span class="soon">예정</span>`:""}</li>`).join("")}</ul></div>
+      ${c[5]?`<div class="avs">${c[5].map(v=>`<button class="av" onclick="openM('${v[0]}','${c[2].replace(/'/g,"")} · ${v[1]}'${v[2]?",'pl'":""})"><span class="th" style="background-image:url(${TH(v[2]?c[5].find(x=>!x[2])[0]:v[0])})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>`).join("")}</div>`:""}
+    </div></div>`).join("");
+}
+renderC();
+
 /* ---------- PICKS ---------- */
 // 영화 · 드라마: [제목, 원제(제목 아래 표시), 연도, 링크(선택), (비움), 말한 곳(열에 표시), 구분(없으면 영화)] / 책: [제목, 저자, 장르, 링크(선택), 진영 낭독 재생목록(선택), 출처(선택)] (저자 > 제목 가나다순으로 자동 정렬)
 const picks = {
   "영화 · 드라마":[
     ["프로젝트 헤일메리", "Project Hail Mary", "2026", "", "", "버블 (2026.04.12)"],
+    ["미생", "", "2014", "https://www.youtube.com/watch?v=cKlLCpv_lzU&t=1045s", "", "V LIVE 눕방 라이브 (2016.11.04) — 방황 이야기 중 ‘보이지 않아도 영향이 없는 게 아니다’ 대사 인용", "드라마"],
     ["그 해 우리는", "", "2021", "", "", "〈샤이닝〉 인터뷰 · 아레나 옴므 플러스 2026.03 — “열 번은 봤어요”", "드라마"],
     ["퍼펙트 데이즈", "Perfect Days", "2023", "", "", "〈하이파이브〉 인터뷰 · 씨네플레이 2025.05 — “마스터피스가 아닐까”"],
     ["번지 점프를 하다", "", "2001", "", "", "〈샤이닝〉 인터뷰 · 아레나 옴므 플러스 2026.03 — 최애 멜로"],
@@ -1143,7 +1197,7 @@ const picks = {
     ["올드보이", "", "2003", "https://www.youtube.com/watch?v=uD0c2WHqCpg&t=2670s", "", "V LIVE 〈배우What수다〉 부산국제영화제 특집 (2019.10) — 처음 영화에 반한 한국 영화"],
     ["품행 제로", "", "2002", "", "", "〈더스타〉 2017.08 (JJ Project)"],
     ["펀치 드렁크 러브", "Punch-Drunk Love", "2002", "https://www.wkorea.com/2021/03/28/%eb%81%9d%ec%9d%98-%ec%8b%9c%ec%9e%91-%ec%a7%84%ec%98%81/", "", "〈W KOREA〉 2021.03 — 폴 토머스 앤더슨 “너무 좋아하고”"],
-    ["본 아이덴티티", "The Bourne Identity", "2002"],
+    ["본 아이덴티티", "The Bourne Identity", "2002", "https://www.youtube.com/watch?v=cKlLCpv_lzU&t=472s", "", "V LIVE 눕방 라이브 (2016.11.04) — 최근 다운받아 본 영화"],
     ["무간도", "無間道", "2002", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — 인생 영화 후보 · 〈하퍼스 바자〉 2017.09 “최근 세 번씩 봤어요”"],
     ["헤드윅", "Hedwig and the Angry Inch", "2001", "", "", "〈하이컷〉 Vol.203 (2017.08)"],
     ["친구", "", "2001"],
@@ -1164,7 +1218,7 @@ const picks = {
     ["비포 선라이즈", "Before Sunrise", "1995"],
     ["러브레터", "ラブレター", "1995"],
     ["패왕별희", "霸王别姬", "1993"],
-    ["여인의 향기", "Scent of a Woman", "1992", "", "", "〈백은하의 주고받고〉 2026.11 — 알 파치노 · 휴대폰 이름을 ‘Scent’로"],
+    ["여인의 향기", "Scent of a Woman", "1992", "https://www.youtube.com/watch?v=cKlLCpv_lzU&t=508s", "", "V LIVE 눕방 라이브 (2016.11.04) — 인생 영화 · 〈백은하의 주고받고〉 2026.11 — 알 파치노 · 휴대폰 이름을 ‘Scent’로"],
     ["아이다호", "My Own Private Idaho", "1991", "", "", "〈백은하의 주고받고〉 2026.11 — 리버 피닉스의 묘한 연약함"],
     ["천장지구", "天若有情", "1990", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — 빠져 있는 홍콩 영화"],
     ["아비정전", "阿飛正傳", "1990", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — 빠져 있는 홍콩 영화"],
@@ -1183,7 +1237,9 @@ const picks = {
     ["Peaches", "Justin Bieber", "2021", "", "", "인스타 라이브 배경 선곡 (2021.03.25)"],
     ["Die For You", "Justin Bieber", "2021", "", "", "인스타 라이브 배경 선곡 (2021.03.25)"],
     ["Hold On", "Justin Bieber", "2021", "", "", "인스타 라이브 배경 선곡 (2021.03.25)"],
-    ["걱정말아요 그대", "이적", "2015"],
+    ["걱정말아요 그대", "이적", "2015", "https://www.youtube.com/watch?v=cKlLCpv_lzU&t=2727s", "", "V LIVE 눕방 라이브 (2016.11.04) — 자장가로 선곡 · 직접 따라 부름"],
+    ["양화대교", "자이언티", "2014", "https://www.youtube.com/watch?v=cKlLCpv_lzU&t=2217s", "", "V LIVE 눕방 라이브 (2016.11.04) — 방황할 때 곁에 있던 부모님 생각에 선곡"],
+    ["길", "god", "2001", "https://www.youtube.com/watch?v=cKlLCpv_lzU&t=1338s", "", "V LIVE 눕방 라이브 (2016.11.04) — 방황을 겪은 사람이 위로받을 노래 · 자기 전에 가끔 듣는 곡"],
     ["We Don't Talk Anymore", "Charlie Puth", "2016"],
     ["The Man Who Can't Be Moved", "The Script", "2008"],
     ["Love Yourself", "Justin Bieber", "2015"],
@@ -1302,7 +1358,7 @@ const picks = {
     ["롤리타", "블라디미르 나보코프", "소설", "", "", "〈싱글즈〉 2015.07 — 요즘 읽고 있는 책"],
     ["아버지에게 묻다", "빈센트 스태니포스", "에세이"],
     ["우리집", "사이바라 리에코", "만화", "", "", ""],
-    ["혼자 있는 시간의 힘", "사이토 다카시", "자기계발", "https://www.youtube.com/watch?v=ylyZ9tI0H9w", "", "〈하퍼스 바자〉 인터뷰 (2017.09) — “한번 읽어보셨으면” · 책 읽어주는 남자 낭독 (2018.10)"],
+    ["혼자 있는 시간의 힘", "사이토 다카시", "자기계발", "https://www.youtube.com/watch?v=ylyZ9tI0H9w", "", "〈하퍼스 바자〉 인터뷰 (2017.09) — “한번 읽어보셨으면” · 책 읽어주는 남자 낭독 (2018.10) · V LIVE 눕방 라이브 (2016.11.04) — 몇 달 전에 읽은 책, 혼자 있으며 방황을 이겨낸 이야기"],
     ["단순하게 살기", "샤를 와그너", "에세이", "", "", "진영의 책장(인스타 사진)"],
     ["투명인간", "성석제", "소설", "", "", "진영의 책장(인스타 사진)"],
     ["약간의 거리를 둔다", "소노 아야코", "에세이", "https://www.youtube.com/watch?v=jRpMK6cptl8", "", "SBS 독서 캠페인 ‘책과 사람’ (2017.04)"],
