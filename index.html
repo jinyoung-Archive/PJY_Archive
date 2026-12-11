@@ -22,17 +22,21 @@ body{min-width:0}
 
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:rgba(253,246,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-/* 메뉴(.mscroll)만 가로로 스크롤되고, 언어 버튼은 그 바깥 오른쪽에 고정 → 버튼이 메뉴를 가리지 않음 */
-nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
-nav .mscroll{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none}
-nav .mscroll::-webkit-scrollbar{display:none}
+/* 로고 · 메뉴(.mscroll) · ☰ 버튼 · 언어 버튼 순서. 메뉴가 한 줄에 다 안 들어가면 JS가 nav에 .compact를 붙여
+   메뉴를 숨기고 ☰ 버튼을 보여줌 → 누르면(.open) 메뉴가 아래로 펼쳐짐 */
+nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+nav .mscroll{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:22px;overflow:hidden}
+#menuBtn{display:none;margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:36px;height:32px;font-size:17px;line-height:1;color:var(--deep);cursor:pointer}
+nav.compact .mscroll{visibility:hidden;flex:0;width:0}
+nav.compact #menuBtn{display:block}
+nav.compact.open .mscroll{visibility:visible;position:absolute;top:100%;left:0;right:0;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 16px;padding:10px 20px 16px;background:rgba(253,246,248,.98);border-bottom:1px solid var(--line);box-shadow:0 10px 20px -12px rgba(0,0,0,.18)}
+nav.compact.open .mscroll a.m{padding:10px 2px;font-size:15px}
 nav .logo{font-family:"Paperlogy";font-weight:800;color:var(--deep);white-space:nowrap;letter-spacing:.02em}
 nav a.m{font-size:14px;color:var(--sub);white-space:nowrap;font-weight:500}
 nav a.m:hover,nav a.m.on{color:var(--deep)}
 /* 영문 모드 버튼 */
-#langBtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px/1 inherit;color:var(--sub);cursor:pointer;white-space:nowrap}
-#langBtn b{font-weight:600;opacity:.45}
-#langBtn b.on{opacity:1;color:var(--deep)}
+/* 지금 언어의 반대만 표시: 한국어 화면엔 EN, 영문 화면엔 KO */
+#langBtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:700 12px/1 inherit;color:var(--deep);cursor:pointer;white-space:nowrap}
 
 /* hero */
 .hero{padding:72px 0 56px;background:radial-gradient(ellipse at 80% 0%,#f8d9e3 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#fbe4ea 0,transparent 50%)}
@@ -365,8 +369,9 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </head>
 <body>
 
-<nav><div class="wrap"><div class="mscroll">
+<nav><div class="wrap">
   <span class="logo">PJY ARCHIVE</span>
+  <div class="mscroll">
   <a class="m" href="#profile">프로필</a>
   <a class="m" href="#music">디스코그래피</a>
   <a class="m" href="#concert">공연</a>
@@ -377,7 +382,8 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <a class="m" href="#picks">취향</a>
   <a class="m" href="#recv">추천 영상</a>
   <a class="m" href="#pfps">프사</a></div>
-  <button id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" aria-label="언어 전환 / Language"><b data-l="ko">KO</b> | <b data-l="en">EN</b></button>
+  <button id="menuBtn" onclick="event.stopPropagation();document.querySelector('nav').classList.toggle('open')" aria-label="메뉴 / Menu">☰</button>
+  <button id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" aria-label="English">EN</button>
 </div></nav>
 
 <header class="hero" id="profile"><div class="wrap">
@@ -504,7 +510,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 11</footer>
+<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 12</footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -2154,6 +2160,17 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
 /* 콘텐츠가 그려진 뒤 주소의 #섹션으로 다시 이동 */
 if(location.hash) addEventListener('load',()=>document.querySelector(location.hash)?.scrollIntoView());
 
+/* 좁은 화면 메뉴: 메뉴가 한 줄에 안 들어가면 ☰ 버튼으로 (영문 전환 후에도 다시 잼) */
+function fitNav(){
+  const nav = document.querySelector('nav'), ms = nav.querySelector('.mscroll');
+  nav.classList.remove('compact','open');
+  nav.classList.toggle('compact', ms.scrollWidth > ms.clientWidth + 1);
+}
+addEventListener('resize', fitNav); addEventListener('load', fitNav); document.fonts && document.fonts.ready.then(fitNav);
+document.querySelectorAll('nav a.m').forEach(a => a.addEventListener('click', () => document.querySelector('nav').classList.remove('open')));
+document.addEventListener('click', e => { if (!e.target.closest('nav')) document.querySelector('nav').classList.remove('open'); });
+fitNav();
+
 /* nav highlight */
 const secs=[...document.querySelectorAll('header[id],section[id]')];
 addEventListener('scroll',()=>{
@@ -2537,7 +2554,7 @@ const EN_PATTERNS = [
 ];
 
 /* 7) 번역하지 않을 곳 — 원제목·원문 (글자를 직접 감싸는 요소 기준) */
-const EN_SKIP = '.yi .tx b, .tt, .tt a, .psrc, .og, .qi, .ab ol li, .gx b, #mt, .nick i';
+const EN_SKIP = '#langBtn, #menuBtn, .yi .tx b, .tt, .tt a, .psrc, .og, .qi, .ab ol li, .gx b, #mt, .nick i';
 const enSkip = el => el.matches(EN_SKIP) || (el.closest('details.arsum') && !el.closest('summary') && !el.matches('.asrc'));
 
 /* ---------- 번역 엔진 (보통은 고칠 필요 없음) ---------- */
@@ -2599,7 +2616,8 @@ function setLang(l){
   } else {
     enWalk(document.body, n => { if (EN_SET.get(n) === n.nodeValue && KO_TEXT.has(n)) { n.nodeValue = KO_TEXT.get(n); EN_SET.delete(n); } });
   }
-  document.querySelectorAll('#langBtn b').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
+  const lb = $('#langBtn'); lb.textContent = LANG === 'en' ? 'KO' : 'EN'; lb.setAttribute('aria-label', LANG === 'en' ? '한국어로 보기' : 'View in English');
+  fitNav();
 }
 setLang(new URLSearchParams(location.search).get('lang') || (()=>{ try { return localStorage.getItem('pjy-lang'); } catch(e) { return null; } })() || 'ko');
 </script>
