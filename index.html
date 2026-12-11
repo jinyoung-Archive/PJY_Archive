@@ -22,13 +22,15 @@ body{min-width:0}
 
 /* nav */
 nav{position:sticky;top:0;z-index:50;background:rgba(253,246,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:22px;height:60px;overflow-x:auto;scrollbar-width:none}
-nav .wrap::-webkit-scrollbar{display:none}
+/* 메뉴(.mscroll)만 가로로 스크롤되고, 언어 버튼은 그 바깥 오른쪽에 고정 → 버튼이 메뉴를 가리지 않음 */
+nav .wrap{display:flex;align-items:center;gap:14px;height:60px}
+nav .mscroll{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:22px;overflow-x:auto;scrollbar-width:none}
+nav .mscroll::-webkit-scrollbar{display:none}
 nav .logo{font-family:"Paperlogy";font-weight:800;color:var(--deep);white-space:nowrap;letter-spacing:.02em}
 nav a.m{font-size:14px;color:var(--sub);white-space:nowrap;font-weight:500}
 nav a.m:hover,nav a.m.on{color:var(--deep)}
 /* 영문 모드 버튼 */
-#langBtn{margin-left:auto;flex:none;position:sticky;right:0;box-shadow:-14px 0 12px -4px rgba(253,246,248,.95);border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px/1 inherit;color:var(--sub);cursor:pointer;white-space:nowrap}
+#langBtn{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px/1 inherit;color:var(--sub);cursor:pointer;white-space:nowrap}
 #langBtn b{font-weight:600;opacity:.45}
 #langBtn b.on{opacity:1;color:var(--deep)}
 
@@ -185,7 +187,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .al ol{margin:12px 0 0 18px;font-size:13.5px;color:var(--ink)}
 .al ol li.t{font-weight:700;color:var(--deep)}
 .al .btns{margin-top:auto;padding-top:14px}
-.gmode{margin-top:34px}
+.gmode{margin-top:0}
 .galb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ga{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px;transition:.2s;min-width:0}
 .ga img{flex:none;width:46px;height:46px;border-radius:6px;object-fit:cover;background:#eee}
@@ -308,7 +310,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
   .frow .flb,.lrow .llb{width:100%}
   body{min-width:0}
   .wrap{width:auto;padding:0 16px}
-  nav .wrap{gap:16px;height:52px}
+  nav .wrap{gap:10px;height:52px}
+  nav .mscroll{gap:16px}
   html{scroll-padding-top:60px}
   .hero{padding:44px 0 36px}
   .hero .eng{font-size:11px;letter-spacing:.25em}
@@ -362,7 +365,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </head>
 <body>
 
-<nav><div class="wrap">
+<nav><div class="wrap"><div class="mscroll">
   <span class="logo">PJY ARCHIVE</span>
   <a class="m" href="#profile">프로필</a>
   <a class="m" href="#music">디스코그래피</a>
@@ -371,8 +374,9 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <a class="m" href="#interview">화보 & 인터뷰</a>
   <a class="m" href="#bh">공식 채널</a>
   <a class="m" href="#awards">수상</a>
-  <a class="m" href="#picks">추천</a>
-  <a class="m" href="#pfps">프사</a>
+  <a class="m" href="#picks">취향</a>
+  <a class="m" href="#recv">추천 영상</a>
+  <a class="m" href="#pfps">프사</a></div>
   <button id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" aria-label="언어 전환 / Language"><b data-l="ko">KO</b> | <b data-l="en">EN</b></button>
 </div></nav>
 
@@ -419,8 +423,8 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
       <div id="queue"></div></div>
     <div class="dsp" id="dsp"></div>
   </div>
-  <div class="tabs gmode" id="gmode"></div>
   <h3 class="sub">앨범 & 싱글</h3>
+  <div class="tabs gmode" id="gmode"></div>
   <div class="albums" id="albums"></div>
   <div id="galb-wrap" style="display:none"><div class="ycats" id="gcats"></div><div class="galb" id="galb"></div></div>
   <h3 class="sub">라이브 & 퍼포먼스</h3>
@@ -479,21 +483,28 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">07</span><h2>추천 영화·드라마 · 음악 · 책</h2><p>진영이 추천한 영화·드라마와 음악, 그리고 추천하거나 읽은 책을 모았어요.</p><p class="cred">영화, 책 목록 일부는 팬분들의 기록을 참고했어요<br><a href="https://x.com/_puchi_b" target="_blank" rel="noopener">X @_puchi_b</a> · <a href="https://x.com/jy0922_mxm" target="_blank" rel="noopener">X @jy0922_mxm</a> · <a href="https://x.com/coded4d9dc" target="_blank" rel="noopener">X @coded4d9dc</a> · <a href="https://blog.naver.com/minjeong1018" target="_blank" rel="noopener">minjeong1018 블로그</a><br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p></div>
+  <div class="sh"><span class="no">07</span><h2>취향 · 영화·드라마 · 음악 · 책</h2><p>진영이 추천한 영화·드라마와 음악, 그리고 추천하거나 읽은 책을 모았어요.</p><p class="cred">영화, 책 목록 일부는 팬분들의 기록을 참고했어요<br><a href="https://x.com/_puchi_b" target="_blank" rel="noopener">X @_puchi_b</a> · <a href="https://x.com/jy0922_mxm" target="_blank" rel="noopener">X @jy0922_mxm</a> · <a href="https://x.com/coded4d9dc" target="_blank" rel="noopener">X @coded4d9dc</a> · <a href="https://blog.naver.com/minjeong1018" target="_blank" rel="noopener">minjeong1018 블로그</a><br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
   <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
 
+<!-- RECOMMENDED VIDEOS -->
+<section id="recv">
+  <div class="sh"><span class="no">08</span><h2>추천 영상</h2><p>팬분들이 찍은 공연 직캠 채널과, GOT7 시절 진영이 나온 콘텐츠를 모았어요.</p></div>
+  <div class="tabs" id="rtabs"></div>
+  <div class="grid" id="rgrid"></div>
+</section>
+
 <!-- PROFILE PICS -->
 <section id="pfps">
-  <div class="sh"><span class="no">08</span><h2>프사모음</h2><p>진영이 SNS 계정에 걸었던 프로필 사진을 계정별로 모았어요. 원본을 찾지 못한 시기는 날짜만 남겼어요.</p></div>
+  <div class="sh"><span class="no">09</span><h2>프사모음</h2><p>진영이 SNS 계정에 걸었던 프로필 사진을 계정별로 모았어요. 원본을 찾지 못한 시기는 날짜만 남겼어요.</p></div>
   <div id="pfwrap"></div>
 </section>
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 10</footer>
+<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 11</footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -846,6 +857,12 @@ const film = {
     ["7drd9Ofl160","2025.10","덴티스테 미니무비 'Happy New Breath'","주연","덴티스테코리아 공식",[["PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4","광고 영상 모아보기","pl"],["DWf6ysvlr0U","티저"],["7y7jDDV0GqE","촬영 비하인드 · BH"]]],
     ["-et5T6tjdqA","2021.09","컨셉코리아 뉴욕 2022 S/S · 노앙(NOHANT) 패션 필름","연출 구교환 × 이옥섭 [2x9HD] · 백성철과 함께","[2x9HD] 구교환 × 이옥섭",[["kVE4bx6ECX8","3개 브랜드 통합본 · KOCCA"],["l1GjxSSyVSk","티저"]]],
     ["pMjscNVj4p0","2021.09","MMCA 현대차 시리즈 2021 · 「미지에서 온 소식: 자유의 마을」","문경원 & 전준호 2채널 영상 작품 screen B 주연 · 박정민과 함께 · 국립현대미술관 서울 전시 (2021.09.03~2022.02.20)","팬 업로드",[["Ss1aqrT3pbo","전시 홍보영상 · MMCA"]]]
+  ],
+  // 브랜드 행사: 브랜드 팝업·스토어 오픈·셀럽 초청 행사 영상 (인스타·BH 비하인드·언론 영상) — 형식은 위 카드와 같음
+  "브랜드 행사":[
+    ["CHIfYj8KuV0", "2026.11.20", "티파니앤코 홀리데이 카페 오픈", "포토월 · 롯데백화점 에비뉴엘 월드타워점", "티브이데일리"],
+    ["cp-US5FsVqE", "2026.02.26", "에스티 로더 더블웨어 런칭 포토콜", "신세계백화점 강남점", "티브이데일리", [["TSoiysU9W74", "디스패치"], ["NKbWlWbyx4M", "풀영상 · 생생스타"]]],
+    ["56Ckgg56XB0", "2025.10.23", "브루넬로 쿠치넬리 서울 플래그십 스토어 오픈 포토콜", "서울 장충동", "MTN STAR", [["xbrX4nmcVno", "디스패치"]]]
   ]
 };
 const EV = (id,t,l) => `<a class="elk" href="https://www.youtube.com/watch?v=${id}" onclick="event.preventDefault();openM('${id}','${t} · ${l}')">${l} ↗</a>`;
@@ -868,7 +885,7 @@ const etc = {
 let ftab="드라마";
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
-  const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
+  const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     f[5]?`<div class="btns">${f[5].map(b=>b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${b[1]} ↗</button>`:`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
@@ -2073,6 +2090,49 @@ function renderP(){
 }
 renderP();
 
+/* ---------- RECOMMENDED VIDEOS (추천 영상) ---------- */
+// GOT7 자료는 원래 디스코그래피 GOT7 쪽에만 넣지만, 이 섹션의 "GOT7 콘텐츠" 탭은 사용자 요청으로 둔 예외 (2026.12.10)
+// 팬계정: [유튜브 핸들, 채널 이름, 한 줄 소개, [[영상ID, 버튼 이름], ...]] — 첫 영상이 카드 썸네일
+// GOT7 콘텐츠: [영상ID, 연도(유튜브 공개), 원제목, 메모, 출처] — 제목은 원문 그대로
+// ★ 새 항목을 넣으면 EN_UI 의 "추천 영상" 묶음에도 영문을 같이 추가
+const recv = {
+  "팬계정 공연 영상":[
+    ["takeabowjinyoung", "TAKEABOW Jinyoung", "CODE# 콘서트 · 지상군 페스티벌 직캠", [["QROE9M40zZo", "261107 생각을 멈추다 보면"], ["f38ORKZBOYc", "261107 달이될게"], ["40hgAQrVFQs", "231007 Super Shy · 지상군 페스티벌"]]],
+    ["hellonyoungyo", "hello녕요", "CODE# 서울·마닐라 · NESTFEST 직캠", [["2z2QvYuzi2I", "261107 외사랑"], ["JEhvYhWT0IM", "261205 생각을 멈추다 보면 · 마닐라"], ["v5AfHVyBo4Q", "250502 DIVE · NESTFEST 방콕"]]],
+    ["to_nyoung", "To_Nyoung", "CODE# 서울 공연 메들리 직캠", [["gh6T_oEUZFo", "261107 그날 + 생각을 멈추다 보면"], ["X6YOFeuZj-4", "261108 달이 될게 + Animal"], ["l8aYTa-tPjg", "261108 나는 괜찮을까요 + Coming Home"]]],
+    ["nyoungtang922", "녕탱구리", "팬콘서트 · 콘서트 라이브", [["x9C05J8QQSk", "편지 (Letter) · 2023 팬콘서트"], ["qUWfAIFqKPA", "DIVE · 콘서트 앵콜"], ["xkGcOOEbN8A", "그날 (The day)"]]]
+  ],
+  "GOT7 콘텐츠":[
+    ["DGKVGBvD20I", "2019", "[GOT2DAY 2019] 02. Jinyoung & BamBam", "", "GOT7 공식"],
+    ["8fNTil2pM7k", "2019", "[GOT2DAY 2019] 05. Jinyoung & Yugyeom", "", "GOT7 공식"],
+    ["pVJbkGJ3ftM", "2019", "[GOT2DAY 2019] 10. Mark & Jinyoung", "", "GOT7 공식"],
+    ["rWJx6X6LFmQ", "2019", "[GOT2DAY 2019] 13. Jackson & Jinyoung", "", "GOT7 공식"],
+    ["TfwwZzFhEbk", "2019", "[GOT2DAY 2019] 18. Jinyoung & Youngjae", "", "GOT7 공식"],
+    ["Zjaw_-O2kCc", "2019", "[GOT2DAY 2019] 21. JB & Jinyoung", "", "GOT7 공식"],
+    ["sIsDnQq8FD8", "2016", "[GOT2DAY 2016] 03. Jinyoung & BamBam", "", "GOT7 공식"],
+    ["g1a2NWd27zo", "2016", "[GOT2DAY 2016] 05. Mark & Jinyoung", "", "GOT7 공식"],
+    ["CbpyEcvUEqo", "2016", "[GOT2DAY 2016] 09. Jinyoung & Yugyeom", "", "GOT7 공식"],
+    ["GfAEInM5FmA", "2016", "[GOT2DAY 2016] 13. Jinyoung & Youngjae", "", "GOT7 공식"],
+    ["C3csVyXmeC0", "2016", "[GOT2DAY 2016] 17. Jackson & Jinyoung", "", "GOT7 공식"],
+    ["B3mlcX7KulE", "2016", "[GOT2DAY 2016] 21. JB & Jinyoung", "", "GOT7 공식"],
+    ["f50ZQWCPIUA", "2016", "[GOT2DAY] #04 Junior + BamBam", "Junior = 진영의 예전 활동명", "GOT7 공식"],
+    ["5N9olzeSK5U", "2016", "[GOT2DAY] #07 Mark + Junior", "Junior = 진영의 예전 활동명", "GOT7 공식"],
+    ["DfokmQHM3x0", "2016", "[GOT2DAY] #11 Jackson + Junior", "Junior = 진영의 예전 활동명", "GOT7 공식"],
+    ["cumDlyqt44w", "2016", "[GOT2DAY] #14 Junior + Yugyeom", "Junior = 진영의 예전 활동명", "GOT7 공식"],
+    ["JZBI0Hte9Zo", "2016", "[GOT2DAY] #16 Junior + Youngjae", "Junior = 진영의 예전 활동명", "GOT7 공식"],
+    ["cIX0VcPvMmM", "2016", "[GOT2DAY] #21 JB + Junior", "Junior = 진영의 예전 활동명", "GOT7 공식"]
+  ]
+};
+let rtab = "팬계정 공연 영상";
+function renderR(){
+  $('#rtabs').innerHTML = Object.keys(recv).map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';renderR()">${k} <small>${recv[k].length}</small></button>`).join('');
+  $('#rgrid').innerHTML = rtab==='팬계정 공연 영상'
+    ? recv[rtab].map(c=>card(c[3][0][0], '@'+c[0], c[1], c[2], 'YouTube 팬 채널',
+        `<div class="btns">${c[3].map(v=>`<button class="mini" onclick="event.stopPropagation();openM('${v[0]}','${c[1]} · ${v[1]}')">${v[1]}</button>`).join('')}<button class="mini" onclick="event.stopPropagation();window.open('https://www.youtube.com/@${c[0]}','_blank','noopener')">채널 바로가기 ↗</button></div>`)).join('')
+    : recv[rtab].map(v=>card(v[0],v[1],v[2],v[3],v[4])).join('');
+}
+renderR();
+
 /* ---------- MODAL ---------- */
 function openM(id,title,kind){
   $('#mt').textContent = title;
@@ -2163,7 +2223,7 @@ const EN_UI = {
   // 메뉴 · 섹션 제목
   "프로필":"Profile", "디스코그래피":"Discography", "공연":"Concerts", "필모그래피":"Filmography",
   "화보 & 인터뷰":"Photoshoots & Interviews", "공식 채널":"Official Channels", "수상 내역":"Awards",
-  "추천 영화·드라마 · 음악 · 책":"Movie & Drama · Music · Book Picks", "프사모음":"Profile Pictures",
+  "취향 · 영화·드라마 · 음악 · 책":"Taste · Movies & Dramas · Music · Books", "추천 영상":"Recommended Videos", "프사모음":"Profile Pictures",
   // 섹션 소개
   "솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. GOT7 · JJ Project 음반과 무대는 전환 버튼으로 따로 볼 수 있어요. 곡을 누르면 바로 재생돼요.":
     "Solo releases and OSTs, plus Jinyoung's solo tracks on GOT7 · JJ Project albums. Use the switch to see GOT7 · JJ Project albums and stages. Click a song to play it.",
@@ -2201,6 +2261,7 @@ const EN_UI = {
   "드라마":"Dramas", "영화":"Films", "광고":"Ads", "홍보":"Promotion", "뮤직비디오":"Music Videos", "방송 예능":"TV Shows",
   "유튜브":"YouTube", "라디오":"Radio", "오디오북":"Audiobooks", "연기":"Acting", "예능":"Variety",
   "그 외 출연작":"Other works", "그 외 출연":"Other appearances", "그 외 콘텐츠":"Other content", "광고 · 홍보 이력":"Ads & promotion history",
+  "브랜드 행사":"Brand Events",
   "OTT 시청처":"Where to watch", "2026.12 기준":"as of 2026.12",
   "넷플릭스":"Netflix", "티빙":"TVING", "웨이브":"Wavve", "왓챠":"Watcha", "디즈니+":"Disney+", "쿠팡플레이":"Coupang Play",
   "채널A":"Channel A", "Netflix 공개":"on Netflix",
@@ -2410,6 +2471,17 @@ const EN_UI = {
   "컨셉코리아 뉴욕 2022 S/S 패션 필름":"Concept Korea New York 2022 S/S fashion film", "MMCA 현대차 시리즈 2021":"MMCA Hyundai Motor Series 2021",
   "「미지에서 온 소식: 자유의 마을」 영상 작품":"「News from Nowhere: Freedom Village」 video work", "톰 포드 뷰티":"Tom Ford Beauty",
   "SK텔레콤":"SK Telecom",
+  // 추천 영상 · 브랜드 행사 (새 항목을 넣으면 여기에 영문도 추가)
+  "팬분들이 찍은 공연 직캠 채널과, GOT7 시절 진영이 나온 콘텐츠를 모았어요.":"Fan channels with Jinyoung's concert fancams, and GOT7-era content featuring Jinyoung.", "팬계정 공연 영상":"Fan Fancams", "GOT7 콘텐츠":"GOT7 Content",
+  "YouTube 팬 채널":"YouTube fan channel", "채널 바로가기":"Go to channel", "GOT7 공식":"GOT7 Official",
+  "Junior = 진영의 예전 활동명":"Junior = Jinyoung's former stage name", "CODE# 콘서트":"CODE# concert", "지상군 페스티벌 직캠":"Army Festival fancams",
+  "지상군 페스티벌":"Army Festival", "CODE# 서울·마닐라":"CODE# Seoul & Manila", "NESTFEST 직캠":"NESTFEST fancams",
+  "NESTFEST 방콕":"NESTFEST Bangkok", "CODE# 서울 공연 메들리 직캠":"CODE# Seoul medley fancams", "팬콘서트":"Fan concert",
+  "콘서트 라이브":"Concert live", "2023 팬콘서트":"2023 Fan Concert", "콘서트 앵콜":"Concert encore",
+  "티파니앤코 홀리데이 카페 오픈":"Tiffany & Co. Holiday Café Opening", "포토월":"Photo wall", "롯데백화점 에비뉴엘 월드타워점":"Lotte Avenuel World Tower",
+  "에스티 로더 더블웨어 런칭 포토콜":"Estée Lauder Double Wear Launch Photocall", "신세계백화점 강남점":"Shinsegae Gangnam", "브루넬로 쿠치넬리 서울 플래그십 스토어 오픈 포토콜":"Brunello Cucinelli Seoul Flagship Opening Photocall",
+  "서울 장충동":"Jangchung-dong, Seoul", "디스패치":"Dispatch", "풀영상":"Full video",
+  "생생스타":"Saengsaeng Star",
   // 프사모음 · 기타
   "인스타그램":"Instagram", "미확보":"not found", "현재":"Now", "minjeong1018 블로그":"minjeong1018's blog",
   "박진영 PJY @jinyounggg":"Park Jinyoung PJY @jinyounggg", "벅스":"Bugs", "GOT7 솔로곡":"GOT7 solo track", "똘이":"as Ttol-i",
@@ -2419,7 +2491,7 @@ const EN_UI = {
 
 /* 5) 같은 한국어인데 위치에 따라 번역이 달라야 할 때 — [CSS 선택자, {한국어: 영어}] */
 const EN_CONTEXT = [
-  ['nav a.m', {"공연":"Concerts", "화보 & 인터뷰":"Photos & Interviews", "수상":"Awards", "추천":"Picks", "프사":"Profile Pics"}]
+  ['nav a.m', {"공연":"Concerts", "화보 & 인터뷰":"Photos & Interviews", "수상":"Awards", "취향":"Taste", "추천 영상":"Videos", "프사":"Profile Pics"}]
 ];
 
 /* 6) 숫자·날짜가 섞인 문구 — [정규식, 바꿀 문자열 또는 함수(못 바꾸면 null)] */
