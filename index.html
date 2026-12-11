@@ -414,7 +414,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- MUSIC -->
 <section id="music">
-  <div class="sh"><span class="no">01</span><h2>디스코그래피</h2><p>솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. GOT7 · JJ Project 음반과 무대는 전환 버튼으로 따로 볼 수 있어요. 곡을 누르면 바로 재생돼요.</p></div>
+  <div class="sh"><span class="no">01</span><h2>디스코그래피</h2><p>솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. GOT7 · JJ Project 음반은 전환 버튼으로 따로 볼 수 있어요. 곡을 누르면 바로 재생돼요.</p></div>
   <div class="ytnote yt"></div>
   <div class="player">
     <div class="fr"><iframe id="mainPlayer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
@@ -718,10 +718,10 @@ const lives = {
   ]
 };
 let ltab="라이브", gm='박진영 솔로', gcat='전체';
-const GKEY='음방 직캠';
+// 라이브 & 퍼포먼스는 솔로/GOT7 전환과 상관없이 탭을 전부 보여줌 (사용자 요청 2026.12.11) — 전환 버튼은 앨범 & 싱글만 바꿈
 function renderG(){
   const G = gm!=='박진영 솔로';
-  $('#gmode').innerHTML = ['박진영 솔로','GOT7 · JJ Project'].map(k=>`<button class="tab ${k===gm?'on':''}" onclick="gm='${k}';gcat='전체';ltab=gm==='박진영 솔로'?'라이브':GKEY;renderG()">${k}</button>`).join('');
+  $('#gmode').innerHTML = ['박진영 솔로','GOT7 · JJ Project'].map(k=>`<button class="tab ${k===gm?'on':''}" onclick="gm='${k}';gcat='전체';renderG()">${k}</button>`).join('');
   $('#albums').style.display = G ? 'none' : '';
   $('#galb-wrap').style.display = G ? '' : 'none';
   if (G) {
@@ -731,7 +731,7 @@ function renderG(){
   renderL();
 }
 function renderL(){
-  $('#ltabs').innerHTML = Object.keys(lives).filter(k=>(gm==='박진영 솔로')!==(k===GKEY)).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
+  $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
   $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], l[5]?`<div class="btns">${l[5].map(b=>`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${l[2]} · ${b[1]}'${b[2]?",'pl'":''})">${YTI}${b[1]}</button>`).join('')}</div>`:'')).join('');
 }
 
@@ -2225,8 +2225,8 @@ const EN_UI = {
   "화보 & 인터뷰":"Photoshoots & Interviews", "공식 채널":"Official Channels", "수상 내역":"Awards",
   "취향 · 영화·드라마 · 음악 · 책":"Taste · Movies & Dramas · Music · Books", "추천 영상":"Recommended Videos", "프사모음":"Profile Pictures",
   // 섹션 소개
-  "솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. GOT7 · JJ Project 음반과 무대는 전환 버튼으로 따로 볼 수 있어요. 곡을 누르면 바로 재생돼요.":
-    "Solo releases and OSTs, plus Jinyoung's solo tracks on GOT7 · JJ Project albums. Use the switch to see GOT7 · JJ Project albums and stages. Click a song to play it.",
+  "솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. GOT7 · JJ Project 음반은 전환 버튼으로 따로 볼 수 있어요. 곡을 누르면 바로 재생돼요.":
+    "Solo releases and OSTs, plus Jinyoung's solo tracks on GOT7 · JJ Project albums. Use the switch to see GOT7 · JJ Project albums. Click a song to play it.",
   "단독 콘서트와 팬미팅 일정을 모았어요. 영상은 공연 비하인드예요.":"Solo concerts and fan meetings. The videos are concert behind-the-scenes.",
   "공식 채널에 공개된 예고편과 클립입니다. 영화는 리뷰 영상도 함께 걸었어요.":"Trailers and clips from official channels. Films also include review videos.",
   "매거진별로 화보 영상, 인터뷰 기사, BH 촬영 비하인드를 한 카드에 묶었어요.":"Each card bundles a magazine's photoshoot video, interview article and BH behind-the-scenes.",
