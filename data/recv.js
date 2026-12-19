@@ -8,6 +8,7 @@
 const recv = {
   "GOT7 콘텐츠":[
     // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, 종류(pl·ids·yt)]], 회차 목록[[영상ID, 이름]]]
+    ["p6b945Gm18c", "2022.05.23", "Come and get it, GOT7 (네이버 NOW)", "NANANA 완전체 컴백 라이브쇼 · 네이버 NOW 종료로 원본은 볼 수 없음", "네이버 NOW. 공식", [["p6b945Gm18c", "공식 하이라이트"], ["H3hou0wUNk0", "풀버전 1시간 57분 · 영어 자막 · 팬 업로드"]]],
     ["Aof2m8I3tYo", "2019", "GOT7의 레알타이 (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막", "True CJ Creations 공식", [["PLHBtqsLmd4WnGtQEMvNn3xA6h55bhr6NE", "전체 회차 연속재생", "pl"]],
       [["Aof2m8I3tYo", "EP.1"], ["amBUXMeHrUk", "EP.2"], ["jV853cYin9s", "EP.3"], ["be-eqCBpvh0", "EP.4"], ["n1xQsFOhDAk", "EP.5"], ["B5PcdPniPOc", "EP.6"], ["572PLlAdLMo", "EP.7"], ["lQjYJNTiXiA", "EP.8"], ["coTYxdRgYys", "EP.9"], ["qhiJWRoHN9A", "EP.10"], ["Qrbn1hU7n5E", "EP.11"], ["lE1z7Nljg9w", "EP.12"], ["sLSHc8qBL1A", "EP.13"]]],
     ["DGKVGBvD20I", "2016 · 2019", "GOT2DAY · 진영 출연편 모음", "진영이 나온 회차만 18편 · Junior = 진영의 예전 활동명", "GOT7 공식", [["DGKVGBvD20I,8fNTil2pM7k,pVJbkGJ3ftM,rWJx6X6LFmQ,TfwwZzFhEbk,Zjaw_-O2kCc,sIsDnQq8FD8,g1a2NWd27zo,CbpyEcvUEqo,GfAEInM5FmA,C3csVyXmeC0,B3mlcX7KulE,f50ZQWCPIUA,5N9olzeSK5U,DfokmQHM3x0,cumDlyqt44w,JZBI0Hte9Zo,cIX0VcPvMmM", "18편 연속재생", "ids"], ["PLM7lOFiaUSYY", "유튜브 재생목록", "yt"]],

@@ -551,7 +551,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 19</footer>
+<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 20</footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -946,7 +946,7 @@ function renderR(){
     $('#rmore').textContent = `더보기 (${Math.min(rlim,L.length)} / ${L.length})`;
   }
   $('#rtabs').innerHTML = Object.keys(recv).map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${recv[k].length}</small></button>`).join('');
-  $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 ↗</a>` : VL ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '';
+  $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : VL ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '';
   $('#rlinks').style.display = rtab==='GOT7 콘텐츠' || VL ? '' : 'none';
   $('#rgrid').className = rtab==='팬계정 공연 영상' ? 'rfans' : 'grid';
   $('#rgrid').innerHTML = VL ? recv['V LIVE'].filter(v=>rcat==='전체'||v[2]===rcat).slice(0,rlim).map(vlCard).join('')
