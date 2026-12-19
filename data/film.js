@@ -1,0 +1,138 @@
+// 박진영 아카이브 데이터 — 필모그래피 · 드라마·영화·예능·OTT
+// index.html 이 <script src="data/film.js"> 로 불러옵니다. 형식이 틀리면 이 섹션이 안 보이니 수정 후 꼭 검사하기.
+
+// OTT 시청처 (2026.12 기준) — N 넷플릭스 · T 티빙 · W 웨이브 · A 왓챠 · D 디즈니+ · C 쿠팡플레이
+const OTTN = {N:'넷플릭스',T:'티빙',W:'웨이브',A:'왓챠',D:'디즈니+',C:'쿠팡플레이'};
+
+const OTTS = {"100일의 거짓말":"TN","샤이닝":"N","미지의 서울":"TN","마녀":"TNC","유미의 세포들 시즌2":"T","유미의 세포들":"T","악마판사":"T","화양연화 - 삶이 꽃이 될 때":"T","사이코메트리 그녀석":"T","하이파이브":"D","크리스마스 캐럴":"TN","야차":"N","닭강정":"N","재벌집 막내아들":"TNDW","푸른 바다의 전설":"A","드림하이 2":"WA"};
+
+// ★ 작품을 추가하면 맨 아래 '영문 모드'의 EN_WORKS(작품명) · EN_NAMES(배역)에도 영문을 함께 넣기
+const film = {
+  "드라마":[
+    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연 · 최고 시청률 14.3%로 2026 tvN 드라마 1위 · 드라마 브랜드평판 11·12월 연속 1위","tvN DRAMA 공식 티저",[["PLJlQEnOGtej8","공식 모아보기","pl"],["PLbDWoHofCcck","스튜디오드래곤 한정판","pl"],["wZf5J5m7gZs","용용.zip 미공개 메이킹 1탄"],["6lk1GSOA1yg","용용.zip 미공개 메이킹 2탄"],["r_8LOxDbefs","용용.zip 미공개 메이킹 3탄"],["85b8Tz3v000","제작발표회 풀영상"]]],
+    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고",[["PLay3nM-A3sMF8F1_vvl7CokYsKyyHgTYU","공식 모아보기","pl"],["3Kv4maI47G0","제작발표회 풀영상"]]],
+    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTO_G3Uk-Zf48r8VhMaoLdgl","공식 모아보기","pl"],["8rTDHGa6Cgk","제작발표회 풀영상"]]],
+    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"],["bQA2uJynaGQ","제작발표회 풀영상"]]],
+    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"],["PhbbtijkOkg","제작발표회 풀영상"]]],
+    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"],["y2KlGDuVkpA","제작발표회 풀영상"]]],
+    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 / 강이삭 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"]]],
+    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"],["01QuPHCSZ0g","제작발표회 풀영상"]]],
+    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"],["eVA8_xRq1Lo","메이킹 필름 · GOT7"],["bqyb5yrBuBs","제작발표회 풀영상"]]],
+    ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
+  ],
+  "영화":[
+    ["J2S2yDLfkr0","2025.05.30 개봉","하이파이브","영춘 역","디즈니+ 메인 예고편",[["oYCMSk3U6C4","리뷰 · 지무비"],["9uyE0SmTuDM","출연진 퀴즈 · 하이파이브 오락관"],["lcUkIcSRBIY","최다치-즈 EP.15 · 하이파이브 편"],["h_RlR37tfZI","제작보고회 풀영상"]]],
+    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"],["kw5Oz-gVOqs","제작보고회 풀영상"]]],
+    ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"]]]
+  ],
+  "뮤직비디오":[
+    ["r3MVdGLkJFw","2026.07.09 · 최유리","최유리 〈막사랑〉 MV","미니앨범 〈머무름, 둘〉 타이틀곡 · 출연","최유리 Choi Yu Ree 공식",[["r3MVdGLkJFw","MV"],["UK6U_XmI43I","티저"]]]
+  ],
+  "방송 예능":[
+    ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브",[["qIAtbCyMlYE","〈100일의 거짓말〉 비화부터 〈외사랑〉 라이브까지 · 예고"],["nldW557D3gE","하지하지마 · 예고"],["Q8OxA7tfehA","다 사연이 있었던 퍼포먼스 · 예고"],["5SyWeVnzxLw","물러설 수 없었던 ‘이 무대’ · 예고"],["yltCIzphBSE","기본기 마스터하고 꺼드럭 · 예고"],["xlU4J9Z7vhk","진영의 라이브 커밍쑨 · 예고"]]],
+    ["aMlVMUfL1Ek","2026.12.04 · MBC","발칙한 동거 박진영 모음.zip","발칙한 동거 빈방있음 30~33회 (2018) 장면 모음 · 약 70분","엠뚜루마뚜루 : MBC 공식 종합 채널"],
+    ["jA2APksEpJ4","2026.12.03 · JTBC","진선규 X 진영 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
+    ["n39HwYP_xlM","2026.11.21 · SBS","런닝맨 박진영 모음집","옛날 예능 빽능 · 런닝맨 모음","SBS 옛날 예능 - 빽능"],
+    ["EQyUprrNt04","2026.11.19 · JTBC","히데오상 박진영 춤사위 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
+    ["Udy8gx7o0FE","2026.11.12 · MBC","TVPP 박진영 1시간 모음","노래도 연기도 예능도 진심 · MBC 예능 모음","TV-People"],
+    ["nnfvJIObpZ4","2026.11.02 · MBC","복면가왕 진영 모음.zip","앨범오브싱어 · 복면가왕 무대 모음","엠픽쓰리 MPICK3"],
+    ["D1Y-xmpuzHg","2026.10.30 · KBS2","더 시즌즈-성시경의 고막남친 S9 EP.29","라이브 & 토크 · 원필(DAY6)과 ‘열일곱’ 무대","KBS 한국방송",[["nBXiJOlbgHs","TALK & STAGE · KBS WORLD"],["RK_wYRy-5TI","서른 즈음에"],["Ul5T41qRvkA","영원히"],["sfSuhAduF8A","EVERLOVE (Band VER.) · KBS WORLD"],["RWH_gbXN3iw","열일곱 (with 원필)"]]],
+    ["fZqla7yiS08","2026.10.25 · tvN","식스센스: B사이드 6회","진선규와 함께 게스트 출연 · ‘100일의 거짓말’ 홍보","tvN D ENT",[["0guhjp6PHnM","갈대남 박진영의 추리"],["c2aDa_F-37g","박진영 말이 다 맞음"],["wVbDKiFgbSc","진선규 X 박진영 부자 케미"],["uMimZRKESgs","김태웅의 아이돌 자아"],["ADRgTTqk4LU","유재석도 몰라본 배우상"]]],
+    ["n68yUTstrVM","2026.10.22 · JTBC","아는 형님 ‘100일의 거짓말’ 배우 1시간 모아보기","아형 정주행","아는형님 Knowingbros"],
+    ["xESQlXX70r8","2026.10.12 · JTBC","김유정 X 박진영 예능 활약상 모음","아는 형님 · 냉장고를 부탁해 등","JTBC Voyage"],
+    ["MfWo-9o950o","2026.10.10 · SBS","런닝맨 박진영 모음.zip","런닝맨 모음","SBS Entertainment"],
+    ["Mz47SMKJuk0","2026.10.03 · tvN","100일의 거짓말: 비밀문서","스페셜 예능 · MC 탁재훈 · 김종민 · 김유정 · 김현주 · 이무생 · 진선규와 함께","tvN DRAMA",[["Mz47SMKJuk0","2차 티저"],["o9jOy6xHdyo","1차 티저"]]],
+    ["gu-DSwfXLpM","2026.03.08 · JTBC","냉장고를 부탁해 61회","안유진과 함께 게스트 출연","JTBC Entertainment",[["LCjq5O7z-uo","진해 섬 출신 사투리"],["jMlxBTu5RkE","‘샤이닝’ 팀 간식 사건"]]],
+    ["-xUH8aI_d2c","2025.06.19 · KBS","KBS 진영 한번에 모아보기","하이파이브 · 미지의 서울 · 옥문아 · 출발드림팀 등","KBS Entertain"],
+    ["ud-v9kDzAfQ","2022.12.14 · KBS2","옥탑방의 문제아들 206회","김영민과 함께 게스트 출연","KBS Entertain",[["PBFE3sk05kQ","별명은 남자 수지?!"]]],
+    ["HeGxtgDFl8I","2022.06.18 · TVING","떴수다 4회","김고은과 함께","TVING"],
+    ["it6PFlTKUZU","2021.05.21 · MBC","나 혼자 산다 397회","준호 편 출연","MBC 공식",[["gS8RSQOPHA4","준호에게 스윗한 잔소리"]]],
+    ["u2QGnZKlOB0","2020.12.03 · MBC every1","주간아.zip 진영 모음","주간아이돌 갓세븐 출연분 중 진영 장면 모음","ALL THE K-POP"],
+    ["kxGNW9XLkxQ","2020.09.15 · 시상식","서울드라마어워즈 2020","김수로 · 박지민과 함께 MC","서울드라마어워즈 공식"],
+    ["KmIE9TaHyIw","2019.11.17 · SBS","런닝맨 477회","게스트 출연","런닝맨 - 스브스 공식 채널",[["nAkPso2t0l8","삼행시 & 신곡 댄스"]]],
+    ["H4aedqOUGg4","2019.07.06 · 07.13 · tvN","놀라운 토요일 호구들의 감빵생활 17·18회","게스트 출연","tvN Joy",[["Wc_GPFB93DY","내 이름은 진영, 난 빅맥을 좋아하지 · 선공개"],["V7GZQsWyW-w","진영의 ‘피라미드’ 설명 · 디글"]]],
+    ["IJeSi3seuvA","2019.06.05 · MBC","라디오스타","스페셜 MC","MBC 공식"],
+    ["J69S3XyZBOA","2018.11.25 · 12.02 · MBC","복면가왕 179·180회","'할리우드 토끼' 출연","MBCentertainment"],
+    ["-FrlTa2lsMA","2018.03.10 · JTBC","아는 형님 118회","GOT7 게스트 출연","JTBC Voyage"],
+    ["khUsz7tL4XE","2018.02.23 ~ 03.23 · MBC","발칙한 동거 빈방있음 30~33회","한혜연 · 피오와 동거 · 30회 Awkward first meeting","MBCentertainment",[["1b4F1IfnY8I","30회 · 슈스스 한혜연과 진영, 피오 자기들의 동거 조건 · 선공개"],["phBxMMULoAQ","30회 · Can not you sleep a lot?"],["2Mo7EzVvlM0","30회 · Let’s learn to skate together"],["zWLd-xEP7fk","30회 · I’ll show you my room"],["iyseq9V3Qnw","31회 · 이 구역의 춤 선생은 진영이야!! · 선공개"],["xNuc1JfQ9dw","31회 · Let’s play with my sister"],["geQLs_qSKBA","31회 · You are so handsome!"],["jpqXIO1PFbQ","31회 · Learn to dance to me!"],["ybC2rtcVmAw","31회 · Take a picture before you eat!"],["J4jBsl4XSOs","32회 · 혜연X피오X진영이 편집숍에 떴다 · 선공개"],["MYGU4C3B_ZE","32회 · You are so cute!"],["QfFiHkmcmqg","32회 · Can we go to the movies?"],["2B1nvemgoE4","33회 · 스케이트 타러 간 혜연X피오X진영 · 선공개"],["mI0z6L4_uno","33회 · I’ll prepare breakfast"],["jElASgM4u4U","33회 · You are good at cooking!"],["q5YJBAT-JtM","33회 · Why are you surprised me!"]]],
+    ["UAeCBXoVpLU","2017.11.04 · 11.18 · SBS","마스터키 4·6회","출연","SBS 옛날 예능 - 빽능"],
+    ["dkP1O3HqVPc","2017.03.24 · 채널A","싱데렐라 19회","GOT7 게스트 출연 · 진영 개인기 (포지션 ‘I Love You’)","play 채널A"]
+  ],
+  "유튜브":[
+    ["mFHeXIbxhIM","2026.11.24 · 유튜브","데식이들 · 원필 x PARK JINYOUNG","[CODE#] IN SEOUL 콘서트 비하인드 · 원필(DAY6)","DAY6"],
+    ["E1DcNpBpwyI","2026.11.13 · 유튜브","백은하의 주고받고","'100일의 거짓말' 편","백은하의 주고받고"],
+    ["gLmawyHHwD4","2026.10.21 · tvN DRAMA","티벤터뷰 · 100일의 거짓말","김유정 · 김현주 · 이무생 · 진선규와 함께","tvN DRAMA"],
+    ["m7bg-LGDBoE","2026.10.16 · 유튜브","홍보하러 온 건 맞는데 (홍.건.데)","김유정과 함께","Netflix Korea 넷플릭스 코리아"],
+    ["2E56HOgn4A0","2026.06.02 · 유튜브","데식이들 · 원필 x 박진영","‘열일곱 (with 원필 (DAY6))’ 녹음 비하인드","DAY6"],
+    ["k-Ks61sJKEg","2026.05.28 · 유튜브","뮤직레시피 · 진영 X 원필","원필(DAY6)과 함께 · JYP 연습생 썰 · 보컬 팁 · 라이브","1theK Live",[["vhIczTpSM9E","열일곱 선공개 라이브"]]],
+    ["SXM8N6Y37uQ","2026.05.24 · 유튜브","빠더너스 · 취준생 브이로그","‘데이트 중에 불쑥 찾아온 존잘남’ 편","빠더너스 BDNS"],
+    ["eNLf5h-6MZc","2026.05.13 · 유튜브","권또또 · 또 볼 수 있을까?","‘꿈속의 남자’ 재회 편","권또또 KWONTTOTTO"],
+    ["OajRrR1olz4","2026.03.10 · 유튜브","살롱드립 EP.130","김민주와 함께","TEO 테오"],
+    ["CFhzhbz1ZZQ","2026.02.28 · 유튜브","유연석의 주말연석극 영업 28일차","김민주와 함께","유연석의 '주말연석극'"],
+    ["6fQIhKGcebo","2025.12.10 · 유튜브","땡스버디클럽 EP.1","지수 · 도영 · 태하 · 조나단과 함께","TEO 테오"],
+    ["9k171iKyTpw","2025.07.11 · 유튜브","디바마을 퀸가비 EP.46","또또의 예지몽 실현 편","가비 걸 GABEE GIRL"],
+    ["Q_P1VA8aef0","2025.05.30 · 유튜브","할명수 EP.238","박보영 · 류경수와 함께","할명수"],
+    ["YYI-fGoCGfI","2025.05.29 · 유튜브","정용화의 엘피룸 EP.08","이재인과 함께","정용화의 엘피룸 LP Room"],
+    ["yXEahbDU4Tw","2025.05.23 · tvN DRAMA","티벤터뷰 · 미지의 서울","첫 방송 하루 전 · 박보영 · 류경수와 함께","tvN DRAMA"],
+    ["zsWa_29bjpA","2025.03.18 · 유튜브","대박쇼 S3 EP26","노정의와 함께 · ‘마녀’ 홍보","DIVE Studios"],
+    ["ENd-eMZUP3w","2025.02.20 · 유튜브","유인라디오 · 만날사람인나 EP.8","노정의와 함께 · ‘마녀’ 편","유인라디오"],
+    ["!L9N4zQ0zDNM","2025.02.12 · 유튜브","나래식 EP.21","노정의와 함께 · 마녀 뒤풀이","나래식"],
+    ["mzLqulK64tg","2021.07.13 · tvN DRAMA","티벤터뷰 · 악마판사","지성 · 김민정 · 박규영과 함께","tvN DRAMA"],
+    ["aRVY5JvehLw","2020.04.03 · tvN DRAMA","티벤터뷰 · 화양연화","전소니와 함께","tvN DRAMA",[["f5kZRAezuis","2편 · 극강의 티키타카"]]],
+    ["uD0c2WHqCpg","2019.10.04 · V LIVE","배우What수다 · 부산국제영화제 특집","진영 편 풀버전 · 좋아하는 영화 이야기","팬 업로드"],
+    ["_7f5GWd8S-o","2018.03.24 · 유튜브","딩고 · 행복한 사진관","진영 단독 · 팬들의 고민 상담","딩고 스튜디오"],
+    ["FRyCqqOv6Zw","2017.10.23 · 유튜브","딩고 · 꽃인턴","잭슨과 함께 · ‘사랑둥이 vs 잘생쁨’ · 쿠키 영상","딩고 스튜디오"],
+    ["s24Qeea8FbE","2017.08.11 · 유튜브","딩고 팝핀 · 꽃인턴의 럭키박스","진영의 여행템","딩고 팝핀"],
+    ["-eBrwXiTCa0","2017.04.11 · 유튜브","MOMO X · 존잘러","‘첫사랑 조작남’ 진영 편","MOMO X"],
+    ["cKlLCpv_lzU","2016.11.04 · V LIVE","[LieV] GOT7 진영의 눕방 라이브!","진영 단독 출연 · 좋아하는 영화·음악 이야기 · 전체 영상","팬 업로드"]
+  ],
+  "라디오":[
+    ["YFFEUFLoZ1U","2025.06.03 · MBC FM4U","정오의 희망곡 김신영입니다","‘하이파이브’ 이재인 · 안재홍 · 라미란 · 김희원과 함께 · 보이는 라디오 FULL","Mhz 므흐즈: MBC RADIO"],
+    ["j0lDwaZMbE4","2022.12.05 · SBS 파워FM","두시탈출 컬투쇼","‘크리스마스 캐럴’ 허동원 · 김동휘와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
+    ["9nEXGY2WYgU","2022.09.16 · SBS 파워FM","박하선의 씨네타운","‘프린세스 아야’ 백아연과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
+    ["GyagHpumm8o","2022.06.03 · SBS 파워FM","최화정의 파워타임","‘유미의 세포들 2’ 김고은과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
+    ["J3hp45bw7aQ","2022.04.21 · KBS CoolFM","STATION Z, JAY B의 R&B","JJ Project 10주년 · 보이는 라디오 FULL","KBS CoolFM",[["9XKffYfUz54","10년지기 티키타카 · 클립"]]],
+    ["wEtyNNvt9-0","2022.04.07 · MBC FM4U","GOT7 영재의 친한친구","토크 하이라이트","Mhz 므흐즈: MBC RADIO",[["_kOVVrl0pMc","OFF AIR · 레전드 텐션"]]],
+    ["b2mQCo6a9J8","2022.03.31 · SBS 파워FM","김영철의 파워FM","‘야차’ 박해수와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"]
+  ],
+  "오디오북":[
+    ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","팬 업로드",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","모아보기","pl"],["QFT7nXT-QM0","소개"],["TvZchUENmgI","비하인드"],["BckdCLoP3PM","NG 모음"]]],
+    ["pRmN-KyMwBk","2018.09 ~ 2019.04 · 유튜브","책 읽어주는 남자","npio 낭독 시리즈 · 7편","npio",[["pRmN-KyMwBk","나의 라임 오렌지 나무"],["vVfMOKpui6E","하쿠와 치히로"],["PHDKrqMrxXE","스물아홉 생일, 1년 후 죽기로 결심했다"],["ylyZ9tI0H9w","혼자 있는 시간의 힘"],["0Pk19bJX8rQ","인간실격"],["9VHvImxqwLo","온"],["9yBWf7WAov0","불로의 인형 · 구독자 3만 기념"]]],
+    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","팬 업로드",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","모아보기","pl"],["kmAfRNpoGEY","녹음 비하인드"]]]
+  ],
+  "광고 · 홍보":[
+    ["ig:Dguh0tjz9hF","2026.12","매일두유 고단백","“우리, 매일 볼까?” 광고 영상 (릴스)","매일유업 공식 인스타그램",[["DgY5-9-mhfh","모델 공개 (11.30)","ig"],["DgWgf8Ai8Ek","GUESS WHO? 실루엣 (11.29)","ig"]]],
+    ["zPsW4UHFp_M","2026.07","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식"],
+    ["d8Dq7tNTsTQ","2026.06","네이버페이 Npay 마카오 편","진영이 알려주는 마카오 즐기는 방법 · WALK, EAT, TAP (쇼츠)","네이버페이 Npay 공식",[["eYseT5gKX1M","여행코스 대공개"],["-IS2VthmVPs","애프터눈 티 · QR 결제"]]],
+    ["uTY5tnLydKI","2026.04","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식"],
+    ["7drd9Ofl160","2025.10","덴티스테 미니무비 'Happy New Breath'","주연","덴티스테코리아 공식",[["PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4","광고 영상 모아보기","pl"],["DWf6ysvlr0U","티저"],["7y7jDDV0GqE","촬영 비하인드 · BH"]]],
+    ["-et5T6tjdqA","2021.09","컨셉코리아 뉴욕 2022 S/S · 노앙(NOHANT) 패션 필름","연출 구교환 × 이옥섭 [2x9HD] · 백성철과 함께","[2x9HD] 구교환 × 이옥섭",[["kVE4bx6ECX8","3개 브랜드 통합본 · KOCCA"],["l1GjxSSyVSk","티저"]]],
+    ["pMjscNVj4p0","2021.09","MMCA 현대차 시리즈 2021 · 「미지에서 온 소식: 자유의 마을」","문경원 & 전준호 2채널 영상 작품 screen B 주연 · 박정민과 함께 · 국립현대미술관 서울 전시 (2021.09.03~2022.02.20)","팬 업로드",[["Ss1aqrT3pbo","전시 홍보영상 · MMCA"]]]
+  ],
+  // 브랜드 행사: 브랜드 팝업·스토어 오픈·셀럽 초청 행사 영상 (인스타·BH 비하인드·언론 영상) — 형식은 위 카드와 같음
+  "브랜드 행사":[
+    ["CHIfYj8KuV0", "2026.11.20", "티파니앤코 홀리데이 카페 오픈", "포토월 · 롯데백화점 에비뉴엘 월드타워점", "티브이데일리"],
+    ["cp-US5FsVqE", "2026.02.26", "에스티 로더 더블웨어 런칭 포토콜", "신세계백화점 강남점", "티브이데일리", [["TSoiysU9W74", "디스패치"], ["NKbWlWbyx4M", "풀영상 · 생생스타"], ["_B76BhS4eMc", "글로벌 전체 영상 · 티브이데일리"], ["DVTh1FyAbRH", "진영 인스타그램", "ig"], ["DVam-Cmk_Fp", "에스티 로더 코리아 인스타그램", "ig"]]],
+    ["56Ckgg56XB0", "2025.10.23", "브루넬로 쿠치넬리 서울 플래그십 스토어 오픈 포토콜", "서울 장충동", "MTN STAR", [["xbrX4nmcVno", "디스패치"]]],
+    ["ig:DK4NytpzxEa", "2025.06.13", "키스 서울(Kith Seoul) 오픈 1주년 파티", "2025.06.13~14 · 서울", "진영 인스타그램", [["DK4NkMIzaYU", "진영 인스타그램 2", "ig"], ["DK1dRGtuaFQ", "하입비스트 코리아 릴스", "ig"], ["DK1eXoYJP5h", "에이치위크 매거진 릴스", "ig"], ["DK1bPt9JrTA", "핀페이지 릴스", "ig"], ["DK6IXeiTiKm", "엠엠엠 매거진 릴스", "ig"]]],
+    ["klANkYTtECQ", "2023.04.13", "조니워커 블루 노마드 시티 서울 에디션 팝업스토어 포토콜", "롯데월드몰", "뉴스인스타", [["1rXTNZmvB1M", "톱스타뉴스 TOP영상"], ["Cq9l-j_Ar3-", "Y매거진 인스타그램", "ig"], ["CrAdOznp5pf", "코스모폴리탄 코리아 인스타그램", "ig"], ["CrAdRLtuR06", "하퍼스 바자 코리아 인스타그램", "ig"], ["CrCnESkpdWi", "아이즈매거진 릴스", "ig"]]],
+    ["vaWibrBMiFQ", "2022.10.28", "제17회 W 코리아 유방암 인식 향상 캠페인 Love Your W", "자선 행사 레드카펫 포토월", "뉴스엔 TV", [["fX8aAfP5qDY", "W 코리아 공식 비하인드"]]]
+  ]
+};
+
+const etc = {
+  "드라마":["2028 <span>해시의 신루</span> 이휘겸 (주연 · tvN 판타지 로맨스 사극 · 2028년 상반기 방영 목표) · <a href='https://www.wikitree.co.kr/articles/1183745' target='_blank' rel='noopener'>첫 사극 주연 기사 ↗</a>",`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,`2017 <span>마술학교</span> 이나라 (JTBC 웹드라마 · 주연) ${EV('MU1Gg4c1uko','마술학교','메이킹 · JTBC')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령","2015 <span>드림나이트</span> 주니어 (본인 역 · 웹드라마)",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
+  "영화":[`2022 <span>프린세스 아야</span> 바리 왕자 (목소리) ${EV('7iBCzsuEVlc','프린세스 아야','메인 예고편')}`,`2017 <span>눈발</span> 민식 (주연) ${EV('6aZ51Qs50kw','눈발','메인 예고편')} ${EV('jZO0YT_C1uc','눈발','출발! 비디오여행')}`],
+  "광고 · 홍보":[
+    "2026 <span>아우디 코리아</span> 브랜드 홍보대사 · <a href='https://www.fnnews.com/news/202612100852590044' target='_blank' rel='noopener'>홍보대사 발탁 기사 ↗</a>",
+    "2026 <span>매일두유</span> · <a href='https://www.mt.co.kr/living/2026/12/01/2026120109293399302' target='_blank' rel='noopener'>모델 발탁 기사 ↗</a> · <a href='https://www.instagram.com/p/Dguh0tjz9hF/' target='_blank' rel='noopener'>광고 영상 (인스타그램) ↗</a>",
+    `2026 <span>템퍼 TEMPUR</span> · <a href='https://www.youtube.com/watch?v=uTY5tnLydKI' target='_blank' rel='noopener'>광고 영상 ↗</a> · <a href='https://blog.naver.com/bhent/224270794015' target='_blank' rel='noopener'>VOGUE X TEMPUR 비하인드 ↗</a>`,
+    "2026 <span>디오프러스</span> · <a href='https://www.youtube.com/watch?v=zPsW4UHFp_M' target='_blank' rel='noopener'>브랜드 영상 ↗</a> · <a href='https://blog.naver.com/bhent/224339240816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
+    "2026 <span>네이버페이</span> · <a href='https://www.youtube.com/shorts/d8Dq7tNTsTQ' target='_blank' rel='noopener'>마카오 광고 영상 ↗</a>",
+    "2025 <span>덴티스테</span> · <a href='https://www.youtube.com/playlist?list=PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4' target='_blank' rel='noopener'>광고 영상 모아보기 ↗</a> · <a href='https://blog.naver.com/bhent/224055508816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
+    "2025 <span>몰튼 브라운</span>",
+    "2022 <span>메디힐</span> · <a href='https://www.marieclairekorea.com/beauty/2022/09/mediheal_jinyoung/' target='_blank' rel='noopener'>마리끌레르 10월호 뷰티 화보 ↗</a>","2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
+    "2021 <span>노앙 NOHANT</span> 컨셉코리아 뉴욕 2022 S/S 패션 필름 · <a href='https://www.youtube.com/watch?v=-et5T6tjdqA' target='_blank' rel='noopener'>영상 ↗</a>","2021 <span>MMCA 현대차 시리즈 2021</span> 「미지에서 온 소식: 자유의 마을」 영상 작품 · <a href='https://www.youtube.com/watch?v=Ss1aqrT3pbo' target='_blank' rel='noopener'>전시 홍보영상 · MMCA ↗</a>",
+    "2020 <span>톰 포드 뷰티</span>","2015 <span>SK텔레콤</span> Let's Be Strange"],
+  "방송 예능":["2023 <span>75회 위문열차</span> MC","2023 <span>건군 75주년·한미동맹 70주년 기념음악회</span> MC (09.15)","2022 <span>잠적</span> 디스커버리 채널 코리아 · 박진영 편 2부작 (10.06 · 10.13)","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2017 <span>섹션TV 연예통신</span> 바디톡 (04.23)","2016 <span>너의 목소리가 보여 3</span> 박진영 편 (06.30)","2015–2016 <span>엠카운트다운</span> MC","2015 <span>능력자들</span> (12.11)","2014 <span>밥상의 신</span> (01.31)"]
+};
