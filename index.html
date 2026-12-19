@@ -31,6 +31,21 @@ nav.compact .mscroll{visibility:hidden;flex:0;width:0}
 nav.compact #menuBtn{display:block}
 nav.compact.open .mscroll{visibility:visible;position:absolute;top:100%;left:0;right:0;width:auto;height:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 16px;padding:10px 20px 16px;background:rgba(253,246,248,.98);border-bottom:1px solid var(--line);box-shadow:0 10px 20px -12px rgba(0,0,0,.18)}
 nav.compact.open .mscroll a.m{padding:10px 2px;font-size:15px}
+/* 하위 메뉴: 각 메뉴(a.m)를 .mi로 감싸고 하위 항목은 .msub에 둠.
+   넓은 화면 — 마우스를 올리면 #subnav 상자에 그 메뉴의 .msub를 복사해 아래로 펼침
+   ☰ 화면 — 메뉴 아래에 하위 항목을 작은 글씨로 바로 보여 줌 */
+nav .mi{flex:none;display:flex;align-items:center;height:100%}
+nav .msub{display:none}
+#subnav{position:absolute;top:100%;display:none;flex-direction:column;min-width:170px;padding:8px 6px;background:rgba(253,246,248,.98);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 10px 20px -12px rgba(0,0,0,.18)}
+#subnav.show{display:flex}
+#subnav a{font-size:13px;color:var(--sub);padding:7px 12px;border-radius:8px;white-space:nowrap}
+#subnav a:hover{background:#fff;color:var(--deep)}
+nav.compact.open .mscroll{max-height:calc(100vh - 60px);overflow-y:auto;display:block;column-width:150px;column-gap:16px}
+nav.compact.open .mi{display:block;height:auto;break-inside:avoid}
+nav.compact.open .mi a.m{display:block}
+nav.compact.open .msub{display:flex;flex-wrap:wrap;gap:0 12px;padding:0 2px 10px}
+nav.compact.open .msub a{font-size:12.5px;color:var(--sub);padding:3px 0}
+nav.compact #subnav{display:none}
 nav .logo{font-family:"Paperlogy";font-weight:800;color:var(--deep);white-space:nowrap;letter-spacing:.02em}
 nav a.m{font-size:14px;color:var(--sub);white-space:nowrap;font-weight:500}
 nav a.m:hover,nav a.m.on{color:var(--deep)}
@@ -126,6 +141,11 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ottnote{font-size:11.5px;color:var(--sub);font-weight:400;margin-left:8px}
 .vc .src{font-size:12px;color:var(--sub);margin-top:auto;padding-top:6px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.btns .mini{text-align:left}
+/* 카드 안 회차 목록 (추천 영상 · GOT7 콘텐츠) — 누르면 그 회차만 팝업 재생 */
+.eplist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12.5px;line-height:1.5}
+.eplist.col{flex-direction:column;gap:3px}
+.eplist a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 .mini{font:600 12px "Pretendard Variable";border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
 .vc.ivopen{grid-column:1/-1;cursor:default}
 .vc.ivopen:hover{transform:none}
@@ -205,7 +225,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .gx small{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* articles */
-.bhlinks{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px;font-size:13px}
+.bhlinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;font-size:13px}
 .bhlinks a{color:var(--deep);text-decoration:underline}
 .more{display:block;margin:16px auto 0;border:1px solid var(--deep);background:var(--card);color:var(--deep);border-radius:99px;padding:8px 22px;font:inherit;font-size:13px;cursor:pointer}
 .more:hover{background:var(--deep);color:#fff}
@@ -294,6 +314,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .cs li{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline}
 .cs .d{min-width:104px;font-variant-numeric:tabular-nums;color:var(--deep);font-weight:600}
 .cs .ct{min-width:58px;font-weight:600;color:var(--ink,#333)}
+.csrc{font-size:12.5px;color:var(--sub);margin:0 0 14px}
+.csrc a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 .cs .soon{font-size:10.5px;background:var(--bg2);color:var(--deep);border-radius:6px;padding:1px 6px;font-weight:700}
 .ai .c div{font-size:13px;color:var(--sub)}
 .ai .c q{display:block;margin-top:6px;font-size:13.5px;color:var(--ink);background:var(--bg);border-left:3px solid var(--pink2);padding:6px 10px;border-radius:0 8px 8px 0;quotes:none}
@@ -440,7 +462,8 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- CONCERT -->
 <section id="concert">
-  <div class="sh"><span class="no">02</span><h2>공연</h2><p>단독 콘서트와 팬미팅 일정을 모았어요. 영상은 공연 비하인드예요.</p></div>
+  <div class="sh"><span class="no">02</span><h2>공연</h2><p>박진영 단독 공연, GOT7 공연, 게스트로 선 무대를 나눠 모았어요.</p></div>
+  <div class="tabs" id="ctabs"></div>
   <div class="aw" id="cw"></div>
 </section>
 
@@ -458,6 +481,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <div class="sh"><span class="no">04</span><h2>화보 & 인터뷰</h2><p>매거진별로 화보 영상, 인터뷰 기사, BH 촬영 비하인드를 한 카드에 묶었어요.</p></div>
   <h3 class="sub">매거진 화보 & 인터뷰</h3>
   <div class="ytnote yt"></div>
+  <div class="bhlinks"><a href="https://www.youtube.com/playlist?list=PLDT2qWYlyy8k" target="_blank" rel="noopener">화보 & 인터뷰 영상 유튜브 재생목록 ↗</a></div>
   <div class="grid" id="mags"></div>
   <h3 class="sub">언론 인터뷰</h3>
   <div class="arts" id="iarts"></div>
@@ -499,6 +523,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 <section id="recv">
   <div class="sh"><span class="no">08</span><h2>추천 영상</h2><p>팬분들이 찍은 공연 직캠 채널과, GOT7 시절 진영이 나온 콘텐츠를 모았어요.</p></div>
   <div class="tabs" id="rtabs"></div>
+  <div class="bhlinks" id="rlinks"></div>
   <div class="grid" id="rgrid"></div>
 </section>
 
@@ -510,7 +535,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 12</footer>
+<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 19</footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -765,20 +790,20 @@ function card(id,yr,nm,rl,src,btns){
 // ★ 작품을 추가하면 맨 아래 '영문 모드'의 EN_WORKS(작품명) · EN_NAMES(배역)에도 영문을 함께 넣기
 const film = {
   "드라마":[
-    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연","tvN DRAMA 공식 티저",[["PLJlQEnOGtej8","공식 모아보기","pl"],["PLbDWoHofCcck","스튜디오드래곤 한정판","pl"],["wZf5J5m7gZs","용용.zip 미공개 메이킹 1탄"],["6lk1GSOA1yg","용용.zip 미공개 메이킹 2탄"],["r_8LOxDbefs","용용.zip 미공개 메이킹 3탄"]]],
-    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고",[["PLay3nM-A3sMF8F1_vvl7CokYsKyyHgTYU","공식 모아보기","pl"]]],
-    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTO_G3Uk-Zf48r8VhMaoLdgl","공식 모아보기","pl"]]],
-    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"]]],
-    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"]]],
-    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"]]],
+    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연","tvN DRAMA 공식 티저",[["PLJlQEnOGtej8","공식 모아보기","pl"],["PLbDWoHofCcck","스튜디오드래곤 한정판","pl"],["wZf5J5m7gZs","용용.zip 미공개 메이킹 1탄"],["6lk1GSOA1yg","용용.zip 미공개 메이킹 2탄"],["r_8LOxDbefs","용용.zip 미공개 메이킹 3탄"],["85b8Tz3v000","제작발표회 풀영상"]]],
+    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고",[["PLay3nM-A3sMF8F1_vvl7CokYsKyyHgTYU","공식 모아보기","pl"],["3Kv4maI47G0","제작발표회 풀영상"]]],
+    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTO_G3Uk-Zf48r8VhMaoLdgl","공식 모아보기","pl"],["8rTDHGa6Cgk","제작발표회 풀영상"]]],
+    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"],["bQA2uJynaGQ","제작발표회 풀영상"]]],
+    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"],["PhbbtijkOkg","제작발표회 풀영상"]]],
+    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"],["y2KlGDuVkpA","제작발표회 풀영상"]]],
     ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 / 강이삭 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"]]],
-    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"]]],
-    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"],["eVA8_xRq1Lo","메이킹 필름 · GOT7"]]],
+    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"],["01QuPHCSZ0g","제작발표회 풀영상"]]],
+    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"],["eVA8_xRq1Lo","메이킹 필름 · GOT7"],["bqyb5yrBuBs","제작발표회 풀영상"]]],
     ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
   ],
   "영화":[
-    ["J2S2yDLfkr0","2025.05.30 개봉","하이파이브","영춘 역","디즈니+ 메인 예고편",[["oYCMSk3U6C4","리뷰 · 지무비"]]],
-    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"]]],
+    ["J2S2yDLfkr0","2025.05.30 개봉","하이파이브","영춘 역","디즈니+ 메인 예고편",[["oYCMSk3U6C4","리뷰 · 지무비"],["9uyE0SmTuDM","출연진 퀴즈 · 하이파이브 오락관"],["lcUkIcSRBIY","최다치-즈 EP.15 · 하이파이브 편"],["h_RlR37tfZI","제작보고회 풀영상"]]],
+    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"],["kw5Oz-gVOqs","제작보고회 풀영상"]]],
     ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"]]]
   ],
   "뮤직비디오":[
@@ -786,6 +811,7 @@ const film = {
   ],
   "방송 예능":[
     ["1sK-Ehspbhg","2026.12.09 방송 예정 · tvN","유 퀴즈 온 더 블럭 372회","게스트 출연 (예고)","유 퀴즈 온 더 튜브",[["qIAtbCyMlYE","〈100일의 거짓말〉 비화부터 〈외사랑〉 라이브까지 · 예고"],["nldW557D3gE","하지하지마 · 예고"],["Q8OxA7tfehA","다 사연이 있었던 퍼포먼스 · 예고"],["5SyWeVnzxLw","물러설 수 없었던 ‘이 무대’ · 예고"],["yltCIzphBSE","기본기 마스터하고 꺼드럭 · 예고"],["xlU4J9Z7vhk","진영의 라이브 커밍쑨 · 예고"]]],
+    ["aMlVMUfL1Ek","2026.12.04 · MBC","발칙한 동거 박진영 모음.zip","발칙한 동거 빈방있음 30~33회 (2018) 장면 모음 · 약 70분","엠뚜루마뚜루 : MBC 공식 종합 채널"],
     ["jA2APksEpJ4","2026.12.03 · JTBC","진선규 X 진영 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
     ["n39HwYP_xlM","2026.11.21 · SBS","런닝맨 박진영 모음집","옛날 예능 빽능 · 런닝맨 모음","SBS 옛날 예능 - 빽능"],
     ["EQyUprrNt04","2026.11.19 · JTBC","히데오상 박진영 춤사위 모음","냉장고를 부탁해 · 아는 형님 등","JTBC Voyage"],
@@ -967,7 +993,7 @@ const mags = [
   ["ELLE KOREA","2026.11월호","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
     [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1911768"],["BH 비하인드",BHB("224459436359")]],
     {f:"ELLE_2026.11.txt", src:"ELLE KOREA 2026년 11월호 · 「김유정·박진영의 100점 비주얼 합은 거짓말 아닙니다」 · 에디터 전혜진 · 2026.10.31"}],
-  ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"]]],
+  ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"],["화보 영상 · 촬영 감독 인스타","https://www.instagram.com/p/Dg2J5JHM9gu/"]]],
   ["WWD KOREA","2026.06월호","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
   ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]]],
   ["ARENA HOMME+","2026.03월호","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]],
@@ -1594,7 +1620,7 @@ const YTSRC={'진영 유튜브':pjyyt,'BH 유튜브':bhyt,'BH 인스타':bhig,'J
 const YTLNK={'진영 유튜브':'<a href="https://www.youtube.com/@jinyounggg" target="_blank" rel="noopener">박진영 PJY 유튜브 채널 ↗</a>',
   'BH 인스타':'<a href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener">BH 인스타그램 ↗</a>',
   'JYP 인스타':'<a href="https://www.instagram.com/jypactors_official/" target="_blank" rel="noopener">JYP ACTORS 인스타그램 ↗</a><span class="ytnote">BH 이적 전 소속사(2015~2020) · 지금은 업데이트되지 않는 계정이에요</span>',
-  'BH 유튜브':'<a href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLl5Op18rRk4guWuyeHIR9VY983HG9B-ZD" target="_blank" rel="noopener">공식 ‘박진영 | ParkJinYoung’ 재생목록 ↗</a>'};
+  'BH 유튜브':'<a href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLl5Op18rRk4guWuyeHIR9VY983HG9B-ZD" target="_blank" rel="noopener">공식 ‘박진영 | ParkJinYoung’ 재생목록 ↗</a><a href="https://www.youtube.com/playlist?list=PLN8B_uQlGnKQ" target="_blank" rel="noopener">아카이브 정리 재생목록 ↗</a>'};
 function renderBH(){
   const n={'진영 유튜브':pjyyt.length,'BH 유튜브':bhyt.length,'BH 인스타':bhig.length,'BH 블로그':bh.length,'JYP 인스타':jypig.length}, Y=YTSRC[bhtab];
   $('#bhtabs').innerHTML = Object.keys(n).map(k=>`<button class="tab ${k===bhtab?'on':''}" onclick="bhtab='${k}';bhcat='전체';bhlim=20;renderBH()">${k}</button>`).join('');
@@ -1651,7 +1677,10 @@ renderA();
 /* ---------- CONCERTS ---------- */
 // [연도 표시, 구분, 공연명, 메모, [[날짜 YYYY.MM.DD(~DD), 도시, 공연장], ...], [[영상ID, 버튼 이름], ...], [[BH 링크 이름, 주소], ...](선택)]
 // ★ 새 도시·공연장·공연 구분은 맨 아래 '영문 모드'의 EN_UI 에도 함께 넣기
-const concerts = [
+// 공연: 탭 이름 → [연도, 종류, 제목, 설명, [[날짜, 도시, 장소], ...], 영상[[id, 이름]], 링크[[이름, 주소]]]
+// GOT7 탭은 나무위키 ‘GOT7/공연’ 문서(2026-11-09 수정판) 기준 · 영상은 나중에 추가
+const concerts = {
+  "박진영 SOLO":[
   ["2026 – 2027","콘서트","PARK JINYOUNG 1ST CONCERT TOUR [CODE#]","첫 단독 콘서트 투어 · 7개 도시",
     [["2026.11.07~08","서울","장충체육관"],["2026.11.15","오사카","Zepp Osaka Bayside"],["2026.12.05","마닐라","FYM Hall, EVM Convention Center"],["2026.12.20","도쿄","Zepp DiverCity"],["2026.12.26","타이베이","TICC"],["2027.01.09~10","방콕","IMPACT Arena"],["2027.01.23","마카오","Broadway Theatre, Broadway Macau"]],
     [["eFb2yII2Ofg","VCR 촬영 비하인드"],["mFHeXIbxhIM","서울 공연 비하인드 · 원필(DAY6)"],["xyBJ3pcZyck","서울 공연 비하인드"],["6NFxz6a6I9A","포스터 촬영 비하인드"]],
@@ -1664,11 +1693,46 @@ const concerts = [
     [["PLB3zELA2-qH3i2qTgm4BR78twMxA5NfKx","전체 모아보기 · 팬 업로드","pl"],["BNdnaTWPBFo","Part 1 · 팬 업로드"],["6HW3QRUpXgo","My Youth 라이브 · 팬 업로드"],["vQIgEFAzOtM","팬미팅 비하인드 · 박경림 TV"]]],
   ["2019","팬미팅","〈사이코메트리 그녀석〉 드라마 팬미팅","첫 단독 팬미팅",
     [["2019.07.21","방콕","Union Hall 2, Union Mall"]]]
-];
+  ],
+  "GOT7":[
+    ["2025","콘서트","GOT7 〈NESTFEST〉","서울 · 방콕",[["2025.01.31~02.02","서울","올림픽공원 SK올림픽핸드볼경기장 · 1.31 추가 오픈 · 2.1~2 온라인 동시"],["2025.05.02~03","방콕","라차망칼라 국립 경기장"]]],
+    ["2022","팬미팅","GOT7 〈HOMECOMING with I GOT 7〉","국내 팬미팅 · 온라인 동시",[["2022.05.21~22","서울","올림픽공원 SK올림픽핸드볼경기장 · 5.22 온라인 동시"]]],
+    ["2020","팬미팅","GOT7 〈우리가 사랑했던 그 겨울〉","국내 팬미팅 · 코로나19로 연기 후 온라인",[["2020.03.14","서울","고려대학교 화정체육관 · 코로나19로 연기"],["2020.12.22","온라인","GOT7 V LIVE"]]],
+    ["2019 – 2020","월드투어","GOT7 〈KEEP SPINNING〉","월드투어 · 2020년 일정 일부 코로나19로 연기 · 취소",[["2019.06.15~16","서울","올림픽체조경기장"],["2019.06.27","뉴어크","Prudential Center"],["2019.06.30","토론토","Scotiabank Arena"],["2019.07.03","댈러스","American Airlines Center"],["2019.07.06","로스앤젤레스","The Forum"],["2019.07.10","오클랜드","Oracle Arena"],["2019.07.13","멕시코시티","Palacio de los Deportes"],["2019.07.16","산티아고","Movistar Arena"],["2019.08.22","시드니","Qudos Bank Arena"],["2019.08.25","멜버른","Rod Laver Arena"],["2019.08.31~09.01","홍콩","AsiaWorld-Expo Arena · 현지 시위로 연기"],["2019.10.08","암스테르담","Ziggo Dome"],["2019.10.11","런던","Wembley Arena"],["2019.10.13","베를린","Mercedes-Benz Arena"],["2019.10.16","마드리드","WiZink Center"],["2019.10.19","파리","AccorHotels Arena"],["2019.10.26","마닐라","Mall of Asia Arena"],["2020.02.15~16","방콕","라차망칼라 국립 경기장 · 코로나19로 연기"],["2020.02.22","싱가포르","Singapore Indoor Stadium · 코로나19로 연기"],["2020.02.29","마카오","Cotai Arena · 코로나19로 연기"],["2020.03.07","쿠알라룸푸르","Axiata Arena Bukit Jalil · 코로나19로 취소"],["2020.03.28","타이베이","NTSU Arena · 코로나19로 연기"],["2020.05.09~10","방콕","라차망칼라 국립 경기장 · 코로나19로 연기"]]],
+    ["2019","팬 페스트","GOT7 2019 FAN FEST 〈SEVEN SECRETS〉","태국 공연",[["2019.09.05~08","방콕","Union Hall 2, Union Mall · 6~8일 하루 2회"]]],
+    ["2019","일본 투어","GOT7 Japan Tour 2019 〈Our Loop〉","일본 공연",[["2019.07.30~31","치바","마쿠하리 멧세 이벤트 홀"],["2019.08.03~04","고베","고베 월드 기념 홀"],["2019.08.06","나고야","나고야 국제회의장 센추리 홀"],["2019.08.17~18","후쿠오카","후쿠오카 선 팰리스 호텔 & 홀"]]],
+    ["2019","팬미팅","GOT7 〈축구왕을 꿈꾸며 날아라 갓세븐〉","국내 팬미팅",[["2019.01.05~06","서울","잠실실내체육관"]]],
+    ["2018 – 2019","일본 공연","GOT7 ARENA SPECIAL 2018-2019 〈Road 2 u〉","일본 공연",[["2018.12.18~19","도쿄","일본 무도관"],["2019.02.02~03","고베","고베 월드 기념 홀"]]],
+    ["2018","태국 공연","GOT7 NESTIVAL 2018 〈WINTER TALE〉","태국 공연",[["2018.12.21~23","방콕","Bitec Bangna Hall 98-99"]]],
+    ["2018","월드투어","GOT7 〈EYES ON YOU〉","월드투어",[["2018.05.04~06","서울","잠실실내체육관"],["2018.05.11~13","방콕","IMPACT Arena"],["2018.06.02","마카오","동아시안게임 돔 아레나"],["2018.06.06","모스크바","Adrenaline Stadium"],["2018.06.08","베를린","Velodrom"],["2018.06.10","파리","Zénith Paris"],["2018.06.16","타이베이","New Taipei City Exhibition Hall"],["2018.06.30","자카르타","Indonesia Convention Exhibition"],["2018.07.03","토론토","Air Canada Centre"],["2018.07.06","로스앤젤레스","The Forum"],["2018.07.08","휴스턴","NRG Arena"],["2018.07.11","뉴욕","Barclays Center"],["2018.07.13","멕시코시티","Palacio de los Deportes"],["2018.07.15","부에노스아이레스","DirecTV Arena"],["2018.07.17","산티아고","Movistar Arena"],["2018.08.04","싱가포르","Zepp@BIGBOX"],["2018.08.24","홍콩","AsiaWorld-Expo Arena"]]],
+    ["2018","일본 투어","GOT7 Japan Fan Connecting Hall Tour 2018 〈THE New Era〉","일본 공연",[["2018.05.15","후쿠오카","후쿠오카 선 팰리스 호텔 & 홀"],["2018.05.17~18","오사카","오릭스 극장"],["2018.05.26","히로시마","히로시마 문화학원 HBG 홀"],["2018.05.28","나고야","나고야 국제회의장 센추리 홀"],["2018.06.18~20","도쿄","나카노 선플라자 홀"],["2018.06.23","센다이","센다이 선플라자 홀"]]],
+    ["2018","팬미팅","GOT7 〈아가새 연구론〉","국내 팬미팅",[["2018.02.03~04","서울","경희대학교 평화의 전당"]]],
+    ["2017","일본 투어","GOT7 Japan Tour 2017 〈TURN UP〉","일본 공연",[["2017.11.03","삿포로","Zepp Sapporo"],["2017.11.11~12","후쿠오카","후쿠오카 선 팰리스 호텔 & 홀"],["2017.11.16~18","도쿄","Zepp DiverCity Tokyo"],["2017.11.21~22","나고야","Zepp Nagoya"],["2017.11.24~26","오사카","Zepp Namba"],["2017.12.21~22","도쿄","일본 무도관"]]],
+    ["2017","태국 공연","GOT7 TOUR 2017 〈NESTIVAL〉","태국 공연",[["2017.06.03","나콘랏차시마","The Mall Korat"],["2017.06.04","치앙마이","치앙마이 국제 전시 컨벤션 센터"],["2017.06.17~18","방콕","IMPACT Arena"],["2017.06.20","푸껫","사판 힌 스타디움"]]],
+    ["2017","일본 공연","GOT7 ARENA SPECIAL 2017 〈MY SWAGGER〉","일본 공연",[["2017.06.24~25","도쿄","국립 요요기 경기장 제1체육관"]]],
+    ["2017","일본 투어","GOT7 Japan Showcase Tour 2017 〈MEET ME〉","일본 공연",[["2017.05.05~06","오사카","Zepp Namba"],["2017.05.11~12","나고야","Zepp Nagoya"],["2017.05.13~14","도쿄","Zepp DiverCity Tokyo"],["2017.05.19","삿포로","Zepp Sapporo"],["2017.05.21","센다이","Team Smile Sendai PIT"],["2017.05.27","후쿠오카","후쿠오카 선 팰리스 호텔 & 홀"]]],
+    ["2017","해외 팬미팅","GOT7 해외 팬미팅 2017","FLIGHT LOG : TURBULENCE 팬미팅 · 호주 · 홍콩 글로벌 팬미팅",[["2017.01.06","타이베이","Taipei International Convention Center"],["2017.01.15","마카오","Studio City Event Center"],["2017.01.21","마이애미","Fillmore Miami Beach"],["2017.01.22","워싱턴","Echostage"],["2017.01.25","시카고","Rosemont Theatre"],["2017.01.27","휴스턴","Revention Music Center"],["2017.01.29","로스앤젤레스","Pasadena Convention Center"],["2017.02.18","자카르타","The Kasablanka Hall"],["2017.04.20","시드니","Luna Park, Big Top"],["2017.04.21","브리즈번","Royal International Convention Centre"],["2017.04.23","멜버른","Melbourne Convention and Exhibition Centre"],["2017.04.24","퍼스","Riverside Theatre"],["2017.07.01","홍콩","AsiaWorld-Expo Arena"]]],
+    ["2017","팬미팅","GOT7 〈달빛 아래 우리〉","국내 팬미팅",[["2017.02.05","서울","잠실실내체육관"]]],
+    ["2016","해외 팬미팅","GOT7 해외 팬미팅 2016","캐나다 · 일본 〈Hey Yah〉 · FLIGHT LOG : TURBULENCE 팬미팅",[["2016.11.11","밴쿠버","Queen Elizabeth Theatre"],["2016.11.13","토론토","Massey Hall"],["2016.11.19","요코하마","Pacifico Yokohama"],["2016.11.27","오사카","Osaka International Convention Center"],["2016.12.04","쿠알라룸푸르","Mega Star Arena"],["2016.12.11","싱가포르","MegaBox Convention Centre"],["2016.12.21","세부","Pacific Grand Ballroom, Waterfront Hotel"],["2016.12.23","마닐라","KIA Theater, Araneta Center"]]],
+    ["2016","합동 공연","JYP NATION 〈MIX & MATCH〉","JYP 소속 가수 합동 콘서트",[["2016.08.06~07","서울","잠실실내체육관"]]],
+    ["2016","콘서트","GOT7 〈FLY〉","콘서트 투어",[["2016.04.29~30","서울","올림픽공원 SK올림픽핸드볼경기장"],["2016.05.08","상하이","상하이 실내 체육관"],["2016.05.14~15","오사카","오사카 국제 컨벤션 센터"],["2016.06.01~02","도쿄","NHK 홀"],["2016.06.11~12","방콕","IMPACT Arena"],["2016.06.18","광저우","광저우 체육관"],["2016.06.24","싱가포르","Suntec Singapore"],["2016.07.01","댈러스","Verizon Theatre"],["2016.07.03","시카고","Rosemont Theatre"],["2016.07.05~06","뉴욕","PlayStation Theater"],["2016.07.08","애틀랜타","Cobb Energy Performing Arts Centre"],["2016.07.10~11","로스앤젤레스","The Novo by Microsoft"],["2016.07.30","홍콩","AsiaWorld-Expo Arena"],["2016.08.20~21","서울","고려대학교 화정체육관"]]],
+    ["2016","일본 투어","GOT7 Japan Tour 2016 〈モリ↑ガッテヨ〉","일본 공연",[["2016.01.21","삿포로","Zepp Sapporo"],["2016.01.28~30","오사카","Zepp Namba"],["2016.02.04~05","도쿄","Zepp DiverCity Tokyo"],["2016.02.10","후쿠오카","Zepp Fukuoka"],["2016.02.12~13","나고야","Zepp Nagoya"],["2016.02.27~28","치바","마쿠하리 멧세 이벤트 홀"]]],
+    ["2016","팬미팅","GOT7 〈AMAZING GOT7 WORLD〉","국내 팬미팅",[["2016.01.16","서울","올림픽공원 SK올림픽핸드볼경기장"]]],
+    ["2015","해외 팬미팅","GOT7 해외 팬미팅 2015","태국 · 말레이시아 · 싱가포르 · 미국 · 일본 〈LOVE TRAIN〉 · 중국 · 필리핀 · 인도네시아",[["2015.03.14~15","방콕","Thunder Dome, Muang Thong Thani"],["2015.03.21","쿠알라룸푸르","Quill City Mall"],["2015.04.25","싱가포르","Kallang Theatre"],["2015.05.06","샌프란시스코","The Warfield"],["2015.05.08","시카고","Riviera Theatre"],["2015.05.10","댈러스","Verizon Theatre"],["2015.06.06~07","도쿄","Maihama Amphitheater"],["2015.06.10","오사카","오릭스 극장"],["2015.07.11","방콕","Royal Paragon Hall"],["2015.10.31","광저우","Sun Yat-sen Memorial Hall"],["2015.11.14","마닐라","Smart Araneta Coliseum"],["2015.11.28","자카르타","The Kasablanka Main Hall"],["2015.12.06","싱가포르","SCAPE Orchard"],["2015.12.12","상하이","Marina Bay Sands Convention Centre Hall E"]]],
+    ["2015","팬미팅","GOT7 〈365+〉","국내 팬미팅",[["2015.01.17","서울","올림픽공원 올림픽홀"]]],
+    ["2014","일본 투어","GOT7 Japan Tour 2014 〈AROUND THE WORLD〉","일본 공연",[["2014.10.07~08","오사카","Zepp Namba"],["2014.10.09","후쿠오카","Zepp Fukuoka"],["2014.10.14~15","도쿄","Zepp DiverCity Tokyo"],["2014.10.21~22","나고야","Zepp Nagoya"],["2014.11.05~06","치바","마쿠하리 멧세 이벤트 홀"]]],
+    ["2014","합동 공연","JYP NATION 〈ONE MIC〉","JYP 소속 가수 합동 콘서트",[["2014.08.09~10","서울","잠실실내체육관"]]]
+  ],
+  "게스트":[
+    ["2026","게스트","최유리 콘서트 2026 〈머무름〉 ENCORE","앵콜 콘서트 2일차 게스트 · 생각을 멈추다 보면 · 외사랑",[["2026.12.13","서울","앵콜 콘서트 2일차"]],null,[["게스트 무대 풀영상 · 팬 촬영","https://www.youtube.com/watch?v=wHPe5Yyv6PE"],["진영 토크 · 팬 촬영","https://www.youtube.com/watch?v=8fSbR93vcVs"]]]
+  ]
+};
+let ctab = "박진영 SOLO";
 function renderC(){
   const today=new Date(); today.setHours(0,0,0,0);
   const soon=d=>{const [y,m,dd]=d.split("~")[0].split(".").map(Number);return new Date(y,m-1,dd||1)>today};
-  $("#cw").innerHTML = concerts.map(c=>`<div class="ay"><div class="y">${c[0]}</div>
+  $("#ctabs").innerHTML = Object.keys(concerts).map(k=>`<button class="tab ${k===ctab?'on':''}" onclick="ctab='${k}';renderC()">${k} <small>${concerts[k].length}</small></button>`).join("");
+  $("#cw").innerHTML = (ctab==="GOT7"?`<p class="csrc">공연 목록 출처: <a href="https://namu.wiki/w/GOT7/%EA%B3%B5%EC%97%B0" target="_blank" rel="noopener">나무위키 GOT7/공연 ↗</a></p>`:"") + concerts[ctab].map(c=>`<div class="ay"><div class="y">${c[0]}</div>
     <div class="ai"><span class="badge ${c[1].includes("팬미팅")?"n":"w"}">${c[1]}</span>
       <div class="c"><b>${c[2]}</b><div>${c[3]}</div>
         <ul class="cs">${c[4].map(t=>`<li><span class="d">${t[0]}</span><span class="ct">${t[1]}</span><span>${t[2]}</span>${soon(t[0])?`<span class="soon">예정</span>`:""}</li>`).join("")}</ul>${c[6]?`<div class="clk">${c[6].map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}</div>
@@ -1713,8 +1777,8 @@ function pfImg(p){
 }
 const PFNOTE = {"X":"지금 계정은 2022년 5월에 새로 만든 계정이에요. 그 전에 쓰던 계정은 사라졌어요."};
 function renderPf(){
-  // 버블은 유료 구독 공간이라 화면에 보이지 않게 가려 둠 (데이터만 보관)
-  $("#pfwrap").innerHTML = ["인스타그램","X","유튜브"].map(k=>{
+  // 버블도 표시 (예전엔 유료 구독 공간이라 가려 뒀음)
+  $("#pfwrap").innerHTML = ["인스타그램","X","유튜브","버블"].map(k=>{
     const l = pfps.filter(p=>p[0]===k);
     // 설명·출처·안내 문구는 데이터로만 보관하고 화면에는 날짜만 표시
     return `<div class="pfg"><h3 class="sub">${k}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b></figcaption></figure>`).join("")}</div></div>`;
@@ -2111,33 +2175,47 @@ const recv = {
     ["nyoungtang922", "녕탱구리", "팬콘서트 · 콘서트 라이브", [["x9C05J8QQSk", "편지 (Letter) · 2023 팬콘서트"], ["qUWfAIFqKPA", "DIVE · 콘서트 앵콜"], ["xkGcOOEbN8A", "그날 (The day)"]]]
   ],
   "GOT7 콘텐츠":[
-    ["DGKVGBvD20I", "2019", "[GOT2DAY 2019] 02. Jinyoung & BamBam", "", "GOT7 공식"],
-    ["8fNTil2pM7k", "2019", "[GOT2DAY 2019] 05. Jinyoung & Yugyeom", "", "GOT7 공식"],
-    ["pVJbkGJ3ftM", "2019", "[GOT2DAY 2019] 10. Mark & Jinyoung", "", "GOT7 공식"],
-    ["rWJx6X6LFmQ", "2019", "[GOT2DAY 2019] 13. Jackson & Jinyoung", "", "GOT7 공식"],
-    ["TfwwZzFhEbk", "2019", "[GOT2DAY 2019] 18. Jinyoung & Youngjae", "", "GOT7 공식"],
-    ["Zjaw_-O2kCc", "2019", "[GOT2DAY 2019] 21. JB & Jinyoung", "", "GOT7 공식"],
-    ["sIsDnQq8FD8", "2016", "[GOT2DAY 2016] 03. Jinyoung & BamBam", "", "GOT7 공식"],
-    ["g1a2NWd27zo", "2016", "[GOT2DAY 2016] 05. Mark & Jinyoung", "", "GOT7 공식"],
-    ["CbpyEcvUEqo", "2016", "[GOT2DAY 2016] 09. Jinyoung & Yugyeom", "", "GOT7 공식"],
-    ["GfAEInM5FmA", "2016", "[GOT2DAY 2016] 13. Jinyoung & Youngjae", "", "GOT7 공식"],
-    ["C3csVyXmeC0", "2016", "[GOT2DAY 2016] 17. Jackson & Jinyoung", "", "GOT7 공식"],
-    ["B3mlcX7KulE", "2016", "[GOT2DAY 2016] 21. JB & Jinyoung", "", "GOT7 공식"],
-    ["f50ZQWCPIUA", "2016", "[GOT2DAY] #04 Junior + BamBam", "Junior = 진영의 예전 활동명", "GOT7 공식"],
-    ["5N9olzeSK5U", "2016", "[GOT2DAY] #07 Mark + Junior", "Junior = 진영의 예전 활동명", "GOT7 공식"],
-    ["DfokmQHM3x0", "2016", "[GOT2DAY] #11 Jackson + Junior", "Junior = 진영의 예전 활동명", "GOT7 공식"],
-    ["cumDlyqt44w", "2016", "[GOT2DAY] #14 Junior + Yugyeom", "Junior = 진영의 예전 활동명", "GOT7 공식"],
-    ["JZBI0Hte9Zo", "2016", "[GOT2DAY] #16 Junior + Youngjae", "Junior = 진영의 예전 활동명", "GOT7 공식"],
-    ["cIX0VcPvMmM", "2016", "[GOT2DAY] #21 JB + Junior", "Junior = 진영의 예전 활동명", "GOT7 공식"]
+    // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, 종류(pl·ids·yt)]], 회차 목록[[영상ID, 이름]]]
+    ["Aof2m8I3tYo", "2019", "GOT7의 레알타이 (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막", "True CJ Creations 공식", [["PLHBtqsLmd4WnGtQEMvNn3xA6h55bhr6NE", "전체 회차 연속재생", "pl"]],
+      [["Aof2m8I3tYo", "EP.1"], ["amBUXMeHrUk", "EP.2"], ["jV853cYin9s", "EP.3"], ["be-eqCBpvh0", "EP.4"], ["n1xQsFOhDAk", "EP.5"], ["B5PcdPniPOc", "EP.6"], ["572PLlAdLMo", "EP.7"], ["lQjYJNTiXiA", "EP.8"], ["coTYxdRgYys", "EP.9"], ["qhiJWRoHN9A", "EP.10"], ["Qrbn1hU7n5E", "EP.11"], ["lE1z7Nljg9w", "EP.12"], ["sLSHc8qBL1A", "EP.13"]]],
+    ["DGKVGBvD20I", "2016 · 2019", "GOT2DAY · 진영 출연편 모음", "진영이 나온 회차만 18편 · Junior = 진영의 예전 활동명", "GOT7 공식", [["DGKVGBvD20I,8fNTil2pM7k,pVJbkGJ3ftM,rWJx6X6LFmQ,TfwwZzFhEbk,Zjaw_-O2kCc,sIsDnQq8FD8,g1a2NWd27zo,CbpyEcvUEqo,GfAEInM5FmA,C3csVyXmeC0,B3mlcX7KulE,f50ZQWCPIUA,5N9olzeSK5U,DfokmQHM3x0,cumDlyqt44w,JZBI0Hte9Zo,cIX0VcPvMmM", "18편 연속재생", "ids"], ["PLM7lOFiaUSYY", "유튜브 재생목록", "yt"]],
+      [
+       ["DGKVGBvD20I", "2019 · 02. Jinyoung & BamBam"],
+       ["8fNTil2pM7k", "2019 · 05. Jinyoung & Yugyeom"],
+       ["pVJbkGJ3ftM", "2019 · 10. Mark & Jinyoung"],
+       ["rWJx6X6LFmQ", "2019 · 13. Jackson & Jinyoung"],
+       ["TfwwZzFhEbk", "2019 · 18. Jinyoung & Youngjae"],
+       ["Zjaw_-O2kCc", "2019 · 21. JB & Jinyoung"],
+       ["sIsDnQq8FD8", "2016 · 03. Jinyoung & BamBam"],
+       ["g1a2NWd27zo", "2016 · 05. Mark & Jinyoung"],
+       ["CbpyEcvUEqo", "2016 · 09. Jinyoung & Yugyeom"],
+       ["GfAEInM5FmA", "2016 · 13. Jinyoung & Youngjae"],
+       ["C3csVyXmeC0", "2016 · 17. Jackson & Jinyoung"],
+       ["B3mlcX7KulE", "2016 · 21. JB & Jinyoung"],
+       ["f50ZQWCPIUA", "2016 · #04 Junior + BamBam"],
+       ["5N9olzeSK5U", "2016 · #07 Mark + Junior"],
+       ["DfokmQHM3x0", "2016 · #11 Jackson + Junior"],
+       ["cumDlyqt44w", "2016 · #14 Junior + Yugyeom"],
+       ["JZBI0Hte9Zo", "2016 · #16 Junior + Youngjae"],
+       ["cIX0VcPvMmM", "2016 · #21 JB + Junior"]
+      ]],
+    ["_K1k5zksXAk", "2017 · 2025", "딩고뮤직 GOT7 편", "킬링보이스 · 라이브 · 인터뷰 · 댄스 8편", "딩고 뮤직 공식", [["_K1k5zksXAk,Kp7a6ULhO9M,ybvvQQf4k4c,QwqVmOyzdu0,z28aGhFRkHE,Z6lexD8jYEU,jIppyItRsZ4,4Mqg4pVdw6Q", "8편 연속재생", "ids"]],
+      [["_K1k5zksXAk", "2025 · 킬링보이스"], ["Kp7a6ULhO9M", "2020 · AURA 촬영현장 비하인드"], ["ybvvQQf4k4c", "2020 · AURA 블라인드 안무"], ["QwqVmOyzdu0", "2018 · Lullaby 잭팟라이브"], ["z28aGhFRkHE", "2018 · 100초 댄스"], ["Z6lexD8jYEU", "2017 · YOU ARE 밴라이브"], ["jIppyItRsZ4", "2017 · 채팅 인터뷰"], ["4Mqg4pVdw6Q", "2017 · Never Ever 쿠킹라이브"]]]
   ]
 };
 let rtab = "팬계정 공연 영상";
 function renderR(){
   $('#rtabs').innerHTML = Object.keys(recv).map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';renderR()">${k} <small>${recv[k].length}</small></button>`).join('');
+  $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 ↗</a>` : '';
+  $('#rlinks').style.display = rtab==='GOT7 콘텐츠' ? '' : 'none';
   $('#rgrid').innerHTML = rtab==='팬계정 공연 영상'
     ? recv[rtab].map(c=>card(c[3][0][0], '@'+c[0], c[1], c[2], 'YouTube 팬 채널',
         `<div class="btns">${c[3].map(v=>`<button class="mini" onclick="event.stopPropagation();openM('${v[0]}','${c[1]} · ${v[1]}')">${v[1]}</button>`).join('')}<button class="mini" onclick="event.stopPropagation();window.open('https://www.youtube.com/@${c[0]}','_blank','noopener')">채널 바로가기 ↗</button></div>`)).join('')
-    : recv[rtab].map(v=>card(v[0],v[1],v[2],v[3],v[4])).join('');
+    : recv[rtab].map(v=>card(v[0],v[1],v[2],v[3],v[4],
+        (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='yt'
+          ? `<button class="mini" onclick="event.stopPropagation();window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')">${b[1]} ↗</button>`
+          : `<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${v[2]} · ${b[1]}'${b[2]?",'"+b[2]+"'":''})">${b[2]?YTI:''}${b[1]}</button>`).join('')}</div>`:'')
+        + (v[6]?`<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${v[2]} · ${e[1]}')">${e[1]}</a>`).join('')}</div>`:''))).join('');
 }
 renderR();
 
@@ -2147,6 +2225,10 @@ function openM(id,title,kind){
   if(kind==='pl'){
     $('#mf').src = `https://www.youtube-nocookie.com/embed/videoseries?list=${id}&autoplay=1`;
     $('#ml').href = `https://www.youtube.com/playlist?list=${id}`;
+  } else if(kind==='ids'){ // 'id1,id2,...' → 유튜브 재생목록 없이 이어서 재생
+    const l = id.split(',');
+    $('#mf').src = YTE(l[0])+`?playlist=${l.slice(1).join(',')}&autoplay=1&rel=0`;
+    $('#ml').href = `https://www.youtube.com/watch_videos?video_ids=${id}`;
   } else {
     $('#mf').src = YTE(id)+'?autoplay=1&rel=0';
     $('#ml').href = `https://www.youtube.com/watch?v=${id}`;
@@ -2159,6 +2241,56 @@ document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeM(); });
 
 /* 콘텐츠가 그려진 뒤 주소의 #섹션으로 다시 이동 */
 if(location.hash) addEventListener('load',()=>document.querySelector(location.hash)?.scrollIntoView());
+
+/* 상단 하위 메뉴 — 탭이 있는 섹션은 탭 이름, 소제목이 있는 섹션은 소제목을 하위 항목으로
+   (탭·소제목이 늘면 자동으로 따라감. 누르면 그 섹션으로 가면서 해당 탭을 엶) */
+const SUBNAV = {
+  music: [...document.querySelectorAll('#music h3.sub')].map(h=>h.textContent),
+  film: ['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오','방송 예능','유튜브','라디오','오디오북'].filter(k=>film[k]),
+  interview: [...document.querySelectorAll('#interview h3.sub')].map(h=>h.textContent),
+  concert: Object.keys(concerts),
+  bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','JYP 인스타'],
+  awards: ['전체','수상','후보'],
+  picks: Object.keys(picks),
+  recv: Object.keys(recv),
+  pfps: [...document.querySelectorAll('#pfps h3.sub')].map(h=>h.textContent)
+};
+function goSub(s, i){
+  const k = SUBNAV[s][i], go = el => el && el.scrollIntoView({behavior:'smooth'});
+  if (s==='film'){ ftab=k; renderF(); go($('#ftabs')); }
+  else if (s==='concert'){ ctab=k; renderC(); go($('#ctabs')); }
+  else if (s==='bh'){ bhtab=k; bhcat='전체'; bhlim=20; renderBH(); go($('#bhtabs')); }
+  else if (s==='awards'){ atab=k; renderA(); go($('#atabs')); }
+  else if (s==='picks'){ ptab=k; plim=20; renderP(); go($('#ptabs')); }
+  else if (s==='recv'){ rtab=k; renderR(); go($('#rtabs')); }
+  else go(document.querySelectorAll(`#${s} h3.sub`)[i]);
+}
+(()=>{
+  const nav = document.querySelector('nav'), sn = document.createElement('div');
+  sn.id = 'subnav'; nav.appendChild(sn);
+  document.querySelectorAll('nav a.m').forEach(a=>{
+    const s = a.getAttribute('href').slice(1), mi = document.createElement('span');
+    mi.className = 'mi'; a.before(mi); mi.appendChild(a);
+    if (SUBNAV[s] && SUBNAV[s].length) mi.insertAdjacentHTML('beforeend', `<div class="msub">${SUBNAV[s].map((k,i)=>`<a href="#${s}" data-s="${s}" data-i="${i}">${k}</a>`).join('')}</div>`);
+  });
+  const hide = () => sn.classList.remove('show');
+  nav.addEventListener('mouseover', e=>{
+    if (nav.classList.contains('compact')) return;
+    const mi = e.target.closest('.mi');
+    if (!mi) { if (!e.target.closest('#subnav')) hide(); return; }
+    const sub = mi.querySelector('.msub');
+    if (!sub) return hide();
+    sn.innerHTML = sub.innerHTML; sn.classList.add('show');
+    const l = mi.getBoundingClientRect().left - nav.getBoundingClientRect().left - 12;
+    sn.style.left = Math.max(8, Math.min(l, nav.clientWidth - sn.offsetWidth - 8)) + 'px';
+  });
+  nav.addEventListener('mouseleave', hide);
+  nav.addEventListener('click', e=>{
+    const a = e.target.closest('a[data-s]');
+    if (a) { e.preventDefault(); goSub(a.dataset.s, +a.dataset.i); nav.classList.remove('open'); }
+    if (e.target.closest('a')) hide();
+  });
+})();
 
 /* 좁은 화면 메뉴: 메뉴가 한 줄에 안 들어가면 ☰ 버튼으로 (영문 전환 후에도 다시 잼) */
 function fitNav(){
@@ -2242,7 +2374,7 @@ const EN_UI = {
   // 메뉴 · 섹션 제목
   "프로필":"Profile", "디스코그래피":"Discography", "공연":"Concerts", "필모그래피":"Filmography",
   "화보 & 인터뷰":"Photoshoots & Interviews", "공식 채널":"Official Channels", "수상 내역":"Awards",
-  "취향 · 영화·드라마 · 음악 · 책":"Taste · Movies & Dramas · Music · Books", "추천 영상":"Recommended Videos", "프사모음":"Profile Pictures",
+  "취향 · 영화·드라마 · 음악 · 책":"Taste · Movies & Dramas · Music · Books", "추천 영상":"Recommended Videos", "GOT7의 레알타이 (XtvN)":"GOT7's Real Thai (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막":"Thailand travel reality show · 13 episodes · Thai subtitles", "True CJ Creations 공식":"True CJ Creations (official)", "전체 회차 연속재생":"Play all episodes", "GOT7 공식 유튜브 채널":"GOT7 official YouTube channel", "진영 GOT2DAY 연속재생":"Jinyoung GOT2DAY · play all", "진영 GOT2DAY 18편 연속재생":"Play all 18 Jinyoung GOT2DAY episodes", "GOT2DAY 유튜브 재생목록":"GOT2DAY YouTube playlist", "딩고뮤직 GOT7 편":"Dingo Music × GOT7", "킬링보이스":"Killing Voice", "라이브":"Live", "인터뷰":"Interview", "댄스 8편":"Dance · 8 videos", "딩고 뮤직 공식":"Dingo Music official", "8편 연속재생":"Play all 8", "AURA 촬영현장 비하인드":"AURA behind the scenes", "AURA 블라인드 안무":"AURA blindfolded choreography", "Lullaby 잭팟라이브":"Lullaby Jackpot Live", "100초 댄스":"100-second dance", "YOU ARE 밴라이브":"YOU ARE Van Live", "채팅 인터뷰":"Chat interview", "Never Ever 쿠킹라이브":"Never Ever Cooking Live", "아카이브 정리 재생목록":"Archive playlist", "GOT2DAY · 진영 출연편 모음":"GOT2DAY · Jinyoung episodes", "진영이 나온 회차만 18편":"18 episodes featuring Jinyoung", "18편 연속재생":"Play all 18", "유튜브 재생목록":"YouTube playlist", "프사모음":"Profile Pictures",
   // 섹션 소개
   "솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. GOT7 · JJ Project 음반은 전환 버튼으로 따로 볼 수 있어요. 곡을 누르면 바로 재생돼요.":
     "Solo releases and OSTs, plus Jinyoung's solo tracks on GOT7 · JJ Project albums. Use the switch to see GOT7 · JJ Project albums. Click a song to play it.",
@@ -2285,12 +2417,12 @@ const EN_UI = {
   "넷플릭스":"Netflix", "티빙":"TVING", "웨이브":"Wavve", "왓챠":"Watcha", "디즈니+":"Disney+", "쿠팡플레이":"Coupang Play",
   "채널A":"Channel A", "Netflix 공개":"on Netflix",
   "주연":"Lead", "첫 주연":"First lead role", "1인 2역 주연":"Dual role, lead", "주연 아역":"Lead (younger self)",
-  "공식 모아보기":"Official playlist", "메이킹 필름":"Making film", "리뷰":"Review", "티저":"Teaser", "메인 예고편":"Main trailer",
+  "최다치-즈 EP.15 · 하이파이브 편":"Choi Da-cheese EP.15 · HI-FIVE team","출연진 퀴즈 · 하이파이브 오락관":"Cast quiz · HI-FIVE game show","제작발표회 풀영상":"Press conference (full)","제작보고회 풀영상":"Press conference (full)","공식 모아보기":"Official playlist", "메이킹 필름":"Making film", "리뷰":"Review", "티저":"Teaser", "메인 예고편":"Main trailer",
   "유튜브에서 보기":"Watch on YouTube", "인스타그램에서 보기":"View on Instagram",
   " 이나라 (JTBC 웹드라마 · 주연)":"as Lee Na-ra (JTBC web drama · lead)", "이나라 (JTBC 웹드라마 · 주연)":"as Lee Na-ra (JTBC web drama · lead)",
   "아역 허준재 / 김담령":"as young Heo Joon-jae / Kim Dam-ryeong", "주니어 (본인 역 · 웹드라마)":"as Junior (himself · web drama)",
   // 화보 & 인터뷰
-  "매거진 화보 & 인터뷰":"Magazine Photoshoots & Interviews", "언론 인터뷰":"Press Interviews", "인터뷰":"Interview", "화보":"Photoshoot",
+  "매거진 화보 & 인터뷰":"Magazine Photoshoots & Interviews", "화보 & 인터뷰 영상 유튜브 재생목록":"Photoshoot & interview videos YouTube playlist", "언론 인터뷰":"Press Interviews", "인터뷰":"Interview", "화보":"Photoshoot",
   "인터뷰 요약":"Interview summary (Korean)", "인터뷰 전문":"Full interview", "BH 비하인드":"BH Behind",
   "기사 내용을 요약했어요. 전문은 원문에서 확인해 주세요.":"A summary of the article. Read the full text at the source.",
   "GQ Australia 기사 속 진영 발언을 요약했어요. 전문은 원문에서 확인해 주세요.":"A summary of Jinyoung's remarks in GQ Australia. Read the full text at the source.",
@@ -2312,6 +2444,9 @@ const EN_UI = {
   "장충체육관":"Jangchung Arena", "블루스퀘어 마스터카드홀":"Blue Square Mastercard Hall",
   "티켓링크 인터넷 스트리밍 생중계":"Ticketlink live stream", "오후 3시":"3 PM",
   "첫 단독 콘서트 투어":"First solo concert tour", "데뷔 10주년 팬콘서트":"10th anniversary fan concert",
+  "화보 영상":"Photoshoot video", "촬영 감독 인스타":"Videographer's Instagram",
+  "박진영 SOLO":"Park Jinyoung SOLO", "게스트":"Guest", "GOT7 〈우리가 사랑했던 그 겨울〉":"GOT7 〈The Winter We Loved〉", "GOT7 〈축구왕을 꿈꾸며 날아라 갓세븐〉":"GOT7 〈Fly GOT7, Dreaming of Becoming Soccer Kings〉", "GOT7 〈아가새 연구론〉":"GOT7 〈A Study of Ahgase〉", "GOT7 〈달빛 아래 우리〉":"GOT7 〈Us Under the Moonlight〉",
+  "박진영 단독 공연, GOT7 공연, 게스트로 선 무대를 나눠 모았어요.":"Park Jinyoung's solo shows, GOT7 shows, and stages he joined as a guest.", "공연 목록 출처:":"Concert list source:", "나무위키 GOT7/공연":"Namuwiki · GOT7 concerts", "올림픽공원 SK올림픽핸드볼경기장":"SK Olympic Handball Gymnasium, Olympic Park", "1.31 추가 오픈":"Jan 31 added show", "2.1~2 온라인 동시":"Feb 1–2 also streamed online", "5.22 온라인 동시":"May 22 also streamed online", "라차망칼라 국립 경기장":"Rajamangala National Stadium", "국내 팬미팅":"Fan meeting in Korea", "온라인 동시":"also streamed online", "우리가 사랑했던 그 겨울":"The Winter We Loved", "코로나19로 연기 후 온라인":"held online after COVID-19 postponement", "고려대학교 화정체육관":"Korea University Hwajeong Gymnasium", "코로나19로 연기":"postponed due to COVID-19", "코로나19로 취소":"cancelled due to COVID-19", "월드투어":"World tour", "2020년 일정 일부 코로나19로 연기":"some 2020 dates postponed due to COVID-19", "취소":"or cancelled", "올림픽체조경기장":"Olympic Gymnastics Arena", "뉴어크":"Newark", "토론토":"Toronto", "댈러스":"Dallas", "로스앤젤레스":"Los Angeles", "오클랜드":"Oakland", "멕시코시티":"Mexico City", "산티아고":"Santiago", "시드니":"Sydney", "멜버른":"Melbourne", "홍콩":"Hong Kong", "현지 시위로 연기":"postponed due to local protests", "암스테르담":"Amsterdam", "런던":"London", "베를린":"Berlin", "마드리드":"Madrid", "파리":"Paris", "싱가포르":"Singapore", "쿠알라룸푸르":"Kuala Lumpur", "팬 페스트":"Fan fest", "태국 공연":"Thailand show", "6~8일 하루 2회":"two shows a day on the 6th–8th", "일본 투어":"Japan tour", "일본 공연":"Japan show", "치바":"Chiba", "마쿠하리 멧세 이벤트 홀":"Makuhari Messe Event Hall", "고베":"Kobe", "고베 월드 기념 홀":"Kobe World Memorial Hall", "나고야":"Nagoya", "나고야 국제회의장 센추리 홀":"Nagoya Congress Center Century Hall", "후쿠오카":"Fukuoka", "후쿠오카 선 팰리스 호텔 & 홀":"Fukuoka Sunpalace Hotel & Hall", "축구왕을 꿈꾸며 날아라 갓세븐":"Fly GOT7, Dreaming of Becoming Soccer Kings", "잠실실내체육관":"Jamsil Indoor Stadium", "일본 무도관":"Nippon Budokan", "동아시안게임 돔 아레나":"East Asian Games Dome", "모스크바":"Moscow", "자카르타":"Jakarta", "휴스턴":"Houston", "뉴욕":"New York", "부에노스아이레스":"Buenos Aires", "오릭스 극장":"Orix Theater", "히로시마":"Hiroshima", "히로시마 문화학원 HBG 홀":"Hiroshima Bunka Gakuen HBG Hall", "나카노 선플라자 홀":"Nakano Sunplaza Hall", "센다이":"Sendai", "센다이 선플라자 홀":"Sendai Sunplaza Hall", "아가새 연구론":"A Study of Ahgase", "경희대학교 평화의 전당":"Kyung Hee University Grand Peace Hall", "삿포로":"Sapporo", "나콘랏차시마":"Nakhon Ratchasima", "치앙마이":"Chiang Mai", "치앙마이 국제 전시 컨벤션 센터":"Chiang Mai International Exhibition and Convention Centre", "푸껫":"Phuket", "사판 힌 스타디움":"Saphan Hin Stadium", "국립 요요기 경기장 제1체육관":"Yoyogi National Gymnasium (1st Gym)", "해외 팬미팅":"Overseas fan meeting", "GOT7 해외 팬미팅 2017":"GOT7 overseas fan meetings 2017", "GOT7 해외 팬미팅 2016":"GOT7 overseas fan meetings 2016", "GOT7 해외 팬미팅 2015":"GOT7 overseas fan meetings 2015", "FLIGHT LOG : TURBULENCE 팬미팅":"FLIGHT LOG : TURBULENCE fan meetings", "호주":"Australia", "홍콩 글로벌 팬미팅":"Hong Kong global fan meetings", "마이애미":"Miami", "워싱턴":"Washington", "시카고":"Chicago", "브리즈번":"Brisbane", "퍼스":"Perth", "달빛 아래 우리":"Us Under the Moonlight", "캐나다":"Canada", "일본 〈Hey Yah〉":"Japan 〈Hey Yah〉", "밴쿠버":"Vancouver", "요코하마":"Yokohama", "세부":"Cebu", "합동 공연":"Joint concert", "JYP 소속 가수 합동 콘서트":"JYP artists' joint concert", "콘서트 투어":"Concert tour", "상하이":"Shanghai", "상하이 실내 체육관":"Shanghai Indoor Stadium", "오사카 국제 컨벤션 센터":"Osaka International Convention Center", "NHK 홀":"NHK Hall", "광저우":"Guangzhou", "광저우 체육관":"Guangzhou Gymnasium", "애틀랜타":"Atlanta", "태국":"Thailand", "말레이시아":"Malaysia", "미국":"USA", "일본 〈LOVE TRAIN〉":"Japan 〈LOVE TRAIN〉", "중국":"China", "필리핀":"Philippines", "인도네시아":"Indonesia", "샌프란시스코":"San Francisco", "올림픽공원 올림픽홀":"Olympic Hall, Olympic Park", "최유리 콘서트 2026 〈머무름〉 ENCORE":"Choi Yu Ree Concert 2026 〈Stay〉 ENCORE", "앵콜 콘서트 2일차 게스트":"Guest on day 2 of the encore concert", "생각을 멈추다 보면":"When I Stop Thinking", "앵콜 콘서트 2일차":"Encore concert, day 2", "진영 토크":"Jinyoung's talk","게스트 무대 풀영상":"Full guest stage video", "팬 촬영":"fan-filmed",
   "포토북 〈Hear, Here〉 발매 기념":"Celebrating the photobook 〈Hear, Here〉", "첫 단독 팬미팅":"First solo fan meeting",
   "〈Hear, Here〉 온라인 팬미팅":"〈Hear, Here〉 Online Fan Meeting", "〈사이코메트리 그녀석〉 드라마 팬미팅":"〈He Is Psychometric〉 Drama Fan Meeting",
   "서울 공연":"Seoul show", "VCR 촬영":"VCR shoot", "포스터 촬영":"Poster shoot", "VCR 촬영 현장":"VCR shoot set",
@@ -2398,8 +2533,8 @@ const EN_UI = {
   "런닝맨 박진영 모음집":"Running Man: Park Jinyoung compilation", "옛날 예능 빽능 · 런닝맨 모음":"Throwback variety · Running Man compilation",
   "SBS 옛날 예능 - 빽능":"SBS Throwback Variety", "히데오상 박진영 춤사위 모음":"Hideo-san Park Jinyoung's dance moves",
   "TVPP 박진영 1시간 모음":"TVPP: 1 hour of Park Jinyoung", "노래도 연기도 예능도 진심 · MBC 예능 모음":"All-in on singing, acting and variety · MBC variety compilation",
-  "복면가왕 진영 모음.zip":"King of Mask Singer: Jinyoung.zip", "앨범오브싱어 · 복면가왕 무대 모음":"Album of Singer · King of Mask Singer stages",
-  "엠픽쓰리 MPICK3":"MPICK3", "더 시즌즈-성시경의 고막남친 S9 EP.29":"The Seasons: Sung Si-kyung's Eardrum Boyfriend S9 EP.29",
+  "복면가왕 진영 모음.zip":"King of Mask Singer: Jinyoung.zip", "발칙한 동거 박진영 모음.zip":"Naughty Cohabitation: Park Jinyoung.zip", "발칙한 동거 빈방있음 30~33회 (2018) 장면 모음 · 약 70분":"Naughty Cohabitation Ep. 30–33 (2018) highlights · approx. 70 min", "앨범오브싱어 · 복면가왕 무대 모음":"Album of Singer · King of Mask Singer stages",
+  "엠픽쓰리 MPICK3":"MPICK3", "엠뚜루마뚜루 : MBC 공식 종합 채널":"MBC Official Channel", "더 시즌즈-성시경의 고막남친 S9 EP.29":"The Seasons: Sung Si-kyung's Eardrum Boyfriend S9 EP.29",
   "라이브 & 토크 · 원필(DAY6)과 ‘열일곱’ 무대":"Live & talk · ‘Seventeen’ stage with Wonpil (DAY6)", "KBS 한국방송":"KBS",
   "식스센스: B사이드 6회":"Sixth Sense: B-Side Ep. 6", "진선규와 함께 게스트 출연 · ‘100일의 거짓말’ 홍보":"Guest with Jin Seon-kyu · promoting ‘100 Days of Deception’",
   "아는 형님 ‘100일의 거짓말’ 배우 1시간 모아보기":"Knowing Bros: 1 hour with the ‘100 Days of Deception’ cast", "아형 정주행":"Knowing Bros binge",
@@ -2502,7 +2637,7 @@ const EN_UI = {
   "서울 장충동":"Jangchung-dong, Seoul", "디스패치":"Dispatch", "풀영상":"Full video",
   "생생스타":"Saengsaeng Star",
   // 프사모음 · 기타
-  "인스타그램":"Instagram", "미확보":"not found", "현재":"Now", "minjeong1018 블로그":"minjeong1018's blog",
+  "인스타그램":"Instagram", "버블":"Bubble", "미확보":"not found", "현재":"Now", "minjeong1018 블로그":"minjeong1018's blog",
   "박진영 PJY @jinyounggg":"Park Jinyoung PJY @jinyounggg", "벅스":"Bugs", "GOT7 솔로곡":"GOT7 solo track", "똘이":"as Ttol-i",
   "포스터 촬영 현장":"Poster shoot set", "비하인드 스틸":"Behind stills", "메이킹":"Making", "화보 기사":"Photoshoot article", "커버 기사":"Cover story",
   "더보기":"More", "접기":"Less"
