@@ -9,20 +9,20 @@ const OTTS = {"100일의 거짓말":"TN","샤이닝":"N","미지의 서울":"TN"
 // ★ 작품을 추가하면 맨 아래 '영문 모드'의 EN_WORKS(작품명) · EN_NAMES(배역)에도 영문을 함께 넣기
 const film = {
   "드라마":[
-    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연 · 최고 시청률 14.3%로 2026 tvN 드라마 1위 · 드라마 브랜드평판 11·12월 연속 1위","tvN DRAMA 공식 티저",[["PLJlQEnOGtej8","공식 모아보기","pl"],["PLbDWoHofCcck","스튜디오드래곤 한정판","pl"],["wZf5J5m7gZs","용용.zip 미공개 메이킹 1탄"],["6lk1GSOA1yg","용용.zip 미공개 메이킹 2탄"],["r_8LOxDbefs","용용.zip 미공개 메이킹 3탄"],["85b8Tz3v000","제작발표회 풀영상"]]],
-    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고",[["PLay3nM-A3sMF8F1_vvl7CokYsKyyHgTYU","공식 모아보기","pl"],["3Kv4maI47G0","제작발표회 풀영상"]]],
-    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTO_G3Uk-Zf48r8VhMaoLdgl","공식 모아보기","pl"],["8rTDHGa6Cgk","제작발표회 풀영상"]]],
-    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"],["bQA2uJynaGQ","제작발표회 풀영상"]]],
-    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"],["PhbbtijkOkg","제작발표회 풀영상"]]],
-    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"],["y2KlGDuVkpA","제작발표회 풀영상"]]],
-    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 / 강이삭 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"]]],
-    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"],["01QuPHCSZ0g","제작발표회 풀영상"]]],
-    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"],["eVA8_xRq1Lo","메이킹 필름 · GOT7"],["bqyb5yrBuBs","제작발표회 풀영상"]]],
-    ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
+    ["-F-1sfw-bLM","2026.10.10 ~ 11.29 · tvN","100일의 거짓말","김태웅 / 사토 히데오 역 · 주연 · 최고 시청률 14.3%로 2026 tvN 드라마 1위 · 드라마 브랜드평판 11·12월 연속 1위","tvN DRAMA 공식 티저",[["PLJlQEnOGtej8","공식 모아보기","pl"],["PLXHdLLLl2wM4","비하인드 모아보기","pl"],["85b8Tz3v000","제작발표회 풀영상"]]],
+    ["hsEf_vHPIJ8","2026.03.06 ~ 04.03 · JTBC","샤이닝","연태서 역 · 주연","JTBC Drama 메인 예고",[["PLay3nM-A3sMF8F1_vvl7CokYsKyyHgTYU","공식 모아보기","pl"],["PLeGilV1_G_g4","비하인드 모아보기","pl"],["3Kv4maI47G0","제작발표회 풀영상"]]],
+    ["_c311FePG48","2025.05.24 ~ 06.29 · tvN","미지의 서울","이호수 역 · 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTO_G3Uk-Zf48r8VhMaoLdgl","공식 모아보기","pl"],["PLFSY_WKkeM5c","비하인드 모아보기","pl"],["8rTDHGa6Cgk","제작발표회 풀영상"],["uYxrZYqVXVY","로얄리뷰 · 1-2화"],["pM67VZezkis","로얄리뷰 · 3-4화"],["5G6iYp4dVpk","보영 진영 11~마지막화 리액션 BH"]]],
+    ["08uzX4uAXKE","2025.02.15 ~ 03.15 · 채널A","마녀","이동진 역 · 주연","채널A 공식 티저",[["PLl9GPcxBUXIm5MoHzb2Z77v1kbY8iRoyF","공식 모아보기","pl"],["PLD65FNTjrof0","비하인드 모아보기","pl"],["bQA2uJynaGQ","제작발표회 풀영상"]]],
+    ["9gogP554W_4","2022.06.10 ~ 07.22 · tvN / TVING","유미의 세포들 시즌2","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kObUFVtoYBzVPUiUIkXl7Yac","공식 모아보기","pl"],["PLb5u3U1TBsMw","비하인드 모아보기","pl"],["PhbbtijkOkg","제작발표회 풀영상"]]],
+    ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식 모아보기","pl"],["PLUSkCSIXCvXc","비하인드 모아보기","pl"],["y2KlGDuVkpA","제작발표회 풀영상"]]],
+    ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 / 강이삭 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식 모아보기","pl"],["PLcsBCwZ2D8Nc","비하인드 모아보기","pl"]]],
+    ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식 모아보기","pl"],["PLeuzIsklvjTE","비하인드 모아보기","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"],["01QuPHCSZ0g","제작발표회 풀영상"]]],
+    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식 모아보기","pl"],["PLQgQBCQSBkSQ","비하인드 모아보기","pl"],["bqyb5yrBuBs","제작발표회 풀영상"]]],
+    ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["PLE3NigFnPB-U","비하인드 모아보기","pl"],["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
   ],
   "영화":[
     ["J2S2yDLfkr0","2025.05.30 개봉","하이파이브","영춘 역","디즈니+ 메인 예고편",[["oYCMSk3U6C4","리뷰 · 지무비"],["9uyE0SmTuDM","출연진 퀴즈 · 하이파이브 오락관"],["lcUkIcSRBIY","최다치-즈 EP.15 · 하이파이브 편"],["h_RlR37tfZI","제작보고회 풀영상"]]],
-    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"],["j0lDwaZMbE4","두시탈출 컬투쇼 · 보이는 라디오"],["kw5Oz-gVOqs","제작보고회 풀영상"],["https://m.entertain.naver.com/home/article/445/0000499523","기사 · 2026.12.19","url"]]],
+    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"],["j0lDwaZMbE4","두시탈출 컬투쇼 · 보이는 라디오"],["9ppIHF8BQpU","트위터 블루룸 라이브 · 팬 업로드"],["kw5Oz-gVOqs","제작보고회 풀영상"],["PSeKhqg5QcE","언론시사회 기자간담회 풀영상"],["https://m.entertain.naver.com/home/article/445/0000499523","기사 · 2026.12.19","url"]]],
     ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"]]]
   ],
   "뮤직비디오":[
@@ -73,6 +73,7 @@ const film = {
     ["9k171iKyTpw","2025.07.11 · 유튜브","디바마을 퀸가비 EP.46","또또의 예지몽 실현 편","가비 걸 GABEE GIRL"],
     ["Q_P1VA8aef0","2025.05.30 · 유튜브","할명수 EP.238","박보영 · 류경수와 함께","할명수"],
     ["YYI-fGoCGfI","2025.05.29 · 유튜브","정용화의 엘피룸 EP.08","이재인과 함께","정용화의 엘피룸 LP Room"],
+    ["uYxrZYqVXVY","2025.05.26 · tvN DRAMA","로얄리뷰 · 미지의 서울","1-2화 편<br>박보영 · 류경수와 함께","tvN DRAMA",[["pM67VZezkis","3-4화 편 (2025.06.01)"]]],
     ["yXEahbDU4Tw","2025.05.23 · tvN DRAMA","티벤터뷰 · 미지의 서울","첫 방송 하루 전 · 박보영 · 류경수와 함께","tvN DRAMA"],
     ["zsWa_29bjpA","2025.03.18 · 유튜브","대박쇼 S3 EP26","노정의와 함께 · ‘마녀’ 홍보","DIVE Studios"],
     ["ENd-eMZUP3w","2025.02.20 · 유튜브","유인라디오 · 만날사람인나 EP.8","노정의와 함께 · ‘마녀’ 편","유인라디오"],
@@ -113,7 +114,9 @@ const film = {
   "브랜드 행사":[
     ["CHIfYj8KuV0", "2026.11.20", "티파니앤코 홀리데이 카페 오픈", "포토월 · 롯데백화점 에비뉴엘 월드타워점", "티브이데일리"],
     ["cp-US5FsVqE", "2026.02.26", "에스티 로더 더블웨어 런칭 포토콜", "신세계백화점 강남점", "티브이데일리", [["TSoiysU9W74", "디스패치"], ["NKbWlWbyx4M", "풀영상 · 생생스타"], ["_B76BhS4eMc", "글로벌 전체 영상 · 티브이데일리"], ["DVTh1FyAbRH", "진영 인스타그램", "ig"], ["DVam-Cmk_Fp", "에스티 로더 코리아 인스타그램", "ig"]]],
+    ["lN4-dczHRvU", "2025.12.04", "브루넬로 쿠치넬리 다큐 영화 월드 프리미어", "이탈리아 로마 · 치네치타 스튜디오", "로마 비하인드 브이로그 · BH", [["DR2gfRxE5Om", "마리끌레르 인스타그램", "ig"], ["DR3vZlhEb8Z", "엘르 인스타그램", "ig"], ["DR_yIYEANeu", "아레나 인스타그램", "ig"], ["DR_5MB-D4DY", "에스콰이어 인스타그램", "ig"], ["DR_hL0CgRlI", "진영 인스타그램", "ig"], ["Nz7WeIuQYc0", "로마 출국 · 더팩트"], ["https://www.vogue.co.kr/?p=729316", "기사 · 보그", "url"], ["https://www.gqkorea.co.kr/?p=353016", "기사 · GQ", "url"]]],
     ["56Ckgg56XB0", "2025.10.23", "브루넬로 쿠치넬리 서울 플래그십 스토어 오픈 포토콜", "서울 장충동", "MTN STAR", [["xbrX4nmcVno", "디스패치"]]],
+    ["uZWwdRD4Jvc", "2025.06.17", "브루넬로 쿠치넬리 2026 봄·여름 남성 컬렉션 디너", "이탈리아 피렌체 · 빌라 바르디니", "출국 영상 (2025.06.15) · RNX tv", [["DLBpLt2vtRw", "GQ 홍콩 인터뷰 인스타그램", "ig"], ["DLA0vW9gFJm", "엘르맨 홍콩 인스타그램", "ig"], ["DLA2D9bTn5E", "태틀러 홍콩 인스타그램", "ig"], ["DLB1qVtoke5", "데일리패션뉴스 인스타그램 1", "ig"], ["DLBz-UkItLo", "데일리패션뉴스 인스타그램 2", "ig"], ["DLCxbr4SwhW", "GQ 코리아 인스타그램", "ig"], ["DLCedgSzFA3", "진영 인스타그램", "ig"], ["qkW8NUkl1b8", "피렌체 화보 출장 브이로그 · BH"], ["https://www.xportsnews.com/article/2016635", "행사 기사 · 엑스포츠뉴스", "url"]]],
     ["ig:DK4NytpzxEa", "2025.06.13", "키스 서울(Kith Seoul) 오픈 1주년 파티", "2025.06.13~14 · 서울", "진영 인스타그램", [["DK4NkMIzaYU", "진영 인스타그램 2", "ig"], ["DK1dRGtuaFQ", "하입비스트 코리아 릴스", "ig"], ["DK1eXoYJP5h", "에이치위크 매거진 릴스", "ig"], ["DK1bPt9JrTA", "핀페이지 릴스", "ig"], ["DK6IXeiTiKm", "엠엠엠 매거진 릴스", "ig"]]],
     ["klANkYTtECQ", "2023.04.13", "조니워커 블루 노마드 시티 서울 에디션 팝업스토어 포토콜", "롯데월드몰", "뉴스인스타", [["1rXTNZmvB1M", "톱스타뉴스 TOP영상"], ["Cq9l-j_Ar3-", "Y매거진 인스타그램", "ig"], ["CrAdOznp5pf", "코스모폴리탄 코리아 인스타그램", "ig"], ["CrAdRLtuR06", "하퍼스 바자 코리아 인스타그램", "ig"], ["CrCnESkpdWi", "아이즈매거진 릴스", "ig"]]],
     ["vaWibrBMiFQ", "2022.10.28", "제17회 W 코리아 유방암 인식 향상 캠페인 Love Your W", "자선 행사 레드카펫 포토월", "뉴스엔 TV", [["fX8aAfP5qDY", "W 코리아 공식 비하인드"]]]
@@ -122,7 +125,7 @@ const film = {
 
 const etc = {
   "드라마":["2028 <span>해시의 신루</span> 이휘겸 (주연 · tvN 판타지 로맨스 사극 · 2028년 상반기 방영 목표) · <a href='https://www.wikitree.co.kr/articles/1183745' target='_blank' rel='noopener'>첫 사극 주연 기사 ↗</a>",`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,`2017 <span>마술학교</span> 이나라 (JTBC 웹드라마 · 주연) ${EV('MU1Gg4c1uko','마술학교','메이킹 · JTBC')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령","2015 <span>드림나이트</span> 주니어 (본인 역 · 웹드라마)",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
-  "영화":[`2022 <span>프린세스 아야</span> 바리 왕자 (목소리) ${EV('7iBCzsuEVlc','프린세스 아야','메인 예고편')}`,`2017 <span>눈발</span> 민식 (주연) ${EV('6aZ51Qs50kw','눈발','메인 예고편')} ${EV('jZO0YT_C1uc','눈발','출발! 비디오여행')}`],
+  "영화":[`2022 <span>프린세스 아야</span> 바리 왕자 (목소리) ${EV('7iBCzsuEVlc','프린세스 아야','메인 예고편')} ${EV('_W_PM-NoXws','프린세스 아야','트위터 블루룸 라이브 (팬 업로드)')}`,`2017 <span>눈발</span> 민식 (주연) ${EV('6aZ51Qs50kw','눈발','메인 예고편')} ${EV('jZO0YT_C1uc','눈발','출발! 비디오여행')}`],
   "광고 · 홍보":[
     "2026 <span>아우디 코리아</span> 브랜드 홍보대사 · <a href='https://www.fnnews.com/news/202612100852590044' target='_blank' rel='noopener'>홍보대사 발탁 기사 ↗</a>",
     "2026 <span>매일두유</span> · <a href='https://www.mt.co.kr/living/2026/12/01/2026120109293399302' target='_blank' rel='noopener'>모델 발탁 기사 ↗</a> · <a href='https://www.instagram.com/p/Dguh0tjz9hF/' target='_blank' rel='noopener'>광고 영상 (인스타그램) ↗</a>",

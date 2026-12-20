@@ -144,6 +144,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .vc .src{font-size:12px;color:var(--sub);margin-top:auto;padding-top:6px}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .btns .mini{text-align:left}
+#fgrid .btns{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
 .rfans{border-top:1px solid var(--line)}
 .rfan{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:15px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
 .rfan:hover{background:var(--bg)}
@@ -526,7 +527,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">07</span><h2>취향 · 영화·드라마 · 음악 · 책</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤어요.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했어요. <a href="https://x.com/_puchi_b" target="_blank" rel="noopener">X @_puchi_b</a> · <a href="https://x.com/jy0922_mxm" target="_blank" rel="noopener">X @jy0922_mxm</a> · <a href="https://x.com/coded4d9dc" target="_blank" rel="noopener">X @coded4d9dc</a> · <a href="https://blog.naver.com/minjeong1018" target="_blank" rel="noopener">minjeong1018 블로그</a><br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영할게요. 함께 만들어가면 좋을 것 같아요.</p></div>
+  <div class="sh"><span class="no">07</span><h2>취향 · 영화·드라마 · 음악 · 책</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤어요.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했어요.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영할게요. 함께 만들어가면 좋을 것 같아요.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
   <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
@@ -550,7 +551,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 20</footer>
+<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 21</footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -764,7 +765,9 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv],i)=>{
   // v가 'img:주소'면 영상 대신 화보 사진을 썸네일로 쓰고, 누르면 첫 번째 기사 링크로 이동
   if (v && v.startsWith('img:')) {
     const im = v.slice(4), go = links[0][1];
-    const lk2 = links.map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
+    const lk2 = links.map(l=>l[1].startsWith('yt:')
+      ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${mag} · ${l[0]}')">${YTI}${l[0]}</button>`
+      : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
     return `<div class="vc" onclick="window.open('${go}','_blank','noopener')">
     <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
     <div class="btns">${lk2}${ivBtn(iv,i)}</div>${sumBox(isum(links.map(l=>l[1])))}${ivBox(iv)}</div></div>`;
@@ -871,7 +874,7 @@ function renderPf(){
   $("#pfwrap").innerHTML = ["인스타그램","X","유튜브","버블"].map(k=>{
     const l = pfps.filter(p=>p[0]===k);
     // 설명·출처·안내 문구는 데이터로만 보관하고 화면에는 날짜만 표시
-    return `<div class="pfg"><h3 class="sub">${k}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b></figcaption></figure>`).join("")}</div></div>`;
+    return `<div class="pfg"><h3 class="sub">${k==="X"?"X(엑스)":k}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b></figcaption></figure>`).join("")}</div></div>`;
   }).join("");
 }
 renderPf();
