@@ -2,7 +2,7 @@
 // index.html 이 <script src="data/recv.js"> 로 불러옵니다. 형식이 틀리면 이 섹션이 안 보이니 수정 후 꼭 검사하기.
 
 // GOT7 자료는 원래 디스코그래피 GOT7 쪽에만 넣지만, 이 섹션의 "GOT7 콘텐츠" 탭은 사용자 요청으로 둔 예외 (2026.12.10)
-// 팬계정: [유튜브 핸들, 채널 이름, 한 줄 소개] — 카드·영상 목록 없이 텍스트와 채널 링크만 (사용자 요청 2026.12.19)
+// 팬계정: [유튜브 핸들, 채널 이름] — 카드·영상 목록·소개 문구 없이 채널 링크만 (사용자 요청 2026.12.20)
 // GOT7 콘텐츠: [영상ID, 연도(유튜브 공개), 원제목, 메모, 출처] — 제목은 원문 그대로
 // ★ 새 항목을 넣으면 EN_UI 의 "추천 영상" 묶음에도 영문을 같이 추가
 const recv = {
@@ -91,9 +91,9 @@ const recv = {
     [14785, "2016.10.04", "V PICK!", "[GOT7] 책읽어주는남자 진영이 (JinYoung reading books)", "V PICK!", "3:07"]
   ],
   "팬계정 공연 영상":[
-    ["takeabowjinyoung", "TAKEABOW Jinyoung", "CODE# 콘서트 · 지상군 페스티벌 직캠"],
-    ["hellonyoungyo", "hello녕요", "CODE# 서울·마닐라 · NESTFEST 직캠"],
-    ["to_nyoung", "To_Nyoung", "CODE# 서울 공연 메들리 직캠"],
-    ["nyoungtang922", "녕탱구리", "팬콘서트 · 콘서트 라이브"]
+    ["takeabowjinyoung", "TAKEABOW Jinyoung"],
+    ["hellonyoungyo", "hello녕요"],
+    ["to_nyoung", "To_Nyoung"],
+    ["nyoungtang922", "녕탱구리"]
   ]
 };

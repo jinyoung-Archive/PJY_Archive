@@ -43,7 +43,7 @@ nav .msub{display:none}
 nav.compact.open .mscroll{max-height:calc(100vh - 60px);overflow-y:auto;display:block;column-width:150px;column-gap:16px}
 nav.compact.open .mi{display:block;height:auto;break-inside:avoid}
 nav.compact.open .mi a.m{display:block}
-nav.compact.open .msub{display:flex;flex-wrap:wrap;gap:0 12px;padding:0 2px 10px}
+nav.compact.open .msub{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:-7.5px;padding:0 2px 10px} /* 대분류-소분류 간격 = 소분류 줄간격(11px) */
 nav.compact.open .msub a{font-size:12.5px;color:var(--sub);padding:3px 0}
 nav.compact #subnav{display:none}
 nav .logo{font-family:"Paperlogy";font-weight:800;color:var(--deep);white-space:nowrap;letter-spacing:.02em}
@@ -149,8 +149,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .rfan:hover{background:var(--bg)}
 .rfan b{font-weight:700;font-size:15px}
 .rfan i{font-style:normal;font-size:12.5px;color:var(--sub)}
-.rfan span{flex:1 1 240px;color:var(--sub)}
-.rfan em{font-style:normal;font-weight:600;font-size:12.5px;color:var(--deep);white-space:nowrap}
+.rfan em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:var(--deep);white-space:nowrap}
 /* 카드 안 회차 목록 (추천 영상 · GOT7 콘텐츠) — 누르면 그 회차만 팝업 재생 */
 .eplist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12.5px;line-height:1.5}
 .eplist.col{flex-direction:column;gap:3px}
@@ -723,7 +722,7 @@ function renderF(){
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
-    f[5]?`<div class="btns">${f[5].map(b=>b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${b[1]} ↗</button>`:`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
+    f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${b[1]} ↗</button>`:`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
   if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.indexOf('<a class="elk"'), txt=(i<0?e:e.slice(0,i)).trim(), lk=i<0?'':e.slice(i).trim().replace(/\s+(?=<a class="elk")/g,' · ');return `<li>${[txt,OTT(t),lk].filter(Boolean).join(' · ')}</li>`}).join('')}</ul>`;
 }
@@ -951,7 +950,7 @@ function renderR(){
   $('#rgrid').className = rtab==='팬계정 공연 영상' ? 'rfans' : 'grid';
   $('#rgrid').innerHTML = VL ? recv['V LIVE'].filter(v=>rcat==='전체'||v[2]===rcat).slice(0,rlim).map(vlCard).join('')
     : rtab==='팬계정 공연 영상'
-    ? recv[rtab].map(c=>`<a class="rfan" href="https://www.youtube.com/@${c[0]}" target="_blank" rel="noopener"><b>${c[1]}</b><i>@${c[0]}</i><span>${c[2]}</span><em>채널 바로가기 ↗</em></a>`).join('')
+    ? recv[rtab].map(c=>`<a class="rfan" href="https://www.youtube.com/@${c[0]}" target="_blank" rel="noopener"><b>${c[1]}</b><i>@${c[0]}</i><em>채널 바로가기 ↗</em></a>`).join('')
     : recv[rtab].map(v=>card(v[0],v[1],v[2],v[3],v[4],
         (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='yt'
           ? `<button class="mini" onclick="event.stopPropagation();window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')">${b[1]} ↗</button>`

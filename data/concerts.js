@@ -16,7 +16,7 @@ const concerts = {
     [["QJfMWHDIAFg","서울 비하인드 · BH"],["UvLj76-9jgE","방콕 비하인드 · BH"],["AF21s8Hyx0Q","마닐라 · 타이베이 비하인드 · BH"]]],
   ["2020","온라인 팬미팅","〈Hear, Here〉 온라인 팬미팅","포토북 〈Hear, Here〉 발매 기념",
     [["2020.07.19","온라인","티켓링크 인터넷 스트리밍 생중계 · 오후 3시"]],
-    [["PLB3zELA2-qH3i2qTgm4BR78twMxA5NfKx","전체 모아보기 · 팬 업로드","pl"],["BNdnaTWPBFo","Part 1 · 팬 업로드"],["6HW3QRUpXgo","My Youth 라이브 · 팬 업로드"],["vQIgEFAzOtM","팬미팅 비하인드 · 박경림 TV"]]],
+    [["BNdnaTWPBFo","Part 1 · 팬 업로드"],["6HW3QRUpXgo","My Youth 라이브 · 팬 업로드"],["vQIgEFAzOtM","팬미팅 비하인드 · 박경림 TV"]]],
   ["2019","팬미팅","〈사이코메트리 그녀석〉 드라마 팬미팅","첫 단독 팬미팅",
     [["2019.07.21","방콕","Union Hall 2, Union Mall"]]]
   ],
@@ -50,6 +50,6 @@ const concerts = {
     ["2014","합동 공연","JYP NATION 〈ONE MIC〉","JYP 소속 가수 합동 콘서트",[["2014.08.09~10","서울","잠실실내체육관"]]]
   ],
   "게스트":[
-    ["2026","게스트","최유리 콘서트 2026 〈머무름〉 ENCORE","앵콜 콘서트 2일차 게스트 · 생각을 멈추다 보면 · 외사랑",[["2026.12.13","서울","앵콜 콘서트 2일차"]],null,[["게스트 무대 풀영상 · 팬 촬영","https://www.youtube.com/watch?v=wHPe5Yyv6PE"],["진영 토크 · 팬 촬영","https://www.youtube.com/watch?v=8fSbR93vcVs"]]]
+    ["2026","게스트","최유리 콘서트 2026 〈머무름〉 ENCORE","앵콜 콘서트 2일차 게스트 · 생각을 멈추다 보면 · 외사랑",[["2026.12.13","서울","앵콜 콘서트 2일차"]],null,[["생각을 멈추다 보면 · 팬 촬영","https://www.youtube.com/watch?v=QwKZoecb-WA"],["외사랑 · 팬 촬영","https://www.youtube.com/watch?v=Q0s5fPIhAlk"],["진영 토크 · 팬 촬영","https://www.youtube.com/watch?v=8fSbR93vcVs"]]]
   ]
 };
