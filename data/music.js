@@ -57,6 +57,47 @@ const galbums = [
   ["JJ Project", "2012.05.20", "Bounce", "싱글", "Bounce", "https://cdnimg.melon.co.kr/cm/album/images/021/24/582/2124582_500.jpg", "m:2124582", "OLAK5uy_nPthAxNVKRW_YSd5-OkM6LSUNe06QJGJA", "https://music.apple.com/kr/album/837072525"]
 ];
 
+// 진영 작사 · 작곡 참여곡 — 한국음악저작권협회(KOMCA) 등록 36곡과 대조함 (2026.12.22) · 새 곡이 나오면 맨 위에 추가
+// [구분, 발매일, 곡명, 음반, 메모, 작사(쉼표로 구분), 작곡(쉼표로 구분)] — 진영은 "진영", 작사가 GOT7 단체 이름이면 "GOT7"
+const credits = [
+  ["박진영 솔로", "2026.05.13", "EVERLOVE", "Said & Done", "타이틀곡", "이형석,진영,박다혜,David Amber,Edwin Honoret,Grant \"YOG$\" Yarber,Grant Sayler", "David Amber,Edwin Honoret,Grant \"YOG$\" Yarber,Grant Sayler"],
+  ["박진영 솔로", "2026.05.13", "열일곱 (with 원필 (DAY6))", "Said & Done", "", "진영,원필", "Chaz Jackson,Romello Rozier,AJ Melvin,Kosmic"],
+  ["박진영 솔로", "2025.12.10", "Christmas Fever", "Christmas Fever", "타이틀곡", "이형석,진영,박다혜,Chaz Jackson,AJ Melvin,Joey Esperance", "Chaz Jackson,AJ Melvin,Joey Esperance,Kosmic"],
+  ["GOT7 한국", "2025.01.20", "her", "WINTER HEPTAGON", "", "진영", "진영,Distract,82oom,Noah"],
+  ["GOT7 한국", "2025.01.20", "우리가 할 수 있는 말은. (Yours Truly,)", "WINTER HEPTAGON", "GOT7 공동 작사", "GOT7", "Def.,Wuk"],
+  ["박진영 솔로", "2023.01.18", "Animal", "Chapter 0: WITH", "", "진영", "진영,Distract,Brian Cho"],
+  ["박진영 솔로", "2023.01.18", "Cotton Candy", "Chapter 0: WITH", "타이틀곡", "진영", "진영,Distract,Ludwig Lindell"],
+  ["박진영 솔로", "2023.01.18", "너를 만남이란 기적", "Chapter 0: WITH", "", "진영", "진영,Distract,Secret Weapon"],
+  ["박진영 솔로", "2023.01.18", "잘 자", "Chapter 0: WITH", "", "진영", "진영,Distract,Ludwig Lindell"],
+  ["박진영 솔로", "2023.01.18", "편지", "Chapter 0: WITH", "타이틀곡", "진영", "안영민"],
+  ["GOT7 한국", "2022.05.23", "Don't Care About Me", "GOT7", "진영 & 유겸", "진영,유겸", "진영,유겸,Distract,Ludwig Lindell"],
+  ["박진영 솔로", "2021.07.29", "DIVE", "DIVE", "타이틀곡", "진영", "진영,Distract,Ludwig Lindell"],
+  ["GOT7 한국", "2021.02.20", "앙코르 (Encore)", "Encore", "보컬 디렉팅도 참여", "진영", "진영,Trippy"],
+  ["GOT7 한국", "2020.11.30", "WAVE", "Breath of Love : Last Piece", "", "진영,Distract", "진영,Distract,Ludwig Lindell"],
+  ["GOT7 한국", "2020.04.20", "LOVE YOU BETTER", "DYE", "", "진영,조미양,room 102", "Frederik Jyll,BLSSD"],
+  ["GOT7 한국", "2019.11.04", "RUN AWAY", "Call My Name", "", "VENDORS,진영,류다솜", "Christian Fast,Henrik Nordenback,Jimmy Claeson"],
+  ["GOT7 한국", "2019.05.20", "끝 (The End)", "SPINNING TOP : BETWEEN SECURITY & INSECURITY", "", "진영", "진영,Distract,Secret Weapon"],
+  ["GOT7 일본", "2019.01.30", "ZERO", "I WON'T LET YOU GO", "", "진영,Co-sho", "진영,Secret Weapon,Distract"],
+  ["GOT7 일본", "2019.01.30", "25", "I WON'T LET YOU GO", "진영 & 유겸 · 초회한정반 D", "Distract,진영,유겸,Co-sho", "Distract,유겸,진영,Secret Weapon"],
+  ["GOT7 한국", "2018.12.03", "Higher", "'Present : YOU' &ME Edition", "마크 & 진영", "진영,마크", "진영,Distract,Secret Weapon"],
+  ["GOT7 한국", "2018.12.03", "King", "'Present : YOU' &ME Edition", "진영 & 뱀뱀", "진영,뱀뱀", "진영,뱀뱀,FRANTS"],
+  ["GOT7 한국", "2018.09.17", "My Youth", "Present : YOU", "진영 솔로곡", "진영,Distract", "진영,Distract,Tobias Karlsson,Sangmi Kim"],
+  ["GOT7 한국", "2018.09.17", "I Am Me", "Present : YOU", "", "진영,Distract", "진영,Distract,Ludwig Lindell"],
+  ["GOT7 일본", "2018.06.20", "2 (TWO)", "THE New Era", "마크 & 진영 & 유겸 · 초회한정반 C", "진영,마크,유겸,Distract,Samuelle Soung", "진영,마크,유겸,Distract,Secret Weapon"],
+  ["GOT7 한국", "2018.03.12", "고마워 (Thank You)", "Eyes On You", "", "진영", "진영,Distract,Matthew Weedon,Charlie Tenku,Stephen Langstaff"],
+  ["GOT7 한국", "2017.10.10", "Firework", "7 for 7", "", "진영,Distract", "진영,Distract,Secret Weapon"],
+  ["JJ Project", "2017.07.31", "Coming Home", "Verse 2", "", "진영,Distract", "진영,Distract,Secret Weapon"],
+  ["JJ Project", "2017.07.31", "내일, 오늘 (Tomorrow, Today)", "Verse 2", "타이틀곡", "J.Y. Park,진영,Defsoul", "이우민,Mayu Wakisaka"],
+  ["JJ Project", "2017.07.31", "On&On", "Verse 2", "", "Defsoul,진영,mr.cho", "Defsoul,진영,mr.cho,청담동박건우"],
+  ["JJ Project", "2017.07.31", "Don't Wanna Know", "Verse 2", "", "Defsoul,진영", "Devine Channel"],
+  ["JJ Project", "2017.07.31", "그날 (The Day)", "Verse 2", "진영 솔로곡", "진영,적재,추대관", "적재,추대관"],
+  ["GOT7 한국", "2017.03.13", "Paradise", "FLIGHT LOG : ARRIVAL", "진영 & 뱀뱀", "진영,뱀뱀,Distract", "진영,Secret Weapon,Distract"],
+  ["GOT7 한국", "2016.09.27", "Mayday", "FLIGHT LOG : TURBULENCE", "", "진영", "진영,Distract,Secret Weapon"],
+  ["GOT7 한국", "2016.03.21", "못하겠어 (Can't)", "FLIGHT LOG : DEPARTURE", "랩 메이킹도 참여", "진영,마크", "진영,Secret Weapon,Distract"],
+  ["GOT7 한국", "2015.11.23", "이.별 (To Star)", "MAD Winter Edition", "", "진영", "Andreas Stone Johansson,Matt Wong,Steven Lee"],
+  ["JJ Project", "2012.07.18", "나나나 (Ver. MM Choice)", "MBC뮤직 'MM Choice' Part.2", "랩 메이킹 참여", "JB,진영,San E", "김형석"]
+];
+
 // [영상ID, 연도, 제목, 설명, 출처]
 const lives = {
   "라이브":[
@@ -103,7 +144,7 @@ const lives = {
     ["7REjtjU0NB0","2017.03 · GOT7","NEVER EVER","〈FLIGHT LOG : ARRIVAL〉 · 엠카운트다운 170316","M2 MPD직캠",[["9mBqhS63BNs","엠카운트다운 170323"],["46uaxF5lgSk","음악중심 170325"]]],
     ["w8cRHxNHPZ0","2017.03 · GOT7","Q","엠카운트다운 170316","M2 MPD직캠"],
     ["F_eB7pZSjwY","2016.09 · GOT7","하드캐리 (Hard Carry)","〈FLIGHT LOG : TURBULENCE〉 · 엠카운트다운 160929","M2 MPD직캠",[["VpIcPvcOeZk","GOT7 공식 161003 · 진영 ver. 세로캠"],["-cq4ZPeGS70","음악중심 161015"],["clPGmim4cps","엠카운트다운 161027"]]],
-    ["-GyKc034kys","2016.03 · GOT7","Fly","〈FLIGHT LOG : DEPARTURE〉 · 엠카운트다운 160324 (주니어)","M2 MPD직캠",[["79xxwCYgawc","음악중심 160329 · JYP"],["YdLvvQH8XJg","엠카운트다운 160331"],["bZ3XISKI-sY","엠카운트다운 160428 · This Love"]]],
+    ["-GyKc034kys","2016.03 · GOT7","Fly","〈FLIGHT LOG : DEPARTURE〉 · 엠카운트다운 160324 (주니어)","M2 MPD직캠",[["79xxwCYgawc","음악중심 160329 · GOT7"],["YdLvvQH8XJg","엠카운트다운 160331"],["bZ3XISKI-sY","엠카운트다운 160428 · This Love"]]],
     ["r7brM5I4mEE","2015.10 · GOT7","니가 하면 (If You Do)","〈MAD〉 · 엠카운트다운 151008 (주니어)","M2 MPD직캠"],
     ["i1n12HDcw-g","2015.07 · GOT7","딱 좋아 (Just right)","〈MAD〉 · 엠카운트다운 150730 (주니어)","M2 MPD직캠",[["FyRYk6Df6cw","엠카운트다운 150716"],["9sJFrIo79No","음악중심 150720 · JYP"],["XvBG-qZNCB0","가요대전 201225"],["f3-gj6uzQmg","가요대전 201225 · 페이스캠"]]],
     ["PcocZdji5_s","2014.11 · GOT7","하지하지마 (Stop stop it)","〈IDENTIFY〉 · 엠카운트다운 141120 (주니어)","M2 MPD직캠",[["gEItp2zI08g","엠카운트다운 150423"]]],

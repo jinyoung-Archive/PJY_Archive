@@ -64,7 +64,7 @@ const mags = [
   ["ELLE KOREA","2026.11월호","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
     [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1911768"],["BH 비하인드",BHB("224459436359")]],
     {f:"ELLE_2026.11.txt", src:"ELLE KOREA 2026년 11월호 · 「김유정·박진영의 100점 비주얼 합은 거짓말 아닙니다」 · 에디터 전혜진 · 2026.10.31"}],
-  ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"],["화보 영상 · 촬영 감독 인스타","https://www.instagram.com/p/Dg2J5JHM9gu/"]]],
+  ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"],["화보 영상 · 촬영 감독","https://www.instagram.com/p/Dg2J5JHM9gu/"]]],
   ["WWD KOREA","2026.06월호","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
   ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]]],
   ["ARENA HOMME+","2026.03월호","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]],

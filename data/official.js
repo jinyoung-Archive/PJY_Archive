@@ -171,6 +171,7 @@ const bh = [
 ];
 
 const bhig = [
+  ["DhK741CGnnk", "2026.12.20", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN TOKYO"],
   ["Dgv-zvYoK0U", "2026.12.09", "소식", "사진", "[happycial] 독립유공자 후손 위해 굿네이버스에 5,100만 원 기부"],
   ["DgkkUVpErgp", "2026.12.05", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN MANILA"],
   ["DgXPKWtmq8P", "2026.11.30", "비하인드", "사진", "BHIND SHOOT · DAZED × Tiffany & Co. 화보 촬영 현장"],

@@ -34,8 +34,12 @@ const recv = {
       ]],
     ["_K1k5zksXAk", "2017 · 2025", "딩고뮤직 GOT7 편", "킬링보이스 · 라이브 · 인터뷰 · 댄스 8편", "딩고 뮤직 공식", [["_K1k5zksXAk,Kp7a6ULhO9M,ybvvQQf4k4c,QwqVmOyzdu0,z28aGhFRkHE,Z6lexD8jYEU,jIppyItRsZ4,4Mqg4pVdw6Q", "8편 연속재생", "ids"]],
       [["_K1k5zksXAk", "2025 · 킬링보이스"], ["Kp7a6ULhO9M", "2020 · AURA 촬영현장 비하인드"], ["ybvvQQf4k4c", "2020 · AURA 블라인드 안무"], ["QwqVmOyzdu0", "2018 · Lullaby 잭팟라이브"], ["z28aGhFRkHE", "2018 · 100초 댄스"], ["Z6lexD8jYEU", "2017 · YOU ARE 밴라이브"], ["jIppyItRsZ4", "2017 · 채팅 인터뷰"], ["4Mqg4pVdw6Q", "2017 · Never Ever 쿠킹라이브"]]],
-    ["tr1JfdQmErs", "2014 ~ 2025", "엠카운트다운 진영 직캠 모음", "M2 MPD직캠·입덕직캠 31편 · 데뷔 초 Jr.(주니어) 표기 5편 포함", "M2 공식", [["tr1JfdQmErs,mEtVCIvOaD0,w6TxjAB4eik,2PttCA2iZM4,vCb7RcJyPgA,f2zgPqPRdEw,4vxL2au0Z-0,y8d32X6w-Cs,hEcNAAbX2OE,uf_qV74hyHo,r4FMkREURqA,YXOMZ9KRgmA,CdMWg2Nb9gc,iM4ifPdTfWg,npqKU_W62ak,p_sA9oFFivs,iOdmz832oS4,mnOlhMy3cvo,AjK8QqqD5v4,LzU1MVih7mo,9mBqhS63BNs,w8cRHxNHPZ0,7REjtjU0NB0,clPGmim4cps,F_eB7pZSjwY,bZ3XISKI-sY,r7brM5I4mEE,i1n12HDcw-g,gEItp2zI08g,PcocZdji5_s,HlA5ScCn_rI", "31편 연속재생", "ids"], ["PLQv1U2oSD8oCvNZ328C8SFdEG13l_xv34", "갓세븐 on M2 재생목록", "yt"]],
+    ["tr1JfdQmErs", "2014 ~ 2025", "엠카운트다운 진영 직캠 모음", "M2 MPD직캠·입덕직캠 31편 · 데뷔 초 Jr.(주니어) 표기 5편 포함", "M2 공식", [["tr1JfdQmErs,mEtVCIvOaD0,w6TxjAB4eik,2PttCA2iZM4,vCb7RcJyPgA,f2zgPqPRdEw,4vxL2au0Z-0,y8d32X6w-Cs,hEcNAAbX2OE,uf_qV74hyHo,r4FMkREURqA,YXOMZ9KRgmA,CdMWg2Nb9gc,iM4ifPdTfWg,npqKU_W62ak,p_sA9oFFivs,iOdmz832oS4,mnOlhMy3cvo,AjK8QqqD5v4,LzU1MVih7mo,9mBqhS63BNs,w8cRHxNHPZ0,7REjtjU0NB0,clPGmim4cps,F_eB7pZSjwY,bZ3XISKI-sY,r7brM5I4mEE,i1n12HDcw-g,gEItp2zI08g,PcocZdji5_s,HlA5ScCn_rI", "31편 연속재생", "ids"], ["PLXjCAYGCnkyo", "직캠 31편 재생목록", "yt"], ["PLQv1U2oSD8oCvNZ328C8SFdEG13l_xv34", "갓세븐 on M2 재생목록", "yt"]],
       [["tr1JfdQmErs", "PYTHON · 250123 · MPD직캠"], ["mEtVCIvOaD0", "PYTHON · 250123 · 입덕직캠"], ["w6TxjAB4eik", "NOT BY THE MOON · 200430 · MPD직캠"], ["2PttCA2iZM4", "NOT BY THE MOON · 200423 · 입덕직캠"], ["vCb7RcJyPgA", "NOT BY THE MOON · 200423 · MPD직캠"], ["f2zgPqPRdEw", "AURA · 200423 · MPD직캠"], ["4vxL2au0Z-0", "Thursday · 191107 · 입덕직캠"], ["y8d32X6w-Cs", "니가 부르는 나의 이름 · 191107 · 입덕직캠"], ["hEcNAAbX2OE", "Crash & Burn · 191107 · MPD직캠"], ["uf_qV74hyHo", "Thursday · 191107 · MPD직캠"], ["r4FMkREURqA", "니가 부르는 나의 이름 · 191107 · MPD직캠"], ["YXOMZ9KRgmA", "ECLIPSE · 190523 · 입덕직캠"], ["CdMWg2Nb9gc", "ECLIPSE · 190523 · MPD직캠"], ["iM4ifPdTfWg", "Lullaby · 180920 · MPD직캠"], ["npqKU_W62ak", "I Am Me · 컴백쇼 · 180917 · MPD직캠"], ["p_sA9oFFivs", "Lullaby · 컴백쇼 · 180917 · MPD직캠"], ["iOdmz832oS4", "Look · 180315 · MPD직캠"], ["mnOlhMy3cvo", "You Are · 171019 · MPD직캠"], ["AjK8QqqD5v4", "내일, 오늘 · JJ Project · 170810 · MPD직캠"], ["LzU1MVih7mo", "내일, 오늘 · JJ Project · 170803 · MPD직캠"], ["9mBqhS63BNs", "Never Ever · 170323 · MPD직캠"], ["w8cRHxNHPZ0", "Q · 170316 · MPD직캠"], ["7REjtjU0NB0", "Never Ever · 170316 · MPD직캠"], ["clPGmim4cps", "하드캐리 · 161027 · MPD직캠"], ["F_eB7pZSjwY", "하드캐리 · 160929 · MPD직캠"], ["bZ3XISKI-sY", "This Love · 160428 · MPD직캠"], ["r7brM5I4mEE", "니가 하면 · 151008 · MPD직캠"], ["i1n12HDcw-g", "딱 좋아 · 150730 · MPD직캠"], ["gEItp2zI08g", "하지하지마 · 150423 · MPD직캠"], ["PcocZdji5_s", "하지하지마 · 141120 · MPD직캠"], ["HlA5ScCn_rI", "A · 140703 · MPD직캠"]]],
+    ["Hc32dnLLV6A", "2020", "GOT7 진영 킬링파트 모아보기", "킬포장인 · Bounce부터 MBC 무대 속 진영 파트 모음 · 약 25분", "MBCkpop"],
+    ["t2l33wwB7bU", "2020.05.01", "부장이 잠든 후에 · GOT7 편", "엄마가 잠든 후에 시리즈 · 치명적 벌칙쇼 · 영어 자막", "피키캐스트 공식"],
+    ["Te9UX27eapU", "2018.10.05", "엄마가 잠든 후에 · GOT7 편", "김밥 말다 폭주한 갓세븐 · 영어 자막", "피키캐스트 공식"],
+    ["DrOZnm4mJpY", "2017.11.21", "아이돌리티 · GOT7의 TMI 연구소 Ep.2", "네 번째 연구 대상 진영 · 약 26분", "M2 공식"],
     ["RTwZnmUNnqo", "2016 · 2018 · 2019", "GOT7의 하드캐리 1·2·2.5", "M2 공식 클립 · 시즌2.5는 회차별 풀버전 · 아래는 풀버전과 진영 중심 클립", "M2 공식", [["PLQv1U2oSD8oCtuV6OOjNweDjUHwvxkdX0", "시즌1 클립 127편", "yt"], ["PLQv1U2oSD8oBAYXEjtn8xyd4GYfcCHOlQ", "시즌2 클립 36편", "yt"], ["PLQv1U2oSD8oCxlLuxZtDKt7w7BhNrLH8F", "시즌2.5 26편", "yt"]],
       [["RTwZnmUNnqo", "S2.5 · Ep.1 풀버전"], ["ir8eUikVyXY", "S2.5 · Ep.2 풀버전"], ["Ka_M3uk3ehk", "S2.5 · Ep.3 풀버전"], ["IQgyUSsSnx4", "S2 · (미공개) 셜록지녕의 탐정일지"], ["InImSFML6Fw", "S1 · 마크&진영의 매니저없이 공항가기"], ["hLbQkAUZ8qI", "S1 · 진영이의 깜짝 카메라"], ["6cX4EG5haGQ", "S1 · JB&진영 미로탈출"], ["FWZlAGVx170", "S1 · 작전명 '진영일병을 구하라'"], ["Nfft8e1O8NA", "S1 · 진영투어 힐링 투명 카약"], ["2ZVhfJRN34M", "S1 · 월갓낚시꾼 진영의 낚시"], ["JbM1MU6n7ms", "S1 · 진영, 핸들과의 사투"], ["czuKqIJOzWA", "S1 · 진영의 면허시험"]]]
   ],
@@ -90,10 +94,11 @@ const recv = {
     [16211, "2016.11.03", "눕방·라이브", "[FULL] GOT7 Jin-Young's LieV - GOT7 진영의 눕방 라이브!", "V COOKIE", "53:07", "https://v-phinf.pstatic.net/20161103_48/1478182128263fQD9U_JPEG/upload_%C4%B8%C3%B3.JPG"],
     [14785, "2016.10.04", "V PICK!", "[GOT7] 책읽어주는남자 진영이 (JinYoung reading books)", "V PICK!", "3:07"]
   ],
-  "팬계정 공연 영상":[
+  "추천 팬계정":[
     ["takeabowjinyoung", "TAKEABOW Jinyoung"],
     ["hellonyoungyo", "hello녕요"],
     ["to_nyoung", "To_Nyoung"],
-    ["nyoungtang922", "녕탱구리"]
+    ["bestintheworld922", "BEST IN THE WORLD"],
+    ["진영웹진", "진영웹진"]
   ]
 };

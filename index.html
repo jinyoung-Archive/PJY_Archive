@@ -141,7 +141,12 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .vc .rl{font-size:13px;color:var(--sub)}
 .ott,.etc li .ott{color:var(--deep);font-weight:500;font-size:12.5px}
 .ottnote{font-size:11.5px;color:var(--sub);font-weight:400;margin-left:8px}
-.vc .src{font-size:12px;color:var(--sub);margin-top:auto;padding-top:6px}
+/* 대표 영상 채널 이름: 사진 바로 아래 (버튼 영상의 출처로 보이지 않게 · 사용자 요청 2026.12.21) */
+.vc .src{font-size:11.5px;color:var(--sub);padding-bottom:2px}
+.vc .src::before{content:"▶";font-size:.8em;margin-right:4px;opacity:.75}
+.vc .src.ig::before{content:none}
+.pbadge.igb{top:10px;bottom:auto;background:#fff;padding:5px;line-height:0}
+.igb .igi{width:17px;height:17px;margin:0;vertical-align:0}
 .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .btns .mini{text-align:left}
 #fgrid .btns{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
@@ -173,6 +178,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .mini:hover{border-color:var(--pink2);color:var(--deep)}
 .slinks{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
 .mini .dsi{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+.igi{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
 .mini .yti{width:15px;height:11px;vertical-align:-1px;margin-right:4px}
 .etc{margin-top:22px;background:var(--card);border-radius:16px;padding:18px 20px;border:1px dashed var(--line)}
 .etc b{font-size:14px}
@@ -257,6 +263,23 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ptbl th.s:not(.no)::after{content:" ↕";opacity:.35;font-weight:400}
 .ptbl th.s.asc::after{content:" ▲";opacity:1}
 .ptbl th.s.desc::after{content:" ▼";opacity:1}
+.crsum{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:14px}
+.crsum b{color:var(--deep)}
+.crsum a{font-size:12.5px;color:var(--sub)}
+.crt .rol{white-space:nowrap;width:104px}
+.crt td.cr{font-size:13px;line-height:1.55;color:var(--sub);width:26%}
+.crt td.cr b,.crm b{color:var(--deep);font-weight:700}
+.crt .yr{width:98px}
+.rb{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--bg2);color:var(--deep);font-size:12px;font-weight:600;margin-right:4px}
+.rb.m{background:var(--deep);color:#fff}
+.crp{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.crp:hover{color:var(--deep)}
+.crp .yti{width:15px;height:11px;vertical-align:0;margin-right:5px}
+.cal,.cmo,.crm{display:block;font-weight:400;font-size:12.5px;line-height:1.5;color:var(--sub);margin-top:2px}
+.cmo{color:#b98c9b}
+.crm{display:none}
+.crm i{font-style:normal;color:#b98c9b;margin-right:2px}
+@media (max-width:760px){.crt .cr,.crt .yr{display:none}.crm{display:block}.crt .rol{width:1%}.crt .rb{display:block;text-align:center;margin:0 0 4px}}
 .ptbl .yr{width:84px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.ptbl{font-size:13px}.ptbl th,.ptbl td{padding:10px 8px}.ptbl .no{width:30px}.ptbl .yr{width:56px}}
 .morebar{display:flex;justify-content:center;gap:8px;margin-top:16px}
@@ -400,7 +423,11 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 #toTop.show{opacity:1;pointer-events:auto;transform:none}
 #toTop:hover{background:var(--pink2)}
 @media (max-width:760px){#toTop{right:14px;bottom:14px;width:42px;height:42px;font-size:11px}}
-footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
+footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12.5px;color:var(--sub)}
+.fx{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+.fx a{display:inline-flex;align-items:center;gap:5px;color:var(--deep);font-weight:600;text-decoration:none}
+.fx a:hover{text-decoration:underline}
+.fx svg{width:12px;height:12px}
 </style>
 </head>
 <body>
@@ -439,13 +466,13 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   </div>
   <div class="links">
    <div class="lrow g1"><span class="llb">개인 채널</span>
-    <a class="lbtn" href="https://www.instagram.com/jinyoung_0922jy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igg)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@jinyoung_0922jy</a>
+    <a class="lbtn" href="https://www.instagram.com/jinyoung_0922jy/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".3" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path id="igp" fill="url(#igg)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>@jinyoung_0922jy</a>
     <a class="lbtn" href="https://x.com/JINYOUNG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@JINYOUNG</a>
     <a class="lbtn" href="https://www.youtube.com/channel/UC61U5ivCsHAZSHX9Z7gyd4g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#fff" d="M9.545 15.568V8.432L15.818 12z"/></svg>박진영 PJY @jinyounggg</a>
    </div>
    <div class="lrow g2"><span class="llb">BH엔터 공식</span>
     <a class="lbtn" href="https://bhent.co.kr/artist/park-jin-young/" target="_blank" rel="noopener">BH엔터테인먼트</a>
-    <a class="lbtn" href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener">BH 인스타그램</a>
+    <a class="lbtn" href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#igp"/></svg>@bhent_official</a>
     <a class="lbtn" href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브</a>
     <a class="lbtn" href="https://blog.naver.com/bhent" target="_blank" rel="noopener">BH 네이버 블로그</a>
    </div>
@@ -456,7 +483,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- MUSIC -->
 <section id="music">
-  <div class="sh"><span class="no">01</span><h2>디스코그래피</h2><p>솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡을 모았어요. 곡을 누르면 바로 재생돼요.</p></div>
+  <div class="sh"><span class="no">01</span><h2>디스코그래피</h2><p>솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡, 진영이 작사 · 작곡에 참여한 곡을 모았어요. 곡을 누르면 바로 재생돼요.</p></div>
   <div class="ytnote yt"></div>
   <div class="player">
     <div class="fr"><iframe id="mainPlayer" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
@@ -469,6 +496,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
   <div class="tabs gmode" id="gmode"></div>
   <div class="albums" id="albums"></div>
   <div id="galb-wrap" style="display:none"><div class="ycats" id="gcats"></div><div class="galb" id="galb"></div></div>
+  <div id="cred-wrap" style="display:none"><p class="crsum" id="crsum"></p><div class="ycats" id="crcats"></div><div id="crlist"></div></div>
   <h3 class="sub">라이브 & 퍼포먼스</h3>
   <div class="tabs" id="ltabs"></div>
   <div class="grid" id="lives"></div>
@@ -527,7 +555,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">07</span><h2>취향 · 영화·드라마 · 음악 · 책</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤어요.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했어요.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영할게요. 함께 만들어가면 좋을 것 같아요.</p></div>
+  <div class="sh"><span class="no">07</span><h2>취향</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤어요.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했어요.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영할게요. 함께 만들어가면 좋을 것 같아요.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
   <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
@@ -535,7 +563,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 <!-- RECOMMENDED VIDEOS -->
 <section id="recv">
-  <div class="sh"><span class="no">08</span><h2>추천 영상</h2><p>팬분들이 찍은 공연 직캠 채널과, GOT7 시절 진영이 나온 콘텐츠, 다른 채널의 V LIVE 방송을 모았어요.</p></div>
+  <div class="sh"><span class="no">08</span><h2>추천 영상</h2><p>팬분들이 운영하는 팬 채널과, GOT7 시절 진영이 나온 콘텐츠, 다른 채널의 V LIVE 방송을 모았어요.</p></div>
   <div class="tabs" id="rtabs"></div>
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
@@ -551,7 +579,7 @@ footer{padding:56px 0 48px;text-align:center;font-size:12.5px;color:var(--sub)}
 
 </main>
 
-<footer>개인 팬이 만든 비공식 아카이브 페이지입니다. 모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종 정리 2026. 12. 21</footer>
+<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 22<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -659,6 +687,7 @@ const DSI={
   mel:'<svg class="dsi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#00CD3C"/><path fill="#fff" d="M7 16.5V8.2c0-.5.6-.8 1-.5l3.2 2.4 3.6-2.6c.4-.3 1 0 1 .5v8.5h-2v-5.6l-2.6 1.9-2.2-1.7v5.4z"/></svg>',
   sp:'<svg class="dsi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"/><path fill="none" stroke="#000" stroke-linecap="round" stroke-width="1.9" d="M6.3 9.2c3.8-1.2 8.3-.9 11.6 1"/><path fill="none" stroke="#000" stroke-linecap="round" stroke-width="1.6" d="M6.9 12.4c3.2-.9 6.8-.6 9.6.9"/><path fill="none" stroke="#000" stroke-linecap="round" stroke-width="1.3" d="M7.4 15.4c2.6-.7 5.3-.5 7.6.7"/></svg>',
   am:'<svg class="dsi" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FA5A73"/><stop offset="1" stop-color="#FA2D48"/></linearGradient></defs><rect width="24" height="24" rx="5.5" fill="url(#amg)"/><path fill="#fff" d="M16.6 5.2v9.9a2.2 2.2 0 1 1-1.4-2.1V8.3l-5.6 1.2v7.3a2.2 2.2 0 1 1-1.4-2.1V7.4z"/></svg>'};
+const IGI='<svg class="igi" viewBox="0 0 24 24" role="img" aria-label="Instagram"><use href="#igp"/></svg>', LI=u=>u.includes('instagram.com')?IGI:'';
 const YTI='<svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg>';
 $('#albums').innerHTML = albums.map(a=>`
   <div class="al">
@@ -684,15 +713,28 @@ const YTM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r
 let ltab="라이브", gm='박진영 솔로', gcat='전체';
 // 라이브 & 퍼포먼스는 솔로/GOT7 전환과 상관없이 탭을 전부 보여줌 (사용자 요청 2026.12.11) — 전환 버튼은 앨범 & 싱글만 바꿈
 function renderG(){
-  const G = gm!=='박진영 솔로';
-  $('#gmode').innerHTML = ['박진영 솔로','GOT7 · JJ Project'].map(k=>`<button class="tab ${k===gm?'on':''}" onclick="gm='${k}';gcat='전체';renderG()">${k}</button>`).join('');
-  $('#albums').style.display = G ? 'none' : '';
+  const W = gm==='작사 · 작곡', G = gm==='GOT7 · JJ Project';
+  $('#gmode').innerHTML = ['박진영 솔로','GOT7 · JJ Project','작사 · 작곡'].map(k=>`<button class="tab ${k===gm?'on':''}" onclick="gm='${k}';gcat='전체';renderG()">${k}</button>`).join('');
+  $('#albums').style.display = G || W ? 'none' : '';
   $('#galb-wrap').style.display = G ? '' : 'none';
+  $('#cred-wrap').style.display = W ? '' : 'none';
+  if (W) renderW();
   if (G) {
     $('#gcats').innerHTML = ['전체','GOT7 한국','GOT7 일본','JJ Project'].map(c=>`<button class="${c===gcat?'on':''}" onclick="gcat='${c}';renderG()">${c} ${c==='전체'?galbums.length:galbums.filter(a=>a[0]===c).length}</button>`).join('');
     $('#galb').innerHTML = galbums.filter(a=>gcat==='전체'||a[0]===gcat).map(a=>{const m=a[6].startsWith('m:'), L=m?MEL(a[6].slice(2)):a[6];return `<div class="ga"><img src="${a[5]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="gx"><b>${a[2]}</b><small>${a[1]} · ${a[3]}${gcat==='전체'?' · '+a[0]:''}</small><small>타이틀 · ${a[4]}</small></span><span class="gi">${m?`<a href="${L}" target="_blank" rel="noopener" title="멜론에서 보기">${DSI.mel}</a>`:''}${(m?a[8]:L)?`<a href="${m?a[8]:L}" target="_blank" rel="noopener" title="애플뮤직에서 보기">${DSI.am.replace('url(#amg)','#FA3B57')}</a>`:''}${a[7]?`<a href="https://music.youtube.com/playlist?list=${a[7]}" target="_blank" rel="noopener" title="유튜브 뮤직에서 듣기">${YTM}</a>`:''}</span></div>`}).join('');
   }
   renderL();
+}
+// 작사 · 작곡 참여곡 목록 — 솔로곡은 제목을 누르면 재생 (진영 플레이리스트에 있는 곡)
+function renderW(){
+  const has = (c,i) => c[i].split(',').some(n=>n==='진영'||(i===5&&n==='GOT7'));
+  const nm = t => t.split(',').map(n=>n==='진영'?'<b>진영</b>':`<span>${n}</span>`).join(', ');
+  const vid = c => { if (c[0]!=='박진영 솔로' && c[4]!=='진영 솔로곡') return ''; const k=c[2].split(' (')[0]; return (queue.find(q=>q[1].split(' (')[0]===k)||[''])[0]; };
+  $('#crsum').innerHTML = `<b>작사 ${credits.filter(c=>has(c,5)).length}곡</b><b>작곡 ${credits.filter(c=>has(c,6)).length}곡</b><a href="https://www.komca.or.kr/srch2/srch_01_popup_mem_right.jsp?S_MB_CD=10008452" target="_blank" rel="noopener">한국음악저작권협회 등록 기준 ↗</a>`;
+  $('#crcats').innerHTML = ['전체','박진영 솔로','GOT7 한국','GOT7 일본','JJ Project'].map(c=>`<button class="${c===gcat?'on':''}" onclick="gcat='${c}';renderW()">${c} ${c==='전체'?credits.length:credits.filter(a=>a[0]===c).length}</button>`).join('');
+  $('#crlist').innerHTML = `<table class="ptbl crt"><thead><tr><th class="no">No.</th><th>곡명</th><th class="rol">참여</th><th class="cr">작사</th><th class="cr">작곡</th><th class="yr">발매일</th></tr></thead><tbody>${
+    credits.filter(c=>gcat==='전체'||c[0]===gcat).map((c,i)=>{ const v=vid(c); return `<tr><td class="no">${i+1}</td><td class="tt">${v?`<button class="crp" onclick="openM('${v}','${c[2]}')">${YTI}<span>${c[2]}</span></button>`:c[2]}<span class="cal"><span>${c[3]}</span></span>${c[4]?`<span class="cmo"><span>${c[4]}</span></span>`:''}<span class="crm"><i>작사</i> ${nm(c[5])}</span><span class="crm"><i>작곡</i> ${nm(c[6])}</span><span class="crm">${c[1]}</span></td><td class="rol"><span class="rb">작사</span>${has(c,6)?'<span class="rb m">작곡</span>':''}</td><td class="cr">${nm(c[5])}</td><td class="cr">${nm(c[6])}</td><td class="yr">${c[1]}</td></tr>`; }).join('')
+  }</tbody></table>`;
 }
 function renderL(){
   $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
@@ -706,16 +748,16 @@ function card(id,yr,nm,rl,src,btns){
   // id가 'ig:코드'면 인스타그램 게시물 → 인스타 썸네일, 누르면 인스타그램 새 창
   if (id.startsWith('ig:')) { const c=id.slice(3);
     return `<div class="vc" onclick="window.open('https://www.instagram.com/p/${c}/','_blank','noopener')">
-    <div class="th" style="background-image:url(https://www.instagram.com/p/${c}/media/?size=l);background-position:center 25%"><span class="pbadge" style="top:10px;bottom:auto">INSTAGRAM</span><span class="play"></span></div>
-    <div class="bd"><span class="yr">${yr}</span><span class="nm">${nm}</span>${rl?`<span class="rl">${rl}</span>`:''}
-    ${btns||''}<span class="src">${src} · 인스타그램에서 보기 ↗</span></div></div>`; }
+    <div class="th" style="background-image:url(${ADTH.has(c)?`images/ad/${c}.jpg`:`https://www.instagram.com/p/${c}/media/?size=l`});background-position:center 25%"><span class="pbadge igb">${IGI}</span><span class="play"></span></div>
+    <div class="bd"><span class="src ig">${IGI}${src} ↗</span><span class="yr">${yr}</span><span class="nm">${nm}</span>${rl?`<span class="rl">${rl}</span>`:''}
+    ${btns||''}</div></div>`; }
   const ext = id.startsWith('!'), v = ext ? id.slice(1) : id;
   const go = ext ? `window.open('https://www.youtube.com/watch?v=${v}','_blank','noopener')` : `openM('${v}','${nm.replace(/'/g,"\\'")}')`;
   if (ext) src += ' · 유튜브에서 보기 ↗';
   return `<div class="vc" onclick="${go}">
-    <div class="th" style="background-image:url(${TH(v)})"><span class="play"></span></div>
-    <div class="bd"><span class="yr">${yr}</span><span class="nm">${nm}</span>${rl||OTT(nm)?`<span class="rl">${[rl,OTT(nm)].filter(Boolean).join(' · ')}</span>`:''}
-    ${btns||''}<span class="src">${src}</span></div></div>`;
+    <div class="th" style="background-image:url(${ADTH.has(v)?`images/ad/${v}.jpg`:TH(v)})"><span class="play"></span></div>
+    <div class="bd">${src?`<span class="src">${src}</span>`:''}<span class="yr">${yr}</span><span class="nm">${nm}</span>${rl||OTT(nm)?`<span class="rl">${[rl,OTT(nm)].filter(Boolean).join(' · ')}</span>`:''}
+    ${btns||''}</div></div>`;
 }
 let ftab="드라마";
 function renderF(){
@@ -723,7 +765,7 @@ function renderF(){
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
-    f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${b[1]} ↗</button>`:`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
+    f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
   if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.indexOf('<a class="elk"'), txt=(i<0?e:e.slice(0,i)).trim(), lk=i<0?'':e.slice(i).trim().replace(/\s+(?=<a class="elk")/g,' · ');return `<li>${[txt,OTT(t),lk].filter(Boolean).join(' · ')}</li>`}).join('')}</ul>`;
 }
@@ -767,14 +809,14 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv],i)=>{
     const im = v.slice(4), go = links[0][1];
     const lk2 = links.map(l=>l[1].startsWith('yt:')
       ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${mag} · ${l[0]}')">${YTI}${l[0]}</button>`
-      : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
+      : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(l[1])}${l[0]} ↗</a>`).join('');
     return `<div class="vc" onclick="window.open('${go}','_blank','noopener')">
     <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
     <div class="btns">${lk2}${ivBtn(iv,i)}</div>${sumBox(isum(links.map(l=>l[1])))}${ivBox(iv)}</div></div>`;
   }
   const lk = links.map(l=>l[1].startsWith('yt:')
     ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${mag} · ${l[0]}')">${YTI}${l[0]}</button>`
-    : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${l[0]} ↗</a>`).join('');
+    : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(l[1])}${l[0]} ↗</a>`).join('');
   const thumb = v
     ? `<div class="th" style="background-image:url(${TH(v)})"><span class="play"></span></div>`
     : `<div class="th nov"><span>${mag}</span></div>`;
@@ -808,8 +850,8 @@ renderBL();
 let bhtab='진영 유튜브', bhcat='전체', bhlim=20;
 const YTSRC={'진영 유튜브':pjyyt,'BH 유튜브':bhyt,'BH 인스타':bhig,'JYP 인스타':jypig};
 const YTLNK={'진영 유튜브':'<a href="https://www.youtube.com/@jinyounggg" target="_blank" rel="noopener">박진영 PJY 유튜브 채널 ↗</a>',
-  'BH 인스타':'<a href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener">BH 인스타그램 ↗</a>',
-  'JYP 인스타':'<a href="https://www.instagram.com/jypactors_official/" target="_blank" rel="noopener">JYP ACTORS 인스타그램 ↗</a><span class="ytnote">BH 이적 전 소속사(2015~2020) · 지금은 업데이트되지 않는 계정이에요</span>',
+  'BH 인스타':'<a href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener">'+IGI+'@bhent_official ↗</a>',
+  'JYP 인스타':'<a href="https://www.instagram.com/jypactors_official/" target="_blank" rel="noopener">'+IGI+'@jypactors_official ↗</a><span class="ytnote">BH 이적 전 소속사(2015~2020) · 지금은 업데이트되지 않는 계정이에요</span>',
   'BH 유튜브':'<a href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLl5Op18rRk4guWuyeHIR9VY983HG9B-ZD" target="_blank" rel="noopener">공식 ‘박진영 | ParkJinYoung’ 재생목록 ↗</a><a href="https://www.youtube.com/playlist?list=PLN8B_uQlGnKQ" target="_blank" rel="noopener">아카이브 정리 재생목록 ↗</a>'};
 function renderBH(){
   const n={'진영 유튜브':pjyyt.length,'BH 유튜브':bhyt.length,'BH 인스타':bhig.length,'BH 블로그':bh.length,'JYP 인스타':jypig.length}, Y=YTSRC[bhtab];
@@ -853,8 +895,8 @@ function renderC(){
   $("#cw").innerHTML = (ctab==="GOT7"?`<p class="csrc">공연 목록 출처: <a href="https://namu.wiki/w/GOT7/%EA%B3%B5%EC%97%B0" target="_blank" rel="noopener">나무위키 GOT7/공연 ↗</a></p>`:"") + concerts[ctab].map(c=>`<div class="ay"><div class="y">${c[0]}</div>
     <div class="ai"><span class="badge ${c[1].includes("팬미팅")?"n":"w"}">${c[1]}</span>
       <div class="c"><b>${c[2]}</b><div>${c[3]}</div>
-        <ul class="cs">${c[4].map(t=>`<li><span class="d">${t[0]}</span><span class="ct">${t[1]}</span><span>${t[2]}</span>${soon(t[0])?`<span class="soon">예정</span>`:""}</li>`).join("")}</ul>${c[6]?`<div class="clk">${c[6].map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join("")}</div>`:""}</div>
-      ${c[5]?`<div class="avs">${c[5].map(v=>`<button class="av" onclick="openM('${v[0]}','${c[2].replace(/'/g,"")} · ${v[1]}'${v[2]?",'pl'":""})"><span class="th" style="background-image:url(${TH(v[2]?c[5].find(x=>!x[2])[0]:v[0])})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>`).join("")}</div>`:""}
+        <ul class="cs">${c[4].map(t=>`<li><span class="d">${t[0]}</span><span class="ct">${t[1]}</span><span>${t[2]}</span>${soon(t[0])?`<span class="soon">예정</span>`:""}</li>`).join("")}</ul>${c[6]?`<div class="clk">${c[6].map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener">${LI(l[1])}${l[0]} ↗</a>`).join("")}</div>`:""}</div>
+      ${c[5]?`<div class="avs">${c[5].map(v=>`<button class="av" onclick="openM('${v[0]}','${c[2].replace(/'/g,"")} · ${v[1]}'${v[2]?`,'${v[2]}'`:""})"><span class="th" style="background-image:url(${TH(v[2]==='pl'?c[5].find(x=>!x[2])[0]:v[0].slice(0,11))})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>`).join("")}</div>`:""}
     </div></div>`).join("");
 }
 renderC();
@@ -935,7 +977,7 @@ let rtab = "GOT7 콘텐츠", rcat = '전체', rlim = 12;
 // V LIVE 카드: vlivearchive로 연결 · 썸네일은 보관 사이트(또는 네이버 원본) → images/vlive/번호.jpg(원본이 png면 .png) → 빈 자리(V LIVE 글자) 순서
 const vlCard = v => `<div class="vc" onclick="window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')">
     <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
-    <div class="bd"><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">${v[2]}</span><span class="src">${v[4]} · vlivearchive에서 보기 ↗</span></div></div>`;
+    <div class="bd"><span class="src">${v[4]} · vlivearchive에서 보기 ↗</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">${v[2]}</span></div></div>`;
 function renderR(){
   const VL = rtab==='V LIVE';
   $('#rcats').style.display = VL ? '' : 'none';
@@ -950,9 +992,9 @@ function renderR(){
   $('#rtabs').innerHTML = Object.keys(recv).map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${recv[k].length}</small></button>`).join('');
   $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : VL ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '';
   $('#rlinks').style.display = rtab==='GOT7 콘텐츠' || VL ? '' : 'none';
-  $('#rgrid').className = rtab==='팬계정 공연 영상' ? 'rfans' : 'grid';
+  $('#rgrid').className = rtab==='추천 팬계정' ? 'rfans' : 'grid';
   $('#rgrid').innerHTML = VL ? recv['V LIVE'].filter(v=>rcat==='전체'||v[2]===rcat).slice(0,rlim).map(vlCard).join('')
-    : rtab==='팬계정 공연 영상'
+    : rtab==='추천 팬계정'
     ? recv[rtab].map(c=>`<a class="rfan" href="https://www.youtube.com/@${c[0]}" target="_blank" rel="noopener"><b>${c[1]}</b><i>@${c[0]}</i><em>채널 바로가기 ↗</em></a>`).join('')
     : recv[rtab].map(v=>card(v[0],v[1],v[2],v[3],v[4],
         (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='yt'
@@ -1095,7 +1137,8 @@ const enName = s => { const p = s.split(' / '); return p.every(x=>EN_NAMES[x]) ?
 const EN_PATTERNS = [
   [/^(.+?) (\d+)$/, (m,a,n) => { const e = enLook(a); return e ? `${e} ${n}` : null; }],      // 탭 개수: "비하인드 8"
   [/^더보기 \((\d+) \/ (\d+)\)$/, 'More ($1 / $2)'],
-  [/^최종 정리 (.+)$/, 'Last updated $1'],
+  [/^(작사|작곡) (\d+)곡$/, (m,a,n) => `${a==='작사'?'Lyrics':'Music'} ${n} songs`],
+  [/^최종업뎃 (.+)$/, 'Last updated $1'],
   [/^\(만 (\d+)세\)$/, '(age $1)'],
   [/^(\d{4}\.\d\d\.\d\d) 개봉$/, 'Released $1'],
   [/^(\d{4})\.(\d+)월호$/, '$1.$2 issue'],
@@ -1130,7 +1173,7 @@ const EN_PATTERNS = [
 ];
 
 /* 7) 번역하지 않을 곳 — 원제목·원문 (글자를 직접 감싸는 요소 기준) */
-const EN_SKIP = '#langBtn, #menuBtn, .yi .tx b, .tt, .tt a, .psrc, .og, .qi, .ab ol li, .gx b, #mt, .nick i';
+const EN_SKIP = '#langBtn, #menuBtn, .yi .tx b, .tt, .crp span, .tt a, .psrc, .og, .qi, .ab ol li, .gx b, #mt, .nick i';
 const enSkip = el => el.matches(EN_SKIP) || (el.closest('details.arsum') && !el.closest('summary') && !el.matches('.asrc'));
 
 /* ---------- 번역 엔진 (보통은 고칠 필요 없음) ---------- */

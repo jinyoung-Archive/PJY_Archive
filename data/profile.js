@@ -3,11 +3,11 @@
 
 const pfps = [
   ["버블","2026. 10. 17 ~",TW("HU029RAWAAA-3vW"),"연습실 바닥에 누운 사진 · ‘체력 바닥녕’",[["팬 기록","https://x.com/everlovejy/status/2111404231202669045"],["더쿠 기록","https://theqoo.net/jinyoung/4378545014"]]],
-  ["버블","2026. 10. 3 ~ 10. 17","shot:"+TW("HTtdFUQW0AA3xy0"),"흑백 사진 · ‘본방사수’ 메시지와 함께, 1년여 만에 변경",[["팬 기록","https://x.com/everlovejy/status/2106379601094070626"],["더쿠 기록","https://theqoo.net/jinyoung/4364320426"]]],
-  ["버블","2025. 5. 21 ~ 2026. 10. 3","shot:"+TW("Grb_lLyXgAAIl0I"),"초록 줄무늬 셔츠 · 쪼그려 앉은 사진",[["팬 기록","https://x.com/everlovejy/status/1925006909288964192"]]],
+  ["버블","2026. 10. 3 ~ 10. 17","images/pf/bubble-20261003.jpg","흑백 사진 · ‘본방사수’ 메시지와 함께, 1년여 만에 변경",[["원본 캡처",TW("HTtdFUQW0AA3xy0")],["팬 기록","https://x.com/everlovejy/status/2106379601094070626"],["더쿠 기록","https://theqoo.net/jinyoung/4364320426"]]],
+  ["버블","2025. 5. 21 ~ 2026. 10. 3","images/pf/bubble-20250521.jpg","초록 줄무늬 셔츠 · 쪼그려 앉은 사진",[["원본 캡처",TW("Grb_lLyXgAAIl0I")],["팬 기록","https://x.com/everlovejy/status/1925006909288964192"]]],
   ["버블","2024. 11. 20 ~ 2025. 5. 21",TW("GczwWF5WQAAzAV4"),"후드를 눌러쓴 셀카",[["팬 기록","https://x.com/everlovejy/status/1859125016182362600"]]],
-  ["버블","2022. 9. 28 ~","shot:"+TW("FdvpXwbaAAARq1W"),"초록 체크 셔츠 · 팬 요청으로 이름 ‘녕긔’와 함께 변경",[["팬 기록","https://x.com/hi_Nyoung/status/1575109093555310593"]]],
-  ["버블","2022. 9. 15 ~ 9. 28","shot:"+TW("FdtGyeqaMAI6i_Q"),"오픈 당시 · 베이지 니트",[["팬 기록","https://x.com/hi_Nyoung/status/1575109093555310593"],["버블 오픈 보도자료","https://www.dear-u.co/bbs/board.php?bo_table=pr&wr_id=34"]]],
+  ["버블","2022. 9. 28 ~","images/pf/bubble-20220928.jpg","초록 체크 셔츠 · 팬 요청으로 이름 ‘녕긔’와 함께 변경",[["원본 캡처",TW("FdvpXwbaAAARq1W")],["팬 기록","https://x.com/hi_Nyoung/status/1575109093555310593"]]],
+  ["버블","2022. 9. 15 ~ 9. 28","images/pf/bubble-20220915.jpg","오픈 당시 · 베이지 니트",[["원본 캡처",TW("FdtGyeqaMAI6i_Q")],["팬 기록","https://x.com/hi_Nyoung/status/1575109093555310593"],["버블 오픈 보도자료","https://www.dear-u.co/bbs/board.php?bo_table=pr&wr_id=34"]]],
   ["인스타그램","2026. 3. 10 ~ 현재","#e1723a","주황색 단색",[["화면 기록","https://x.com/peachpage_net/status/2034947469390618726"]]],
   ["인스타그램","2025. 7. 1 확인",TW("Gt9461pbIAAAe4x"),"짙은 셔츠 · 나무 창틀 배경 (2025.6.21 #하이파이브 게시물 2번째 사진)",[["원본 게시물","https://www.instagram.com/p/DLKCEbZTKuE/"],["팬 재업로드","https://x.com/JINYOUNGTH_94/status/1936399329327243355"],["프사 확인","https://x.com/everlovejy/status/1940001462240584043"]],"center 20%"],
   ["인스타그램","2025. 1. 20 ~",TW("GhtJxI_XwAAMDum"),"노을 진 산 풍경",[["타래 기록","https://x.com/peachpage_net/status/1881170430314349054"],["팬 기록","https://x.com/everlovejy/status/1881178382521819280"]]],
@@ -19,7 +19,7 @@ const pfps = [
   ["인스타그램","2020. 6. 8 ~ 2021. 3. 30",TW("EZ-ZSAzUwAE2yhp"),"턱을 괸 화보 사진",[["타래 기록","https://x.com/peachpage_net/status/1269902164828106753"]],"center 25%"],
   ["X","2026. 3. 10 ~ 현재","https://pbs.twimg.com/profile_images/2031199954589601792/TUQGPuic_400x400.jpg","검정 단색 · 헤더는 주황",[["화면 기록","https://x.com/peachpage_net/status/2034947469390618726"]]],
   ["X","2025. 12. 8 변경","","사진 미확보 · 팬이 ‘새 프사’라고 답글 남긴 날",[["팬 기록","https://x.com/everlovejy/status/1997859805051113560"]]],
-  ["X","2022. 5. 27 ~","https://web.archive.org/web/20221119030346im_/https://pbs.twimg.com/profile_images/1530141281589948416/pG1716Cz_400x400.jpg","흑백 사진 · 새 계정 첫 프사 · 2024. 9 저장본까지 확인",[["인터넷 아카이브","https://web.archive.org/web/20221119013658/https://twitter.com/JINYOUNG"],["팬 기록","https://x.com/everlovejy/status/1530568443199733760"]]],
+  ["X","2022. 5. 27 ~","images/pf/x-20220527.jpg","흑백 사진 · 새 계정 첫 프사 · 2024. 9 저장본까지 확인",[["원본 사진","https://web.archive.org/web/20240805085538im_/https://pbs.twimg.com/profile_images/1530141281589948416/pG1716Cz.jpg"],["인터넷 아카이브","https://web.archive.org/web/20221119013658/https://twitter.com/JINYOUNG"],["팬 기록","https://x.com/everlovejy/status/1530568443199733760"]]],
   ["유튜브","2026. 9. 13 ~ 현재","https://yt3.googleusercontent.com/UUIP3H2WzoJaYzyzAszsqDP4wmvdSm4JZha4ZCKusdrmIdtGIWqqvlRXWht3yid-DUe0aYPUzg=s400-c-k-c0x00ffffff-no-rj","파란 배경 · 검정 하이넥 · CODE# 콘서트 공지 사진 (BH 인스타 2026.9.13 공개)",[["원본 게시물","https://www.instagram.com/p/DdQIIzgPVSP/"]]],
   ["유튜브","2026. 5 『Said & Done』 무렵","https://cdnimg.melon.co.kr/cm2/album/images/133/88/831/13388831_20260512184549_500.jpg","파란 커튼 · 검정 퍼 재킷 · 앨범 『Said & Done』 커버와 같은 사진",[["앨범 정보","https://www.melon.com/album/detail.htm?albumId=13388831"]]],
   ["유튜브","2025. 12. 2 개설 ~",TW("G7k7bS5aAAAWIc7"),"아가일 카디건 · 채널 개설 당시",[["팬 기록","https://x.com/peachpage_net/status/1997693262493319193"]]]
