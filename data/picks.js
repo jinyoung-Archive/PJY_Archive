@@ -1,7 +1,48 @@
 // 박진영 아카이브 데이터 — 취향 · 영화·드라마·음악·책
 // index.html 이 <script src="data/picks.js"> 로 불러옵니다. 형식이 틀리면 이 섹션이 안 보이니 수정 후 꼭 검사하기.
 
-// 영화 · 드라마: [제목, 원제(제목 아래 표시), 연도, 링크(선택), (비움), 말한 곳(열에 표시), 구분(없으면 영화)] / 책: [제목, 저자, 장르, 링크(선택), 진영 낭독 재생목록(선택), 출처(선택)] (저자 > 제목 가나다순으로 자동 정렬)
+// 언급한 곳에 붙는 링크: [출처 글자(정규식), 주소] · 제목에는 링크를 걸지 않음 (사용자 요청 2026.12.22)
+// 넷째 칸 '출처 링크'가 같은 유튜브 영상이면 그 주소(말한 시간 포함)를 씀 · 주소가 ''이면 넷째 칸 링크를 그대로 씀
+// ★ 새 인터뷰·영상에서 추천작을 넣을 때는 여기에 출처도 한 줄 추가하고, 화보 & 인터뷰 탭에도 그 기사가 있는지 확인
+const PSRC = [
+  [/책 읽어주는 남자 낭독 \([\d.]+\)/, ""],
+  [/〈더 시즌즈-성시경의 고막남친〉 라이브 \([\d.]+\)/, ""],
+  [/〈백은하의 주고받고〉 \(?2026\.11\)?/, "https://www.youtube.com/watch?v=E1DcNpBpwyI"],
+  [/데이즈드 2026\.12 〈올해의 진영〉/, "https://www.youtube.com/watch?v=lXu_fKJfiOk"],
+  [/BH 〈BHIND〉[^(]*\(2026\.10\)/, "https://www.youtube.com/watch?v=w94KfA_XDbo"],
+  [/〈리무진서비스〉 EP\.217[^(]*\(2026\.05\)/, "https://www.youtube.com/watch?v=kZ6et9sanKQ"],
+  [/아레나 옴므 플러스 2026\.03/, "https://www.arenakorea.com/news/articleView.html?idxno=71133"],
+  [/씨네플레이 2025\.05/, "https://www.cineplay.co.kr/ko-kr/articles/18788"],
+  [/〈정용화의 엘피룸〉 EP\.08 \(2025\.05\)/, "https://www.youtube.com/watch?v=YYI-fGoCGfI"],
+  [/〈맨 노블레스〉 2025\.04/, "https://www.mennoblesse.com/article/%EC%82%AC%EC%9C%A0%ED%95%98%EB%8A%94-%EC%A7%84%EC%98%81/"],
+  [/〈아레나 옴므 플러스〉(?: 인터뷰)? \(?2025\.03\)?/, "https://www.arenakorea.com/news/articleView.html?idxno=58104"],
+  [/〈읽는 사람〉\(민음사\) 인터뷰북/, "https://www.yes24.com/product/goods/118286898"],
+  [/스타투데이 2022\.12/, "https://www.mk.co.kr/news/movies/10571780"],
+  [/〈마리끌레르〉 팩트체크 \(2022\.11\)/, "https://www.youtube.com/watch?v=K0CGqyP3DuY"],
+  [/〈아레나 옴므 플러스〉 2022\.08/, "https://www.arenakorea.com/news/articleView.html?idxno=51494"],
+  [/〈씨네21〉(?: \[LIST\])? 2022\.08/, "https://cine21.com/news/view/?mag_id=100737"],
+  [/〈씨네21〉 #21아이덴티티 \(2022\.07\)/, "https://www.youtube.com/watch?v=fhduNH7Q4D4"],
+  [/〈씨네21〉 인터뷰 \(2022\.07\)/, "https://cine21.com/news/view/?mag_id=100633"],
+  [/〈노블레스〉 \(?2021\.10\)?/, "https://noblesse.com/%eb%8b%a4%ec%9e%ac%eb%8b%a4%eb%8a%a5%ed%95%9c-%ec%a7%84%ec%98%81/"],
+  [/BH 〈bH터뷰〉[^(\d]*\(?2021\.04\)?/, "https://www.youtube.com/watch?v=Qu3NAL_-dfE"],
+  [/〈W KOREA〉 2021\.03/, "https://www.wkorea.com/2021/03/28/%eb%81%9d%ec%9d%98-%ec%8b%9c%ec%9e%91-%ec%a7%84%ec%98%81/"],
+  [/인스타 라이브 기타 커버 \(2021\.03\.25\)/, "https://www.youtube.com/watch?v=0IMwrLxImmo"],
+  [/GOT7 MONOGRAPH 〈DYE〉 EP\.04 \(2020\.05\)/, "https://www.youtube.com/watch?v=FsfUDCK8TDQ"],
+  [/V LIVE 〈배우What수다〉 부산국제영화제 특집 \(2019\.10\)/, "https://www.youtube.com/watch?v=uD0c2WHqCpg"],
+  [/〈얼루어〉(?: FLASH! 인터뷰)? \(?2019\.02\)?/, "https://www.allurekorea.com/2019/02/21/flash/"],
+  [/〈한국일보〉 인터뷰 \(2018\.12\)/, "https://www.hankookilbo.com/news/article/201812031032390678"],
+  [/〈릿터〉 12호(?: 인터뷰 \(2018\)| ‘인생의 책’)/, "https://m.blog.naver.com/minumworld/221299613721"],
+  [/〈아레나 옴므 플러스〉 2017\.10/, "https://www.arenakorea.com/news/articleView.html?idxno=36238"],
+  [/〈하퍼스 바자〉(?: 인터뷰)? \(?2017\.09\)?/, "https://www.harpersbazaar.co.kr/article/38490"],
+  [/텐아시아 인터뷰 \(2017\.08\)/, "https://www.tenasia.co.kr/article/2017080322644"],
+  [/〈엘르〉 ‘독서왕 아이돌이 읽는 책’ \(2017\.05\)/, "https://www.elle.co.kr/article/18396"],
+  [/SBS 독서 캠페인 ‘책과 사람’ \(2017\.04\)/, "https://www.youtube.com/watch?v=jRpMK6cptl8"],
+  [/〈씨네21〉 〈눈발〉 인터뷰 2017\.03/, "https://cine21.com/news/view/?mag_id=86636"],
+  [/〈얼루어〉(?: 인터뷰)? \(2017\.01\)/, "https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/"],
+  [/V LIVE 눕방 라이브 \(2016\.11\.04\)/, "https://www.youtube.com/watch?v=cKlLCpv_lzU"],
+  [/〈GQ〉 인터뷰 \(2016\.04\)/, "https://www.gqkorea.co.kr/2016/04/25/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a3%bc%eb%8b%88%ec%96%b4/"]
+];
+// 영화 · 드라마: [제목, 원제(제목 아래 표시), 연도, 출처 링크(선택), (비움), 언급한 곳(열에 표시), 구분(없으면 영화)] / 책: [제목, 저자, 장르, 출처 링크(선택), 진영 낭독 재생목록(선택), 출처(선택)] (저자 > 제목 가나다순으로 자동 정렬)
 // ★ 인터뷰·기사·영상에 진영이 추천한 책·영화가 나오면 여기에도 추가 (이미 있으면 마지막 칸 출처에 " · 〈매체〉 YYYY.MM — 요약"만 덧붙임)
 const picks = {
   "영화 · 드라마":[

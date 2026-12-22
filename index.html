@@ -196,6 +196,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ptbl .psrc{display:block;margin-top:3px;font-size:.74em;font-weight:400;color:var(--deep);opacity:.65}
 .ptbl .aud .yti,.ptbl .tt a .yti{width:15px;height:11px;margin-right:5px}
 .ptbl .aud{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--bg2);color:var(--deep);font-size:.78em;text-decoration:none;white-space:nowrap}
+.etc .arts{margin-top:12px}
+.ar .btns{flex-direction:column;align-items:flex-start;flex-wrap:nowrap}
 .etc li .btns{margin:5px 0 3px}
 .etc li .mini{font-size:11.5px;padding:3px 8px;color:var(--ink)}
 .etc li .mini:hover{color:var(--deep);text-decoration:none}
@@ -264,6 +266,9 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ptbl .tt a{color:inherit;text-decoration:none}
 .ptbl .og{color:var(--sub)}
 .ptbl .og.msrc{font-size:.86em;line-height:1.55}
+.ptbl .msrc a,.ptbl .msrc .crp{color:var(--deep);text-decoration:none}
+.ptbl .msrc a:hover,.ptbl .msrc .crp:hover{text-decoration:underline}
+.ptbl .msrc .crp .yti{margin-right:4px}
 .ptbl .porig{display:block;margin-top:3px;font-size:.78em;font-weight:500;color:#b98c9b;letter-spacing:.01em}
 .ptbl th.s{cursor:pointer;user-select:none;white-space:nowrap}
 .ptbl th.s:hover{color:var(--ink)}
@@ -613,6 +618,7 @@ const YTI='<svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#
 // EV(유튜브 영상 id, 작품명, 버튼 이름) → 팝업 재생 버튼 · EL(주소, 버튼 이름) → 새 창 버튼 (유튜브·인스타 로고는 자동)
 const EV = (id,t,l) => `<button class="mini" onclick="openM('${id}','${t} · ${l}')">${YTI}${l}</button>`;
 const EL = (u,l) => `<a class="mini" href="${u}" target="_blank" rel="noopener">${LI(u)}${l} ↗</a>`;
+const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
@@ -788,7 +794,7 @@ function renderF(){
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(b[0])}${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:`<button class="mini" onclick="event.stopPropagation();${b[2]?`window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')`:`openM('${b[0]}','${f[2]} · ${b[1]}')`}">${YTI}${b[1]}${b[2]?' ↗':''}</button>`).join('')}</div>`:'')).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
-  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.search(/<(a|button) /), txt=(i<0?e:e.slice(0,i)).replace(/[\s·]+$/,''), lk=i<0?'':e.slice(i).replace(/(<\/(?:a|button)>)[\s·]+(?=<)/g,'$1');return `<li>${[txt,OTT(t)].filter(Boolean).join(' · ')}${lk?`<div class="btns">${lk}</div>`:''}</li>`}).join('')}</ul>`;
+  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}${Array.isArray(etc[ftab][0])?`<div class="arts">${etc[ftab].map(([y,t,r,im,pos,lk])=>`<div class="ar wth"><span class="arth"><i>${t}</i>${im?`<img src="${im.length===11?`https://i.ytimg.com/vi/${im}/mqdefault.jpg`:im}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:${pos||'50%'} 50%" onerror="this.remove()">`:''}</span><span class="dt">${y}</span><div class="tx">${t}<small>${[r,OTT(t)].filter(Boolean).join(' · ')}</small>${lk?`<div class="btns">${lk}</div>`:''}</div></div>`).join('')}</div>`:`<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.search(/<(a|button) /), txt=(i<0?e:e.slice(0,i)).replace(/[\s·]+$/,''), lk=i<0?'':e.slice(i).replace(/(<\/(?:a|button)>)[\s·]+(?=<)/g,'$1');return `<li>${[txt,OTT(t)].filter(Boolean).join(' · ')}${lk?`<div class="btns">${lk}</div>`:''}</li>`}).join('')}</ul>`}`;
 }
 renderF();
 renderG();
@@ -938,8 +944,8 @@ function renderPf(){
   // 버블도 표시 (예전엔 유료 구독 공간이라 가려 뒀음)
   $("#pfwrap").innerHTML = ["인스타그램","X","유튜브","버블"].map(k=>{
     const l = pfps.filter(p=>p[0]===k);
-    // 설명·출처·안내 문구는 데이터로만 보관하고 화면에는 날짜만 표시
-    return `<div class="pfg"><h3 class="sub">${k==="X"?"X(엑스)":k}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b></figcaption></figure>`).join("")}</div></div>`;
+    // 설명·출처·안내 문구는 데이터로만 보관하고 화면에는 날짜만 표시 (일곱째 칸에 적은 메모만 날짜 아래에 보임)
+    return `<div class="pfg"><h3 class="sub">${k==="X"?"X(엑스)":k}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b>${p[6]?`<span>${p[6]}</span>`:""}</figcaption></figure>`).join("")}</div></div>`;
   }).join("");
 }
 renderPf();
@@ -964,14 +970,24 @@ function psortBy(k){
   else psort[ptab] = {k, d:(k==='s'||k==='y') ? -1 : 1};
   renderP();
 }
-// 제목 링크: 유튜브 영상은 말한 시간부터 팝업 재생, 그 밖의 주소는 새 창(↗)
-const plink = x => { if(!x[3]) return x[0];
-  const y = x[3].match(/youtube\.com\/watch\?v=([\w-]{11})(?:&t=(\d+)s)?/);
-  return y ? `<button class="crp" onclick="openM('${y[1]}',this.textContent,'',${y[2]||0})">${YTI}<span>${x[0]}</span></button>`
-    : `<a href="${x[3]}" target="_blank" rel="noopener">${LI(x[3])}${x[0]} ↗</a>`; };
+// 언급한 곳 링크(PSRC): 유튜브 영상은 말한 시간부터 팝업 재생, 그 밖의 주소는 새 창(↗) · 제목에는 링크를 걸지 않음
+const YTID = u => (u.match(/youtube\.com\/watch\?v=([\w-]{11})(?:&t=(\d+)s)?/)||[]);
+function psrc(x){
+  if(!x[5]) return '–';
+  const out = [], [mine] = YTID(x[3]||'').slice(1);
+  const t = PSRC.reduce((s,[re,u])=>s.replace(re, m=>{
+    if (!u || (mine && YTID(u)[1]===mine)) u = x[3];
+    if (!u) return m;
+    const [,id,sec] = YTID(u);
+    out.push(id ? `<button class="crp" onclick="openM('${id}',this.textContent,'',${sec||0})">${YTI}<span>${m}</span></button>`
+      : `<a href="${u}" target="_blank" rel="noopener">${m} ↗</a>`);
+    return `\u0001${out.length-1}\u0001`;
+  }), x[5]);
+  return t.replace(/\u0001(\d+)\u0001/g, (m,i)=>out[i]);
+}
 function pcell(x,k,MV){
-  if (k==='t') return `<td class="tt">${plink(x)}${x[4]?` <a class="aud" href="https://www.youtube.com/playlist?list=${x[4]}" target="_blank" rel="noopener">${YTI}진영 낭독 ↗</a>`:''}${MV&&x[1]?`<span class="porig">${x[1]}</span>`:''}</td>`;
-  if (k==='s') return `<td class="og msrc">${x[5]||'–'}</td>`;
+  if (k==='t') return `<td class="tt">${x[0]}${x[4]?` <a class="aud" href="https://www.youtube.com/playlist?list=${x[4]}" target="_blank" rel="noopener">${YTI}진영 낭독 ↗</a>`:''}${MV&&x[1]?`<span class="porig">${x[1]}</span>`:''}</td>`;
+  if (k==='s') return `<td class="og msrc">${psrc(x)}</td>`;
   if (k==='a') return `<td class="og">${x[1]||'–'}</td>`;
   if (k==='y') return `<td class="yr">${x[2]||'–'}</td>`;
   if (k==='n') return `<td class="gb">${x[2]||'–'}</td>`;
@@ -1202,7 +1218,7 @@ const EN_PATTERNS = [
 ];
 
 /* 7) 번역하지 않을 곳 — 원제목·원문 (글자를 직접 감싸는 요소 기준) */
-const EN_SKIP = '#langBtn, #menuBtn, .yi .tx b, .tt, .crp span, .tt a, .psrc, .og, .qi, .ab ol li, .gx b, #mt, .nick i';
+const EN_SKIP = '#langBtn, #menuBtn, .yi .tx b, .tt, .crp span, .tt a, .psrc, .og, .msrc a, .qi, .ab ol li, .gx b, #mt, .nick i';
 const enSkip = el => el.matches(EN_SKIP) || (el.closest('details.arsum') && !el.closest('summary') && !el.matches('.asrc'));
 
 /* ---------- 번역 엔진 (보통은 고칠 필요 없음) ---------- */
