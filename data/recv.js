@@ -102,11 +102,12 @@ const recv = {
     [14785, "2016.10.04", "V PICK!", "[GOT7] 책읽어주는남자 진영이 (JinYoung reading books)", "V PICK!", "3:07"]
   ],
   "추천 팬계정":[
-    ["takeabowjinyoung", "TAKEABOW Jinyoung"],
-    ["hellonyoungyo", "hello녕요"],
-    ["to_nyoung", "To_Nyoung"],
-    ["bestintheworld922", "BEST IN THE WORLD"],
-    ["진영웹진", "진영웹진"],
-    ["spinoff0922", "spin off"]
+    // 채널 개설일 순서 (새 채널도 개설일에 맞춰 넣기)
+    ["takeabowjinyoung", "TAKEABOW Jinyoung"],   // 2014. 3. 23
+    ["bestintheworld922", "BEST IN THE WORLD"],   // 2015. 5. 12
+    ["spinoff0922", "spin off"],   // 2016. 4. 12
+    ["진영웹진", "진영웹진"],   // 2016. 7. 5
+    ["to_nyoung", "To_Nyoung"],   // 2018. 2. 4
+    ["hellonyoungyo", "hello녕요"]   // 2020. 2. 10
   ]
 };

@@ -335,6 +335,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .arsum .asrc{margin-top:6px;font-size:11.5px;color:var(--sub)}
 .ai .c .arsum{margin-top:10px;padding:8px 0 0;color:var(--ink)}
 .pfg{margin-bottom:28px}
+.pfg h3.sub{flex-wrap:wrap}
+.pfo{font-size:13px;font-weight:500;color:var(--sub)}
 .pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px 16px;align-items:start}
 .pfc{margin:0;text-align:center}
 .pfi{width:120px;height:120px;border-radius:50%;object-fit:cover;border:5px solid #fff;background:var(--line);display:block;margin:0 auto 8px;box-sizing:border-box}
@@ -462,8 +464,8 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <a class="m" href="#interview">화보 & 인터뷰</a>
   <a class="m" href="#bh">공식 채널</a>
   <a class="m" href="#awards">수상</a>
-  <a class="m" href="#picks">취향</a>
   <a class="m" href="#recv">추천 영상</a>
+  <a class="m" href="#picks">취향</a>
   <a class="m" href="#pfps">프사</a></div>
   <button id="menuBtn" onclick="event.stopPropagation();document.querySelector('nav').classList.toggle('open')" aria-label="메뉴 / Menu">☰</button>
   <button id="langBtn" onclick="setLang(LANG==='en'?'ko':'en')" aria-label="English">EN</button>
@@ -481,7 +483,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
     <span class="chip"><b>공식 캐릭터</b><span class="nick"><span><i>녕터리 · 녕복이</i></span></span></span>
     <span class="chip"><b>시그니처 표정</b><span class="nick"><span><i>ㅍㅅㅍ</i></span></span></span>
     <span class="chip"><b>MBTI</b><span class="nick"><span><i>ISFJ</i><small>(잠시 ENFJ였던 적 있음)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크','',168)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
-    <span class="chip"><b>팬 호칭</b><span class="nick"><span><i>아가새</i><small>(아이갓세븐),</small> <i>녕수니</i><small>(BH 유튜브에서 녕순이라고도 자주 부름)</small></span></span></span>
+    <span class="chip"><b>팬 호칭</b><span class="nick"><span><i>아가새</i><small>(아이갓세븐),</small> <i>녕수니, 녕순이</i><small>(진영이는 꿋꿋이 녕순이라고 부름)</small></span></span></span>
     <span class="chip"><b>연기 데뷔</b>2012. 1. 30 〈드림하이 2〉</span>
     <span class="chip"><b>가수 데뷔</b><span>2012. 5. 20 JJ Project 〈Bounce〉<br>2014. 1. 16 GOT7 〈Girls Girls Girls〉</span></span>
     <span class="chip"><b>소속사</b><span>JYP엔터테인먼트 (2009 ~ 2021. 1. 19)<br>BH엔터테인먼트 (2021. 1. 28 ~)</span></span>
@@ -577,21 +579,21 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="aw" id="aw"></div>
 </section>
 
-<section id="picks">
-  <div class="sh"><span class="no">07</span><h2>취향</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤어요.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했어요.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영할게요. 함께 만들어가면 좋을 것 같아요.</p></div>
-  <div class="tabs" id="ptabs"></div>
-  <div class="ptwrap" id="picklist"></div>
-  <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
-</section>
-
 <!-- RECOMMENDED VIDEOS -->
 <section id="recv">
-  <div class="sh"><span class="no">08</span><h2>추천 영상</h2><p>팬분들이 운영하는 팬 채널과, GOT7 시절 진영이 나온 콘텐츠, 다른 채널의 V LIVE 방송을 모았어요.</p></div>
+  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>팬분들이 운영하는 팬 채널과, GOT7 시절 진영이 나온 콘텐츠, 다른 채널의 V LIVE 방송을 모았어요.</p></div>
   <div class="tabs" id="rtabs"></div>
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
   <div class="grid" id="rgrid"></div>
   <div class="morebar"><button class="more" id="rmore" onclick="rlim+=12;renderR()">더보기</button><button class="more" id="rless" onclick="rlim=12;renderR();$('#rtabs').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
+</section>
+
+<section id="picks">
+  <div class="sh"><span class="no">08</span><h2>취향</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤어요.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했어요.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었어요. 진심으로 감사드려요.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영할게요. 함께 만들어가면 좋을 것 같아요.</p></div>
+  <div class="tabs" id="ptabs"></div>
+  <div class="ptwrap" id="picklist"></div>
+  <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
 
 <!-- PROFILE PICS -->
@@ -945,7 +947,7 @@ function renderPf(){
   $("#pfwrap").innerHTML = ["인스타그램","X","유튜브","버블"].map(k=>{
     const l = pfps.filter(p=>p[0]===k);
     // 설명·출처·안내 문구는 데이터로만 보관하고 화면에는 날짜만 표시 (일곱째 칸에 적은 메모만 날짜 아래에 보임)
-    return `<div class="pfg"><h3 class="sub">${k==="X"?"X(엑스)":k}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b>${p[6]?`<span>${p[6]}</span>`:""}</figcaption></figure>`).join("")}</div></div>`;
+    return `<div class="pfg"><h3 class="sub">${k==="X"?"X(엑스)":k}${PFOPEN[k]?`<span class="pfo">${PFOPEN[k]}</span>`:""}</h3><div class="pfgrid">${l.map(p=>`<figure class="pfc">${pfImg(p)}<figcaption><b>${p[1]}</b>${p[6]?`<span>${p[6]}</span>`:""}</figcaption></figure>`).join("")}</div></div>`;
   }).join("");
 }
 renderPf();
@@ -974,9 +976,9 @@ function psortBy(k){
 const YTID = u => (u.match(/youtube\.com\/watch\?v=([\w-]{11})(?:&t=(\d+)s)?/)||[]);
 function psrc(x){
   if(!x[5]) return '–';
-  const out = [], [mine] = YTID(x[3]||'').slice(1);
+  const out = [], own = (x[3]||'').split(' ');
   const t = PSRC.reduce((s,[re,u])=>s.replace(re, m=>{
-    if (!u || (mine && YTID(u)[1]===mine)) u = x[3];
+    u = (u && (own.find(v=>YTID(v)[1] && YTID(v)[1]===YTID(u)[1]) || u)) || own[0];
     if (!u) return m;
     const [,id,sec] = YTID(u);
     out.push(id ? `<button class="crp" onclick="openM('${id}',this.textContent,'',${sec||0})">${YTI}<span>${m}</span></button>`
@@ -1082,7 +1084,7 @@ const SUBNAV = {
   awards: ['전체','수상','후보'],
   picks: Object.keys(picks),
   recv: Object.keys(recv),
-  pfps: [...document.querySelectorAll('#pfps h3.sub')].map(h=>h.textContent)
+  pfps: [...document.querySelectorAll('#pfps h3.sub')].map(h=>h.firstChild.textContent)
 };
 function goSub(s, i){
   const k = SUBNAV[s][i], go = el => el && el.scrollIntoView({behavior:'smooth'});
@@ -1203,7 +1205,8 @@ const EN_PATTERNS = [
   [/^제(\d+)호$/, 'No. $1'],
   [/^(.+?) ?~ 현재$/, '$1 ~ present'],
   [/^(.+) 확인$/, 'seen $1'],
-  [/^(.+) 개설 ~$/, '$1 channel launch ~'],
+  [/^(.+) 무렵 개설$/, 'opened around $1'],
+  [/^([\d. ]+) 개설$/, 'opened $1'],
   [/^(.+) 변경$/, '$1 changed'],
   [/^(.+) 역$/, (m,a) => { const n = enName(a); return n ? `as ${n}` : null; }],
   [/^(.+) \((특별출연|목소리|주연|데뷔작)\)$/, (m,a,b) => { const n = enName(a); return n ? `as ${n} (${{특별출연:'cameo',목소리:'voice',주연:'lead',데뷔작:'debut'}[b]})` : null; }],

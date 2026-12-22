@@ -62,7 +62,7 @@ const EN_UI = {
   "경상남도 진해시 용원동 (현 창원시)":"Yongwon-dong, Jinhae, South Gyeongsang (now Changwon)",
   "2012. 1. 30 〈드림하이 2〉":"2012. 1. 30 〈Dream High 2〉", "JYP엔터테인먼트 (2009 ~ 2021. 1. 19)":"JYP Entertainment (2009 ~ 2021. 1. 19)", "BH엔터테인먼트 (2021. 1. 28 ~)":"BH Entertainment (2021. 1. 28 ~)",
   "2023. 5. 8 입대 ~ 2024. 11. 7 육군 만기 전역":"Enlisted 2023. 5. 8 ~ discharged from the Army 2024. 11. 7",
-  "시그니처 표정":"Signature face", "팬 호칭":"Fan names", "(아이갓세븐),":"(iGOT7),", "(BH 유튜브에서 녕순이라고도 자주 부름)":"(also often called 녕순이 on BH's YouTube)", "(잠시 ENFJ였던 적 있음)":"(was briefly ENFJ)", "(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)":"(A nickname he likes for being the ONLY 1 rather than NO.1)",
+  "시그니처 표정":"Signature face", "팬 호칭":"Fan names", "(아이갓세븐),":"(iGOT7),", "(진영이는 꿋꿋이 녕순이라고 부름)":"(Jinyoung firmly sticks to 녕순이)", "(잠시 ENFJ였던 적 있음)":"(was briefly ENFJ)", "(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)":"(A nickname he likes for being the ONLY 1 rather than NO.1)",
   "개인 채널":"Personal", "BH엔터 공식":"BH Official", "BH엔터테인먼트":"BH Entertainment",
   "BH 인스타그램":"BH Instagram", "BH 유튜브":"BH YouTube", "BH 네이버 블로그":"BH Naver Blog", "사진":"Photo",
   // 음악
