@@ -107,7 +107,7 @@ const lives = {
     ["RWH_gbXN3iw","2026.10.30 · KBS2","열일곱 (with 원필)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
     ["Z8BJr3MEqXQ","2026.05.28","외사랑 (with 최유리) 선공개","들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
     ["vhIczTpSM9E","2026.05.26","열일곱 (with 원필) 선공개 라이브","뮤직레시피","1theK Live"],
-    ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","전체 연속재생","pl"],["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
+    ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","","pl"],["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
     ["Zv7DIcQPJEI","2023.01.20","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"]
   ],
   "커버":[
