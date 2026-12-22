@@ -161,6 +161,9 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 /* 카드 안 회차 목록 (추천 영상 · GOT7 콘텐츠) — 누르면 그 회차만 팝업 재생 */
 .eplist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12.5px;line-height:1.5}
 .eplist.col{flex-direction:column;gap:3px}
+.epfold{margin-top:10px}
+.epfold summary{cursor:pointer;font-weight:700;color:var(--deep);font-size:12.5px}
+.epfold .eplist{margin-top:8px}
 .eplist a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 .mini{font:600 12px "Pretendard Variable";border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
 .vc.ivopen{grid-column:1/-1;cursor:default}
@@ -1005,7 +1008,7 @@ function renderR(){
         (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='yt'
           ? `<button class="mini" onclick="event.stopPropagation();window.open('https://www.youtube.com/playlist?list=${b[0]}','_blank','noopener')">${b[1]} ↗</button>`
           : `<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${v[2]} · ${b[1]}'${b[2]?",'"+b[2]+"'":''})">${b[2]?YTI:''}${b[1]}</button>`).join('')}</div>`:'')
-        + (v[6]?`<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${v[2]} · ${e[1]}')">${e[1]}</a>`).join('')}</div>`:''))).join('');
+        + (v[6]?`${v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${v[2]} · ${e[1]}')">${e[1]}</a>`).join('')}</div>${v[6].length>5?'</details>':''}`:''))).join('');
 }
 renderR();
 
@@ -1143,6 +1146,7 @@ const EN_PATTERNS = [
   [/^(.+?) (\d+)$/, (m,a,n) => { const e = enLook(a); return e ? `${e} ${n}` : null; }],      // 탭 개수: "비하인드 8"
   [/^더보기 \((\d+) \/ (\d+)\)$/, 'More ($1 / $2)'],
   [/^(작사|작곡) (\d+)곡$/, (m,a,n) => `${a==='작사'?'Lyrics':'Music'} ${n} songs`],
+  [/^영상 목록 (\d+)편$/, 'Video list ($1)'],
   [/^최종업뎃 (.+)$/, 'Last updated $1'],
   [/^\(만 (\d+)세\)$/, '(age $1)'],
   [/^(\d{4}\.\d\d\.\d\d) 개봉$/, 'Released $1'],
