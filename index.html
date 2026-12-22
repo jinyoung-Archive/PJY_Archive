@@ -71,11 +71,13 @@ nav a.m:hover,nav a.m.on{color:var(--deep)}
 .pfp{width:240px;margin:0}
 .pfp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:56% 30%;border-radius:22px;border:6px solid #fff;box-sizing:border-box}
 .pfp figcaption{font-size:11px;color:var(--sub);text-align:center;margin-top:6px}
-.chip{display:flex}
-.chip b{display:inline-block;flex:none;width:78px;color:var(--deep);font-weight:600}
+.chip{display:flex;word-break:keep-all}
+.chip b{display:inline-block;flex:none;width:94px;color:var(--deep);font-weight:600}
 .nick{display:flex;flex-direction:column;gap:3px}
 .nick i{font-style:normal;font-weight:700;color:var(--ink);margin-right:7px}
 .nick small{color:var(--sub);font-size:.92em}
+.nick .mini{padding:2px 7px;margin-left:2px;line-height:1.4}
+.nick .mini .yti{margin-right:0}
 .links{display:flex;flex-direction:column;gap:10px}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .lrow .llb{width:96px;flex:none;font-size:12.5px;font-weight:600}
@@ -384,7 +386,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
   .hero .wrap>.links{margin-top:24px}
   .pfp{position:static;width:60%;max-width:240px;margin:0 auto 22px}
   .pfp img{aspect-ratio:4/5;border-radius:16px}
-  .chip b{width:70px}
+  .chip b{width:80px}
   .lbtn{padding:10px 14px;font-size:13px}
   section{padding:52px 0 12px}
   .sh{margin-bottom:20px;gap:10px}
@@ -457,11 +459,14 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="chips">
     <span class="chip"><b>생일</b><span>1994. 9. 22 <span id="age"></span></span></span>
     <span class="chip"><b>출생</b>경상남도 진해시 용원동 (현 창원시)</span>
-    <span class="chip"><b>별명</b><span class="nick"><span><i>녕긔, 녕긔탱긔</i><small>(세상에 하나뿐인 것 같다며 본인이 가장 좋아하는 별명)</small></span></span></span>
+    <span class="chip"><b>별명</b><span class="nick"><span><i>녕긔, 녕긔탱긔</i><small>(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크')"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
     <span class="chip"><b>공식 캐릭터</b><span class="nick"><span><i>녕터리 · 녕복이</i></span></span></span>
+    <span class="chip"><b>시그니처 표정</b><span class="nick"><span><i>ㅍㅅㅍ</i></span></span></span>
+    <span class="chip"><b>MBTI</b><span class="nick"><span><i>ISFJ</i><small>(잠시 ENFJ였던 적 있음)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크')"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
+    <span class="chip"><b>팬 호칭</b><span class="nick"><span><i>아가새</i><small>(아이갓세븐),</small> <i>녕수니</i><small>(BH 유튜브에서 녕순이라고도 자주 부름)</small></span></span></span>
     <span class="chip"><b>연기 데뷔</b>2012. 1. 30 〈드림하이 2〉</span>
     <span class="chip"><b>가수 데뷔</b><span>2012. 5. 20 JJ Project 〈Bounce〉<br>2014. 1. 16 GOT7 〈Girls Girls Girls〉</span></span>
-    <span class="chip"><b>소속사</b>BH엔터테인먼트 (2021. 1. 28~)</span>
+    <span class="chip"><b>소속사</b><span>JYP엔터테인먼트 (2009 ~ 2021. 1. 19)<br>BH엔터테인먼트 (2021. 1. 28 ~)</span></span>
     <span class="chip"><b>군 복무</b>2023. 5. 8 입대 ~ 2024. 11. 7 육군 만기 전역</span>
   </div>
   <div class="links">
@@ -497,7 +502,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="albums" id="albums"></div>
   <div id="galb-wrap" style="display:none"><div class="ycats" id="gcats"></div><div class="galb" id="galb"></div></div>
   <div id="cred-wrap" style="display:none"><p class="crsum" id="crsum"></p><div class="ycats" id="crcats"></div><div id="crlist"></div></div>
-  <h3 class="sub">라이브 & 퍼포먼스</h3>
+  <h3 class="sub">보컬 & 댄스</h3>
   <div class="tabs" id="ltabs"></div>
   <div class="grid" id="lives"></div>
 </section>
@@ -711,7 +716,7 @@ $('#albums').innerHTML = albums.map(a=>`
 
 const YTM='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FF0000"/><circle cx="12" cy="12" r="6.2" fill="none" stroke="#fff" stroke-width="1.3"/><path fill="#fff" d="M10.2 9.3v5.4l4.6-2.7z"/></svg>';
 let ltab="라이브", gm='박진영 솔로', gcat='전체';
-// 라이브 & 퍼포먼스는 솔로/GOT7 전환과 상관없이 탭을 전부 보여줌 (사용자 요청 2026.12.11) — 전환 버튼은 앨범 & 싱글만 바꿈
+// 보컬 & 댄스는 솔로/GOT7 전환과 상관없이 탭을 전부 보여줌 (사용자 요청 2026.12.11) — 전환 버튼은 앨범 & 싱글만 바꿈
 function renderG(){
   const W = gm==='작사 · 작곡', G = gm==='GOT7 · JJ Project';
   $('#gmode').innerHTML = ['박진영 솔로','GOT7 · JJ Project','작사 · 작곡'].map(k=>`<button class="tab ${k===gm?'on':''}" onclick="gm='${k}';gcat='전체';renderG()">${k}</button>`).join('');
