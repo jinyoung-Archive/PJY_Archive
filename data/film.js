@@ -24,8 +24,10 @@ const film = {
   ],
   "영화":[
     ["J2S2yDLfkr0","2025.05.30 개봉","하이파이브","영춘 역","디즈니+ 메인 예고편",[["oYCMSk3U6C4","리뷰 · 지무비"],["9uyE0SmTuDM","출연진 퀴즈 · 하이파이브 오락관"],["lcUkIcSRBIY","최다치-즈 EP.15 · 하이파이브 편"],["h_RlR37tfZI","제작보고회 풀영상"]]],
-    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"],["j0lDwaZMbE4","두시탈출 컬투쇼 · 보이는 라디오"],["9ppIHF8BQpU","트위터 블루룸 라이브 · 팬 업로드"],["kw5Oz-gVOqs","제작보고회 풀영상"],["PSeKhqg5QcE","언론시사회 기자간담회 풀영상"],["https://m.entertain.naver.com/home/article/445/0000499523","기사 · 2026.12.19","url"]]],
-    ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"]]]
+    ["X7LuJCYew6k","2022.12.07 개봉","크리스마스 캐럴","주일우 / 주월우 역 · 1인 2역 주연","메인 예고편",[["BB9RqlpLMCA","리뷰 · 출발! 비디오여행"],["hS84P4vVbTw","리뷰 · 출발! 비디오여행 (2026)"],["j0lDwaZMbE4","두시탈출 컬투쇼 · 보이는 라디오"],["9ppIHF8BQpU","트위터 블루룸 라이브 · 팬 업로드"],["kw5Oz-gVOqs","제작보고회 풀영상"],["PSeKhqg5QcE","언론시사회 기자간담회 풀영상"],["https://www.youtube.com/watch?v=bbIz0xiBEh4","GV · 2022.12.02 · 팬 업로드","url"],["https://m.entertain.naver.com/home/article/445/0000499523","기사 · 2026.12.19","url"]]],
+    ["b6RCtAC2ht4","2022.09.21 개봉","프린세스 아야","바리 왕자 역 · 목소리 출연","OST 뮤직비디오 · You Can Be Loved",[["PLEk1dZ1cak6c","모아보기","pl"],["7iBCzsuEVlc","메인 예고편"],["9MmCsSzBcQQ","스페셜 예고편"],["HPvRF1vGNRo","더빙 메이킹"],["MfwcBsCZyAU","폴꾸 (폴라로이드 꾸미기)"],["b1IN1GNTWc8","팬터뷰"],["6YAbBmUdWGU","최화정의 파워타임 · 보이는 라디오"],["9nEXGY2WYgU","박하선의 씨네타운 · 보이는 라디오"],["_W_PM-NoXws","트위터 블루룸 라이브 · 팬 업로드"],["4_ar8qTpdhQ","언론시사회 Q&A 풀영상"]]],
+    ["igxszthKCv4","2022.04.08 · Netflix 공개","야차","정대 역","넷플릭스 공식 예고편",[["XCuqw6x8HoM","박진영이 직접 리뷰 · N리뷰"],["pU54St1WNOI","배우 인터뷰 · 씨네21"]]],
+    ["6aZ51Qs50kw","2017.03.01 개봉","눈발","민식 역 · 주연","메인 예고편",[["jZO0YT_C1uc","리뷰 · 출발! 비디오여행"],["Gmxp6VwxsfA","언론시사회 · 티브이데일리"]]]
   ],
   "뮤직비디오":[
     ["r3MVdGLkJFw","2026.07.09 · 최유리","최유리 〈막사랑〉 MV","미니앨범 〈머무름, 둘〉 타이틀곡 · 출연","최유리 Choi Yu Ree 공식",[["r3MVdGLkJFw","MV"],["UK6U_XmI43I","티저"]]]
@@ -97,6 +99,7 @@ const film = {
     ["YFFEUFLoZ1U","2025.06.03 · MBC FM4U","정오의 희망곡 김신영입니다","‘하이파이브’ 이재인 · 안재홍 · 라미란 · 김희원과 함께 · 보이는 라디오 FULL","Mhz 므흐즈: MBC RADIO"],
     ["j0lDwaZMbE4","2022.12.05 · SBS 파워FM","두시탈출 컬투쇼","‘크리스마스 캐럴’ 허동원 · 김동휘와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
     ["9nEXGY2WYgU","2022.09.16 · SBS 파워FM","박하선의 씨네타운","‘프린세스 아야’ 백아연과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
+    ["6YAbBmUdWGU","2022.09.05 · SBS 파워FM","최화정의 파워타임","‘프린세스 아야’ 백아연과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
     ["GyagHpumm8o","2022.06.03 · SBS 파워FM","최화정의 파워타임","‘유미의 세포들 2’ 김고은과 함께 · 보이는 라디오 FULL","SBS Radio 에라오"],
     ["J3hp45bw7aQ","2022.04.21 · KBS CoolFM","STATION Z, JAY B의 R&B","JJ Project 10주년 · 보이는 라디오 FULL","KBS CoolFM",[["9XKffYfUz54","10년지기 티키타카 · 클립"]]],
     ["wEtyNNvt9-0","2022.04.07 · MBC FM4U","GOT7 영재의 친한친구","토크 하이라이트","Mhz 므흐즈: MBC RADIO",[["_kOVVrl0pMc","OFF AIR · 레전드 텐션"]]],
@@ -130,18 +133,17 @@ const film = {
 };
 
 const etc = {
-  "드라마":["2028 <span>해시의 신루</span> 이휘겸 (주연 · tvN 판타지 로맨스 사극 · 2028년 상반기 방영 목표) · <a href='https://www.wikitree.co.kr/articles/1183745' target='_blank' rel='noopener'>첫 사극 주연 기사 ↗</a>",`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,`2017 <span>마술학교</span> 이나라 (JTBC 웹드라마 · 주연) ${EV('MU1Gg4c1uko','마술학교','메이킹 · JTBC')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령","2015 <span>드림나이트</span> 주니어 (본인 역 · 웹드라마)",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
-  "영화":[`2022 <span>프린세스 아야</span> 바리 왕자 (목소리) ${EV('7iBCzsuEVlc','프린세스 아야','메인 예고편')} ${EV('_W_PM-NoXws','프린세스 아야','트위터 블루룸 라이브 (팬 업로드)')}`,`2017 <span>눈발</span> 민식 (주연) ${EV('6aZ51Qs50kw','눈발','메인 예고편')} ${EV('jZO0YT_C1uc','눈발','출발! 비디오여행')}`],
+  "드라마":[`2028 <span>해시의 신루</span> 이휘겸 (주연 · tvN 판타지 로맨스 사극 · 2028년 상반기 방영 목표) ${EL('https://www.wikitree.co.kr/articles/1183745','첫 사극 주연 기사')}`,`2024 <span>닭강정</span> 유태영 (특별출연) ${EV('XuHEvgEYvDA','닭강정','비하인드 스틸')}`,`2022 <span>재벌집 막내아들</span> 신경민 (특별출연) ${EV('_wNR_btSkcE','재벌집 막내아들','1회 클립')} ${EV('ae8FuIzChHs','재벌집 막내아들','송중기X박진영 케미 모음')}`,`2019 <span>날 녹여주오</span> 장우신 (특별출연) ${EV('vaCXBUwn07Y','날 녹여주오','EP.14 클립')}`,`2017 <span>마술학교</span> 이나라 (JTBC 웹드라마 · 주연) ${EV('MU1Gg4c1uko','마술학교','메이킹 · JTBC')} ${EV('6TKyw6Gj6x0','마술학교','키스신 클립')}`,"2016 <span>푸른 바다의 전설</span> 아역 허준재 / 김담령","2015 <span>드림나이트</span> 주니어 (본인 역 · 웹드라마)",`2013 <span>남자가 사랑할 때</span> 똘이 ${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`,`2012 <span>드림하이 2</span> 정의봉 (데뷔작) ${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}`],
   "광고 · 홍보":[
-    "2026 <span>아우디 코리아</span> 브랜드 홍보대사 · <a href='https://www.fnnews.com/news/202612100852590044' target='_blank' rel='noopener'>홍보대사 발탁 기사 ↗</a>",
-    "2026 <span>매일두유</span> · <a href='https://www.mt.co.kr/living/2026/12/01/2026120109293399302' target='_blank' rel='noopener'>모델 발탁 기사 ↗</a> · <a href='https://www.instagram.com/p/Dguh0tjz9hF/' target='_blank' rel='noopener'>광고 영상 (인스타그램) ↗</a>",
-    `2026 <span>템퍼 TEMPUR</span> · <a href='https://www.youtube.com/watch?v=uTY5tnLydKI' target='_blank' rel='noopener'>광고 영상 ↗</a> · <a href='https://blog.naver.com/bhent/224270794015' target='_blank' rel='noopener'>VOGUE X TEMPUR 비하인드 ↗</a>`,
-    "2026 <span>디오프러스</span> · <a href='https://www.youtube.com/watch?v=zPsW4UHFp_M' target='_blank' rel='noopener'>브랜드 영상 ↗</a> · <a href='https://blog.naver.com/bhent/224339240816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
-    "2026 <span>네이버페이</span> · <a href='https://www.youtube.com/shorts/d8Dq7tNTsTQ' target='_blank' rel='noopener'>마카오 광고 영상 ↗</a>",
-    "2025 <span>덴티스테</span> · <a href='https://www.youtube.com/playlist?list=PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4' target='_blank' rel='noopener'>광고 영상 모아보기 ↗</a> · <a href='https://blog.naver.com/bhent/224055508816' target='_blank' rel='noopener'>촬영 비하인드 ↗</a>",
+    `2026 <span>아우디 코리아</span> 브랜드 홍보대사 ${EL('https://www.fnnews.com/news/202612100852590044','홍보대사 발탁 기사')}`,
+    `2026 <span>매일두유</span> ${EL('https://www.mt.co.kr/living/2026/12/01/2026120109293399302','모델 발탁 기사')} ${EL('https://www.instagram.com/p/Dguh0tjz9hF/','광고 영상')}`,
+    `2026 <span>템퍼 TEMPUR</span> ${EV('uTY5tnLydKI','템퍼 TEMPUR','광고 영상')} ${EL('https://blog.naver.com/bhent/224270794015','VOGUE X TEMPUR 비하인드')}`,
+    `2026 <span>디오프러스</span> ${EV('zPsW4UHFp_M','디오프러스','브랜드 영상')} ${EL('https://blog.naver.com/bhent/224339240816','촬영 비하인드')}`,
+    `2026 <span>네이버페이</span> ${EV('d8Dq7tNTsTQ','네이버페이','마카오 광고 영상')}`,
+    `2025 <span>덴티스테</span> ${EL('https://www.youtube.com/playlist?list=PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4','광고 영상 모아보기')} ${EL('https://blog.naver.com/bhent/224055508816','촬영 비하인드')}`,
     "2025 <span>몰튼 브라운</span>",
-    "2022 <span>메디힐</span> · <a href='https://www.marieclairekorea.com/beauty/2022/09/mediheal_jinyoung/' target='_blank' rel='noopener'>마리끌레르 10월호 뷰티 화보 ↗</a>","2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
-    "2021 <span>노앙 NOHANT</span> 컨셉코리아 뉴욕 2022 S/S 패션 필름 · <a href='https://www.youtube.com/watch?v=-et5T6tjdqA' target='_blank' rel='noopener'>영상 ↗</a>","2021 <span>MMCA 현대차 시리즈 2021</span> 「미지에서 온 소식: 자유의 마을」 영상 작품 · <a href='https://www.youtube.com/watch?v=Ss1aqrT3pbo' target='_blank' rel='noopener'>전시 홍보영상 · MMCA ↗</a>",
+    `2022 <span>메디힐</span> ${EL('https://www.marieclairekorea.com/beauty/2022/09/mediheal_jinyoung/','마리끌레르 10월호 뷰티 화보')}`,"2022 <span>나르시소 로드리게즈</span>","2022 <span>클레이시티</span>",
+    `2021 <span>노앙 NOHANT</span> 컨셉코리아 뉴욕 2022 S/S 패션 필름 ${EV('-et5T6tjdqA','노앙 NOHANT','영상')}`,`2021 <span>MMCA 현대차 시리즈 2021</span> 「미지에서 온 소식: 자유의 마을」 영상 작품 ${EV('Ss1aqrT3pbo','MMCA 현대차 시리즈 2021','전시 홍보영상 · MMCA')}`,
     "2020 <span>톰 포드 뷰티</span>","2015 <span>SK텔레콤</span> Let's Be Strange"],
   "방송 예능":["2023 <span>75회 위문열차</span> MC","2023 <span>건군 75주년·한미동맹 70주년 기념음악회</span> MC (09.15)","2022 <span>잠적</span> 디스커버리 채널 코리아 · 박진영 편 2부작 (10.06 · 10.13)","2019 <span>KBS 가요대축제</span> MC","2017–2018 <span>SBS 인기가요</span> MC","2017 <span>섹션TV 연예통신</span> 바디톡 (04.23)","2016 <span>너의 목소리가 보여 3</span> 박진영 편 (06.30)","2015–2016 <span>엠카운트다운</span> MC","2015 <span>능력자들</span> (12.11)","2014 <span>밥상의 신</span> (01.31)"]
 };

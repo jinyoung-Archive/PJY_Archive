@@ -105,6 +105,7 @@ const recv = {
     ["hellonyoungyo", "hello녕요"],
     ["to_nyoung", "To_Nyoung"],
     ["bestintheworld922", "BEST IN THE WORLD"],
-    ["진영웹진", "진영웹진"]
+    ["진영웹진", "진영웹진"],
+    ["spinoff0922", "spin off"]
   ]
 };

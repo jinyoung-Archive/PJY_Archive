@@ -101,6 +101,7 @@ const credits = [
 // [영상ID, 연도, 제목, 설명, 출처]
 const lives = {
   "라이브":[
+    ["9oAcTfB8pZQ","2026.12.13 · 서울","외사랑 (with 최유리)","최유리 콘서트 2026 〈머무름〉 ENCORE · 게스트","최유리 Choi Yu Ree"],
     ["5RTyNmoflnw","2026.12.09 · tvN","외사랑","유 퀴즈 온 더 블럭 372회 · 풀버전","유 퀴즈 온 더 튜브"],
     ["zKBIspPTF3E","2026.10.30 · KBS2","EVERLOVE (Band VER.)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
     ["RWH_gbXN3iw","2026.10.30 · KBS2","열일곱 (with 원필)","더 시즌즈-성시경의 고막남친","KBS Kpop"],

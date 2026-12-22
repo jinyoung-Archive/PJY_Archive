@@ -142,32 +142,33 @@ const bhyt = [
   ["DuTxwh1cOMk", "2021.03.24", "VLOG·기타", "BH 경력직 신입 '진영' 첫 인사드립니다🙇🏻 ♂ 진영아 환영해🎉"]
 ];
 
+// BH 네이버 블로그 [글 번호, 날짜, 제목, 대표 사진 주소] · 사진 주소는 m.blog.naver.com/bhent/글번호 의 og:image · 없으면 빈자리로 나와요
 const bh = [
-  ["224498728344","2026.11.30","DAZED X Tiffany & Co. BHIND SHOOT"],
-  ["224490050602","2026.11.24","'CODE#' VCR BHIND SHOOT"],
-  ["224459436359","2026.11.01","ELLE BHIND SHOOT"],
-  ["224435592281","2026.10.11","〈100일의 거짓말〉 포스터 촬영 BHIND SHOOT"],
-  ["224345049835","2026.07.13","최유리 〈막사랑〉 M/V BHIND SHOOT"],
-  ["224339240816","2026.07.07","DEOPROCE BHIND SHOOT"],
-  ["224310559315","2026.06.09","WWD BHIND SHOOT"],
-  ["224293561217","2026.05.22","'EVERLOVE' MV 촬영 현장 BHIND SHOOT"],
-  ["224290385430","2026.05.19","'Said & Done' 자켓 촬영 현장 BHIND SHOOT"],
-  ["224270794015","2026.04.30","VOGUE X TEMPUR BHIND SHOOT"],
-  ["224212650840","2026.03.13","ARENA BHIND SHOOT"],
-  ["224206970967","2026.03.08","〈샤이닝〉 포스터 촬영 BHIND SHOOT"],
-  ["224127717972","2025.12.30","2026 시즌그리팅 BHIND SHOOT"],
-  ["224055508816","2025.10.27","덴티스테 BHIND SHOOT"],
-  ["223950078136","2025.07.28","[박보영/박진영] ELLE BHIND SHOOT"],
-  ["223752402065","2022.06.14","보고만 있어도 기부니가 좋아지는 [박진영]"],
-  ["223752401804","2022.05.03","사랑의 눈빛 명중률 100% [박진영]"],
-  ["223752401366","2021.12.24","우리집 굴뚝으로 들어온 행운 [진영]"],
-  ["223752401168","2021.10.24","우리 회사에 [진영] 대리님 있다."],
-  ["223752400985","2021.08.06","[진영]이랑 DIVE 하고 싶다."],
-  ["223752400884","2021.07.16","상사 잘 못 만나 고생 중인 [진영]"],
-  ["223752400944","2021.07.10","[진영] 배경화면 분마다 바꿀 준비되었는가온?"],
-  ["223752400744","2021.07.02","입덕문 가온이가 열고 탈덕문 [진영]이가 닫지."],
-  ["223752400551","2021.06.10","명불허전 유죄 인간 [진영]"],
-  ["223752400255","2021.03.30","새로운 진영에 들어선 배우 [진영]"]
+  ["224498728344","2026.11.30","DAZED X Tiffany & Co. BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjExMzBfMjIw/MDAxNzk2MDM1MzMyNjMw.g23YrXybbvj6nsfhzuYKZKvjOtKgSTS12lcMY4L3c7kg.6VeKa7uY_Gwl5WNFPAHEVfK52C1bNrovB01gitxtEBcg.JPEG/1.jpg?type=w2"],
+  ["224490050602","2026.11.24","'CODE#' VCR BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjExMjNfMTQz/MDAxNzk1Mzk5MzM5NTgx.NlN5o6MGGz-B0Yd0dHcK_M2WgjuEz5-0QRCNm5NXHZMg.krP2aFzFBcWiukqaPFr4_XSBhFQ26WAITPgsamIeMSYg.JPEG/1.jpg?type=w2"],
+  ["224459436359","2026.11.01","ELLE BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjEwMzBfMjMx/MDAxNzkzMzYwMjI5Njk3.gC18sBhABSKWn7xUIAl0acbDWIBlEYcRmoms2D9VVcUg.oWNcX6XhsDvYB2Gwk2smrT22gek8Pmn9BmSwJuEl2UMg.JPEG/1.jpg?type=w2"],
+  ["224435592281","2026.10.11","〈100일의 거짓말〉 포스터 촬영 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjEwMDhfOTAg/MDAxNzkxNDU4MTIwNzgy.CEnkHC-MXl9diyW7nfFQQTSBozu_UWbZFemYX22o1Owg.cnfIlXhLAfoCQqMNvbrcNxrPNxp3gY3OIcmjUhUnbukg.JPEG/1.jpg?type=w2"],
+  ["224345049835","2026.07.13","최유리 〈막사랑〉 M/V BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjA3MTBfMzMg/MDAxNzgzNjU2NjA5NDEy.FvMbio-juLru9M1l7yHDJ3gkgxcsqcGdr3uPrcuWxBYg.nm1honx6Rs2jIHSvYWFNfGbdAw2SD27GPyik46Z42O0g.JPEG/1.jpg?type=w2"],
+  ["224339240816","2026.07.07","DEOPROCE BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjA3MDdfMTgw/MDAxNzgzMzkxMTQ3Njkz.QtaobWOhpQlAxU8HyuozrDVh4sndiIXlXqJuMxZE10gg.cKhgkUDzWwwIdDp7XVaNqRHYs7tZiT-tV8BnPkNkWTcg.JPEG/1.jpg?type=w2"],
+  ["224310559315","2026.06.09","WWD BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjA2MDhfMjE5/MDAxNzgwODg4ODc2MzY5.bLfDUPubWWLE2YEJdzlPtXixTfqESe3T_23c-BCF5osg.PTftyKi5JQW_TAree18uknucR-VGhZySooXYQb6486sg.JPEG/1.jpg?type=w2"],
+  ["224293561217","2026.05.22","'EVERLOVE' MV 촬영 현장 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjA1MjJfMTQ0/MDAxNzc5NDMzMzQwNzM5.IP1YpefKQLbMGjRONwwnIrnEMcH99eyayxSHuB023b4g.sNC2rWWuED-ddr7ZRaXHX70ZuCvcvGotpYxcQllGz7og.JPEG/1.jpg?type=w2"],
+  ["224290385430","2026.05.19","'Said & Done' 자켓 촬영 현장 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjA1MTlfMTY1/MDAxNzc5MTczODUwNzcx.MrsfUELqhFcVO4FiEV5fBNI9P4PBbxRuwQ3VCdPJKD0g.QcU6Oi8nSX0qh7nVTz7XVh70jfxG0woHGJ4hR42YhK8g.JPEG/1.jpg?type=w2"],
+  ["224270794015","2026.04.30","VOGUE X TEMPUR BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjA0MzBfNDQg/MDAxNzc3NTQ1MzY5MDg3.pCNyg5pwr3sg4Vbltd2ELIZQidgsnuEN1nHMcSPvs5cg.DTyRbOH5tEB0J2OBxzFt0k4_e442oOcqEZzIYKUYbBMg.JPEG/1.jpg?type=w2"],
+  ["224212650840","2026.03.13","ARENA BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjAzMTFfMjE3/MDAxNzczMjEwNzE0ODAw.UmqKX6n6gJtzysPvvkxJpabFiQRqtRdVClVqqXf8GsQg._BTTPrs3IxA0h2CUXyt2Yz8f5n_1KIKmw0fSXRHgXKYg.JPEG/11.jpg?type=w2"],
+  ["224206970967","2026.03.08","〈샤이닝〉 포스터 촬영 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjAzMDZfMjc0/MDAxNzcyNzg2NTg3MzA0.Zw2LgAo2W5GQUkz9_A3rYry6_T-F0K2znpAtiY1ZyKQg.gX620E2tt8QQfWZUapHQu1ZeYAoEHYT7CFRpFvLAi3Eg.JPEG/11.jpg?type=w2"],
+  ["224127717972","2025.12.30","2026 시즌그리팅 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNTEyMzBfMzAg/MDAxNzY3MDY3NDk5NjQ1.ANqm_Yx_BfbhoO14Lxoe1jIHEoT24tvL4I6deztDhf0g.HsVmldewhGYPZdOI-0rC8_NggzIdUetm4gNjtAg0dDAg.JPEG/1.jpg?type=w2"],
+  ["224055508816","2025.10.27","덴티스테 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNTEwMjdfMjc0/MDAxNzYxNTUzNDc0OTEw.cZ8hNRe2PWofV_LApJcojB8eQFPQyL05Y9xS9iHbjJIg.KvYnPdnE437QJJI9ZwlI3msyh_ubxDt-b3r6G1EtC5Ig.JPEG/1.jpg?type=w2"],
+  ["223950078136","2025.07.28","[박보영/박진영] ELLE BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNTA3MjhfMjAy/MDAxNzUzNjkxMDQxODg4.zFrzY1AcI37U8eORHktIgfk7gfF_D_iZxr52mlxMlt0g.pcLHnMKR_JpcJtf_liwyzH9UG1Rwh52OmOJO0xuqqhkg.JPEG/1.jpg?type=w2"],
+  ["223752402065","2022.06.14","보고만 있어도 기부니가 좋아지는 [박진영]","https://blogthumb.pstatic.net/MjAyNTAyMDhfMjc0/MDAxNzM4OTYzNTQzNjk0.d_XeJeQidn9FrqB11ghD3U1g7L_i-Mrt-rzx88LuAsMg.rS0Xwig1TGgRZz92hC1UvtHRUCSa1RKQU49kXPgN1fwg.JPEG/image.JPEG?type=w2"],
+  ["223752401804","2022.05.03","사랑의 눈빛 명중률 100% [박진영]","https://blogthumb.pstatic.net/MjAyNTAyMDhfOTYg/MDAxNzM4OTYzNTA4MjQ0.4I0YL5lC3csTcRAxAq_8z65s50Gm3zAxrD0mn66zhr0g.9_rr_eQ6TzGZKFu0P07t-d0vltEaCPd4KUKLvnnWQfog.JPEG/image.JPEG?type=w2"],
+  ["223752401366","2021.12.24","우리집 굴뚝으로 들어온 행운 [진영]","https://blogthumb.pstatic.net/MjAyNTAyMDhfNTkg/MDAxNzM4OTYzNDY4MDE3.L6ioGOvUmMRd_blhA9mleIA8S5W1_tliwZk1NDwsSOIg.nFNn6h93fsp2GwR66ZB_Qsov2TOk-Ws4zwbWq_Ylpk4g.JPEG/image.JPEG?type=w2"],
+  ["223752401168","2021.10.24","우리 회사에 [진영] 대리님 있다.","https://blogthumb.pstatic.net/MjAyNTAyMDhfMjE1/MDAxNzM4OTYzNDUwMDk3.Y0F9HXSGtZSOPACeeMV4OBHJtAc-AX0JqtYA8fGlEgsg.tbhBihdr9hU_kaUmWZ7qW0mKiqQfnw9SYlyq9dFGHtog.JPEG/image.JPEG?type=w2"],
+  ["223752400985","2021.08.06","[진영]이랑 DIVE 하고 싶다.","https://blogthumb.pstatic.net/MjAyNTAyMDhfMzAg/MDAxNzM4OTYzNDMzOTQw.wZWCsTE1zQmIigls0J0RlKRB0VM8XbJB-BYJ4ofwEBsg.HuCdQE1Z8Pe-UEuq8OzYolwCaJgXOiySKEooT_5W89Ug.JPEG/image.JPEG?type=w2"],
+  ["223752400884","2021.07.16","상사 잘 못 만나 고생 중인 [진영]","https://blogthumb.pstatic.net/MjAyNTAyMDhfMjAz/MDAxNzM4OTYzNDIxMzAx.POq7etYuM6_QtzCTIrZwMgQpcfrwfCDrIfLQGpVU35Mg.PRWv6q2h-ORlyrxfPD9jQgHMsVDtll5l-w80cLCsxh8g.JPEG/image.JPEG?type=w2"],
+  ["223752400944","2021.07.10","[진영] 배경화면 분마다 바꿀 준비되었는가온?","https://blogthumb.pstatic.net/MjAyNTAyMDhfMTIg/MDAxNzM4OTYzNDI1NjMx.lC5izOMEnc95d-LOPtxIVWtVPTNOFRj3uz5QxaYyIX8g.1vRGfvpUU_XWbg8evcttqSnTUiorRjTR8CgClAfnGiYg.JPEG/image.JPEG?type=w2"],
+  ["223752400744","2021.07.02","입덕문 가온이가 열고 탈덕문 [진영]이가 닫지.","https://blogthumb.pstatic.net/MjAyNTAyMDhfMjMw/MDAxNzM4OTYzNDA0NTk4.-RBJWlpXyCeakppL4XmGdbv_QM5bJs8BYWCnjeD-UK8g.2PVNzswDLN8cusaQSRmld2s2VArb_b15PBN568dpQFQg.JPEG/image.JPEG?type=w2"],
+  ["223752400551","2021.06.10","명불허전 유죄 인간 [진영]","https://blogthumb.pstatic.net/MjAyNTAyMDhfMTI1/MDAxNzM4OTYzMzgwMDM4.-g5gQ0CQwD_3ht3KY0THyVuvGbWqw22GRM67yDEwkPwg.uvHhE912cfpXlqBgazRfh6JUKD2AHo3gvyGyLiBewQ0g.JPEG/image.JPEG?type=w2"],
+  ["223752400255","2021.03.30","새로운 진영에 들어선 배우 [진영]","https://blogthumb.pstatic.net/MjAyNTAyMDhfOTcg/MDAxNzM4OTYzMzQ1MTM2.xLjCvzwA2MNT_UDK5OfquX5-htwObtuLIKxVq4KNqP8g.SY63fM9PHpTsz-2KT-pb79vraEFgOw7VlwaAOGGAboEg.JPEG/image.JPEG?type=w2"]
 ];
 
 const bhig = [
