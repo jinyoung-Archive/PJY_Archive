@@ -150,7 +150,7 @@ const lives = {
     ["F_eB7pZSjwY","2016.09 · GOT7","하드캐리 (Hard Carry)","〈FLIGHT LOG : TURBULENCE〉 · 엠카운트다운 160929","M2 MPD직캠",[["VpIcPvcOeZk","GOT7 공식 161003 · 진영 ver. 세로캠"],["-cq4ZPeGS70","음악중심 161015"],["clPGmim4cps","엠카운트다운 161027"]]],
     ["-GyKc034kys","2016.03 · GOT7","Fly","〈FLIGHT LOG : DEPARTURE〉 · 엠카운트다운 160324 (주니어)","M2 MPD직캠",[["79xxwCYgawc","음악중심 160329 · GOT7"],["YdLvvQH8XJg","엠카운트다운 160331"],["bZ3XISKI-sY","엠카운트다운 160428 · This Love"]]],
     ["r7brM5I4mEE","2015.10 · GOT7","니가 하면 (If You Do)","〈MAD〉 · 엠카운트다운 151008 (주니어)","M2 MPD직캠"],
-    ["i1n12HDcw-g","2015.07 · GOT7","딱 좋아 (Just right)","〈MAD〉 · 엠카운트다운 150730 (주니어)","M2 MPD직캠",[["FyRYk6Df6cw","엠카운트다운 150716"],["9sJFrIo79No","음악중심 150720 · JYP"],["XvBG-qZNCB0","가요대전 201225"],["f3-gj6uzQmg","가요대전 201225 · 페이스캠"]]],
+    ["i1n12HDcw-g","2015.07 · GOT7","딱 좋아 (Just right)","〈Just right〉 · 엠카운트다운 150730 (주니어)","M2 MPD직캠",[["FyRYk6Df6cw","엠카운트다운 150716"],["9sJFrIo79No","음악중심 150720 · JYP"],["XvBG-qZNCB0","가요대전 201225"],["f3-gj6uzQmg","가요대전 201225 · 페이스캠"]]],
     ["PcocZdji5_s","2014.11 · GOT7","하지하지마 (Stop stop it)","〈IDENTIFY〉 · 엠카운트다운 141120 (주니어)","M2 MPD직캠",[["gEItp2zI08g","엠카운트다운 150423"]]],
     ["HlA5ScCn_rI","2014.07 · GOT7","A","〈GOT♡〉 · 엠카운트다운 140703 (주니어)","M2 MPD직캠"]
   ]

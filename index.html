@@ -161,12 +161,14 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .rfan i{font-style:normal;font-size:12.5px;color:var(--sub)}
 .rfan em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:var(--deep);white-space:nowrap}
 /* 카드 안 회차 목록 (추천 영상 · GOT7 콘텐츠) — 누르면 그 회차만 팝업 재생 */
+.upb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;max-width:100%}
+.upb small{font-size:12px;color:var(--sub,#8a7a80);white-space:nowrap}
 .eplist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12.5px;line-height:1.5}
 .eplist.col{flex-direction:column;gap:3px}
 .epfold{margin-top:10px}
 .epfold summary{cursor:pointer;font-weight:700;color:var(--deep);font-size:12.5px}
 .epfold .eplist{margin-top:8px}
-.eplist a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
+.eplist a{word-break:keep-all;color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 .mini{font:600 12px "Pretendard Variable";border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
 .vc.ivopen{grid-column:1/-1;cursor:default}
 .vc.ivopen:hover{transform:none}
@@ -377,6 +379,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .csrc a{color:var(--deep);text-decoration:underline;text-underline-offset:2px}
 .cs .soon{font-size:10.5px;background:var(--bg2);color:var(--deep);border-radius:6px;padding:1px 6px;font-weight:700}
 .ai .c div{font-size:13px;color:var(--sub)}
+.ai .c .adt{font-weight:600;color:var(--deep);margin-right:8px}
 .ai .c q{display:block;margin-top:6px;font-size:13.5px;color:var(--ink);background:var(--bg);border-left:3px solid var(--pink2);padding:6px 10px;border-radius:0 8px 8px 0;quotes:none}
 
 /* modal */
@@ -604,7 +607,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 </main>
 
-<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 22<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
+<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 24<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -629,16 +632,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=18c66944"></script>
-<script src="data/film.js?v=86dba33a"></script>
-<script src="data/interview.js?v=afc96dc4"></script>
+<script src="data/music.js?v=8249ec16"></script>
+<script src="data/film.js?v=5472b0cf"></script>
+<script src="data/interview.js?v=19d4b750"></script>
 <script src="data/official.js?v=f04a4286"></script>
 <script src="data/concerts.js?v=ff5a89a9"></script>
-<script src="data/awards.js?v=45e88cb1"></script>
+<script src="data/awards.js?v=22e32974"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=5523a916"></script>
 <script src="data/recv.js?v=6c8b2be5"></script>
-<script src="data/en.js?v=698f77c4"></script>
+<script src="data/en.js?v=54c7e722"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -801,7 +804,7 @@ function renderF(){
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
-    (f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(b[0])}${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:b[2]==='pl'?plBtns(b,f[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${f[2]} · ${b[1]}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(f))).join('');
+    (f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(b[0])}${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:b[2]==='pl'?plBtns(b,f[2]):b[2]==='up'?`<span class="upb"><button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${f[2]} · ${b[1]}')">${YTI}${b[1]}</button><small>${b[3]} 업로드</small></span>`:`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${f[2]} · ${b[1]}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(f))).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
   if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}${Array.isArray(etc[ftab][0])?`<div class="arts">${etc[ftab].map(([y,t,r,im,pos,lk])=>`<div class="ar wth"><span class="arth"><i>${t}</i>${im?`<img src="${im.length===11?`https://i.ytimg.com/vi/${im}/mqdefault.jpg`:im}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:${pos||'50%'} 50%" onerror="this.remove()">`:''}</span><span class="dt">${y}</span><div class="tx">${t}<small>${[r,OTT(t)].filter(Boolean).join(' · ')}</small>${lk?`<div class="btns">${lk}</div>`:''}</div></div>`).join('')}</div>`:`<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.search(/<(a|button) /), txt=(i<0?e:e.slice(0,i)).replace(/[\s·]+$/,''), lk=i<0?'':e.slice(i).replace(/(<\/(?:a|button)>)[\s·]+(?=<)/g,'$1');return `<li>${[txt,OTT(t)].filter(Boolean).join(' · ')}${lk?`<div class="btns">${lk}</div>`:''}</li>`}).join('')}</ul>`}`;
 }
@@ -915,10 +918,10 @@ let atab="전체";
 function renderA(){
   $('#atabs').innerHTML = ["전체","수상","후보"].map(k=>`<button class="tab ${k===atab?'on':''}" onclick="atab='${k}';renderA()">${k}</button>`).join('');
   const list = awards.filter(a=>atab==="전체"||(atab==="수상"?a[1]==="w":a[1]==="n"));
-  const years=[...new Set(list.map(a=>a[0]))];
-  $('#aw').innerHTML = years.map(y=>`<div class="ay"><div class="y">${y}</div>${list.filter(a=>a[0]===y).map(a=>`
+  const years=[...new Set(list.map(a=>a[0].slice(0,4)))];
+  $('#aw').innerHTML = years.map(y=>`<div class="ay"><div class="y">${y}</div>${list.filter(a=>a[0].startsWith(y)).map(a=>`
     <div class="ai"><span class="badge ${a[1]}">${a[1]==='w'?'수상':'후보'}</span>
-      <div class="c"><b>${a[2]}</b> · ${a[3]}<div>${a[4]?`<span>〈${a[4]}〉</span> `:''}${a[5]}</div>${a[7]?`<q>${a[7]}</q>`:''}${a[8]?`<details class="arsum"><summary>시상평</summary>${a[8]}</details>`:''}</div>
+      <div class="c"><b>${a[2]}</b> · ${a[3]}<div><span class="adt">${a[0]}</span>${a[4]?`<span>〈${a[4]}〉</span> `:''}${a[5]}</div>${a[7]?`<q>${a[7]}</q>`:''}${a[8]?`<details class="arsum"><summary>시상평</summary>${a[8]}</details>`:''}</div>
       ${a[6]?`<div class="avs">${a[6].map(v=>`<button class="av" onclick="openM('${v[0]}','${a[2]} · ${v[1]}')"><span class="th" style="background-image:url(${TH(v[0])})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>`).join('')}</div>`:''}
     </div>`).join('')}</div>`).join('');
 }
@@ -1190,9 +1193,11 @@ const EN_PATTERNS = [
   [/^더보기 \((\d+) \/ (\d+)\)$/, 'More ($1 / $2)'],
   [/^(작사|작곡) (\d+)곡$/, (m,a,n) => `${a==='작사'?'Lyrics':'Music'} ${n} songs`],
   [/^영상 목록 (\d+)편$/, 'Video list ($1)'],
+  [/^([\d.]+) 업로드$/, 'Uploaded $1'],
   [/^최종업뎃 (.+)$/, 'Last updated $1'],
   [/^\(만 (\d+)세\)$/, '(age $1)'],
-  [/^(\d{4}\.\d\d\.\d\d) 개봉$/, 'Released $1'],
+  [/^(\d{4}\.\d\d\.\d\d) (?:개봉|공개)$/, 'Released $1'],
+  [/^(\d{4}\.\d\d\.\d\d) 출연$/, 'Aired $1'],
   [/^(\d{4})\.(\d+)월호$/, '$1.$2 issue'],
   [/^(.+) (\d+)월호$/, '$1 $2 issue'],
   [/^(.+) \((\d+)회\)$/, '$1 ($2 shows)'],

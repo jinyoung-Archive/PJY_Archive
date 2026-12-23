@@ -104,7 +104,6 @@ const mags = [
 // 매거진 화보가 아닌 언론 인터뷰 기사
 // [날짜, 구분, 제목, 매체, 기사 주소, (요약 HTML), 기사 대표 사진 주소(og:image)] · 사진이 없으면 매체 이름이 적힌 빈자리가 나와요 · 세로로 긴 사진은 주소 끝에 #top을 붙이면 맨 위가 보여요
 const arts = [
-  ["2026.06.01","인터뷰","SAID&DONE, AND READY FOR MORE","WWD KOREA 6월호","https://www.wwdkorea.com/news/articleView.html?idxno=20104", "https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg"],
   ["2025.07.09","인터뷰","[인터뷰] 박진영 “‘미지의 서울’, 상대의 말을 들을 수 있게 만들어줘”","아주경제","https://www.ajunews.com/view/20250708213422371", "https://image.ajunews.com/content/image/2025/07/08/20250708213613326648.jpg"],
   ["2025.07.02","인터뷰","‘미지의 서울’ 박진영, 차분하게 자신을 누르고 있는 이유 [인터뷰]","머니투데이","https://www.mt.co.kr/entertainment/2025/07/02/2025070211197270453", "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=800,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2025/07/2025070211197270453_1.jpg"],
   ["2025.07.19", "인터뷰", "박진영, '미지'로 최전성기 활짝..\"갓세븐 멤버들, 박보영과 멜로신 때 유독 연락\"", "스타뉴스", "https://www.starnewskorea.com/star/2025/07/19/2025071717072835830", "https://image.starnewskorea.com/i/og169/21/2025/07/2025071717072835830_1.jpg"],
