@@ -10,7 +10,7 @@ const albums = [
   {t:"Chapter 0: WITH", sp:"30vQSjAJPOlFj0otYyvYki", am:"1664995963", type:"1st Mini Album", d:"2023.01.18", mel:11151380, art:"https://cdnimg.melon.co.kr/cm2/album/images/111/51/380/11151380_20230117172811_500.jpg", title:["Cotton Candy","편지"],
    tr:["Animal","Cotton Candy","너를 만남이란 기적","잘 자","편지"], v:[["vyLbnr3Ssjc","Cotton Candy MV"],["I4EC1mekSr4","PERFORMANCE"],["N47XOdXFjks","편지 MV"]]},
   {t:"DIVE", sp:"4uyM4cCQB9dS18W7YQ1MaH", am:"1578477148", type:"Digital Single (자작곡)", d:"2021.07.29", mel:10665086, art:"https://cdnimg.melon.co.kr/cm2/album/images/106/65/086/10665086_20210729133906_500.jpg", title:["DIVE"],
-   tr:["DIVE"], v:[["2WLtAOR5vlE","SPECIAL CLIP"],["NTCfR_pzawg","OFFICIAL AUDIO"]], extra:[["DIVE -Japanese ver.-",MEL(10733307)]]},
+   tr:["DIVE"], v:[["2WLtAOR5vlE","SPECIAL CLIP"],["NTCfR_pzawg","OFFICIAL AUDIO"]], extra:[["DIVE -Japanese ver.- (2021.09.29)",MEL(10733307)]]},
   {t:"My Youth", sp:"76grHTOkwQm6biHpsUfYas", am:"1698316662", type:"GOT7 'Present : YOU' 수록 솔로곡", d:"2018.09.17", mel:10202720, art:"https://cdnimg.melon.co.kr/cm/album/images/102/02/720/10202720_500.jpg", title:["My Youth"],
    tr:["My Youth"], v:[["T2M6gcFh6Vs","My Youth MV · JYP"],["4-blAZ6y-dA","OFFICIAL AUDIO"]]},
   {t:"그날 (The Day)", sp:"1hS9sefIUJOnfG6qH7HXJ7", am:"1697823278", type:"JJ Project 'Verse 2' 수록 솔로곡", d:"2017.07.31", mel:10083805, art:"https://cdnimg.melon.co.kr/cm/album/images/100/83/805/10083805_500.jpg", title:["그날"],
@@ -126,7 +126,8 @@ const lives = {
   "OST":[
     ["b6RCtAC2ht4","2022.09.14 · CGV","You Can Be Loved (with 백아연)","프린세스 아야 OST · 바리 왕자 목소리 · 뮤직비디오","CGV 공식",[["HPvRF1vGNRo","더빙 메이킹 220906"],["9MmCsSzBcQQ","스페셜 예고편 220824"],["7-6IcBna21A","듀엣 챌린지 · 바리왕자 편 220929"]]],
     ["Qb066IkiK60","2022.06.24","달이 될게","유미의 세포들 시즌2 OST Part 3 · OFFICIAL AUDIO","박진영 PJY"],
-    ["287DDtierH8","2018.11.15","이렇게 (Hold Me)","탑매니지먼트 OST · OFFICIAL AUDIO","박진영 PJY"]
+    ["287DDtierH8","2018.11.15","이렇게 (Hold Me)","탑매니지먼트 OST · OFFICIAL AUDIO","박진영 PJY"],
+    ["cQCIbDx5Iyg","2012.03.02","B급 인생 (with 정진운 · 강소라 · 김지수)","드림하이 2 OST Part 6 · 뮤직비디오","JYP Entertainment"]
   ],
   "음방 직캠":[
     ["tr1JfdQmErs","2025.01 · GOT7","PYTHON","〈WINTER HEPTAGON〉 · 엠카운트다운 250123","M2 MPD직캠",[["mEtVCIvOaD0","엠카운트다운 250123 · 입덕직캠"],["38ZsL_rRX9U","뮤직뱅크 250124"],["blWPe_yF_AY","뮤직뱅크 250124 · 얼빡직캠"],["tgKXrgTRpJw","음악중심 250125"],["jhZZURjxGSI","인기가요 250126"],["F5zsdYPV3tk","인기가요 250126 · 페이스캠"]]],

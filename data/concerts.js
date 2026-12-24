@@ -37,7 +37,7 @@ const concerts = {
     ["2018 – 2019","일본 공연","GOT7 ARENA SPECIAL 2018-2019 〈Road 2 u〉","일본 공연",[["2018.12.18~19","도쿄","일본 무도관"],["2019.02.02~03","고베","고베 월드 기념 홀"]]],
     ["2018","태국 공연","GOT7 NESTIVAL 2018 〈WINTER TALE〉","태국 공연",[["2018.12.21~23","방콕","Bitec Bangna Hall 98-99"]]],
     ["2018","월드투어","GOT7 〈EYES ON YOU〉","월드투어",[["2018.05.04~06","서울","잠실실내체육관"],["2018.05.11~13","방콕","IMPACT Arena"],["2018.06.02","마카오","동아시안게임 돔 아레나"],["2018.06.06","모스크바","Adrenaline Stadium"],["2018.06.08","베를린","Velodrom"],["2018.06.10","파리","Zénith Paris"],["2018.06.16","타이베이","New Taipei City Exhibition Hall"],["2018.06.30","자카르타","Indonesia Convention Exhibition"],["2018.07.03","토론토","Air Canada Centre"],["2018.07.06","로스앤젤레스","The Forum"],["2018.07.08","휴스턴","NRG Arena"],["2018.07.11","뉴욕","Barclays Center"],["2018.07.13","멕시코시티","Palacio de los Deportes"],["2018.07.15","부에노스아이레스","DirecTV Arena"],["2018.07.17","산티아고","Movistar Arena"],["2018.08.04","싱가포르","Zepp@BIGBOX"],["2018.08.24","홍콩","AsiaWorld-Expo Arena"]],
-      [["g16aX28uTcU,2SDU8VnuAUo,wWKdXsGrMDw,fzx8AV3mkI0,-9dw7WAWw8s,o2qyVI9aJ0g,Yd6YVZSOaiM","투어그래프 EP.01~07 연속재생","ids"],["O1aRf8doe6k","미국 공연 메이킹"],["1NwnZ6eJEtg","에필로그 필름"]]],
+      [["g16aX28uTcU,2SDU8VnuAUo,wWKdXsGrMDw,fzx8AV3mkI0,-9dw7WAWw8s,o2qyVI9aJ0g,Yd6YVZSOaiM","투어그래프 EP.01~07 연속재생","ids"],["O1aRf8doe6k","미국 공연 메이킹"],["1NwnZ6eJEtg","에필로그 필름"],["19wsVyZ9OSQ","서울 3일차 녹화 (1시간) · 팬 업로드"],["BMspBAm80Iw","베를린 전체 녹화 · 팬 업로드"],["2mXavea7QaI","파리 전체 녹화 · 팬 업로드"],["b39oCQ6AzWY","뉴욕 전체 녹화 · 팬 업로드"]]],
     ["2018","일본 투어","GOT7 Japan Fan Connecting Hall Tour 2018 〈THE New Era〉","일본 공연",[["2018.05.15","후쿠오카","후쿠오카 선 팰리스 호텔 & 홀"],["2018.05.17~18","오사카","오릭스 극장"],["2018.05.26","히로시마","히로시마 문화학원 HBG 홀"],["2018.05.28","나고야","나고야 국제회의장 센추리 홀"],["2018.06.18~20","도쿄","나카노 선플라자 홀"],["2018.06.23","센다이","센다이 선플라자 홀"]]],
     ["2018","팬미팅","GOT7 〈아가새 연구론〉","국내 팬미팅",[["2018.02.03~04","서울","경희대학교 평화의 전당"]]],
     ["2017","일본 투어","GOT7 Japan Tour 2017 〈TURN UP〉","일본 공연",[["2017.11.03","삿포로","Zepp Sapporo"],["2017.11.11~12","후쿠오카","후쿠오카 선 팰리스 호텔 & 홀"],["2017.11.16~18","도쿄","Zepp DiverCity Tokyo"],["2017.11.21~22","나고야","Zepp Nagoya"],["2017.11.24~26","오사카","Zepp Namba"],["2017.12.21~22","도쿄","일본 무도관"]]],
@@ -59,5 +59,141 @@ const concerts = {
   ],
   "게스트":[
     ["2026","게스트","최유리 콘서트 2026 〈머무름〉 ENCORE","앵콜 콘서트 2일차 게스트 · 생각을 멈추다 보면 · 외사랑",[["2026.12.13","서울","앵콜 콘서트 2일차"]],[["Ins4TkjnjHo","생각을 멈추다 보면 · 최유리 공식"],["9oAcTfB8pZQ","외사랑 · 최유리 공식"],["8fSbR93vcVs","진영 토크 · 팬 촬영"]]]
+  ]
+};
+
+// GOT7 공연 진영 직캠 (팬 업로드) — 공연명(위 목록의 셋째 칸과 글자까지 같게): [[영상ID, "날짜 도시 · 곡명"], ...] 날짜순
+// 카드에는 연속재생 한 칸 + 접는 목록으로 나옴 · 같은 영상은 유튜브 재생목록 ‘GOT7 공연 진영 직캠’에도 넣기
+const gotCams = {
+  "GOT7 〈NESTFEST〉":[
+    ["0KyAt0cUw3c", "2025.01.31 서울 · Lullaby"],
+    ["2aY7GwMh5ms", "2025.01.31 서울 · 하지하지마"],
+    ["gyFo8KozzLQ", "2025.01.31 서울 · 니가 하면"],
+    ["KPJtGJihQ78", "2025.01.31 서울 · her"],
+    ["AAVZMuXrj8k", "2025.02.01 서울 · 니가 하면"],
+    ["w0GFp0KK_cg", "2025.02.01 서울 · 하지하지마"],
+    ["t2wWcYqORw0", "2025.02.01 서울 · Lullaby"],
+    ["0gEz97CFYgY", "2025.02.01 서울 · PYTHON"],
+    ["wAcgTxKl51U", "2025.02.01 서울 · her"],
+    ["w7BXO--oqdE", "2025.02.01 서울 · Breath"],
+    ["xY_oIGLQ2PQ", "2025.02.01 서울 · 편지"],
+    ["7HfArxPvRjY", "2025.02.01 서울 · 하드캐리"],
+    ["YVXvg4Y3XV0", "2025.02.01 서울 · A + 딱 좋아"],
+    ["TspAVHrQ7UI", "2025.02.02 서울 · 하지하지마"],
+    ["Khtdf8kXSUE", "2025.02.02 서울 · 편지"],
+    ["K9Fhawlfme8", "2025.02.02 서울 · Thursday"],
+    ["v5AfHVyBo4Q", "2025.05.02 방콕 · DIVE"],
+    ["zy6iRpfj7aU", "2025.05.02 방콕 · 딱 좋아"],
+    ["KHYENkpbKSk", "2025.05.02 방콕 · 내일, 오늘"],
+    ["VI0i8COtlXc", "2025.05.02 방콕 · Fly"],
+    ["LpphVaY9qBs", "2025.05.02 방콕 · Teenager"],
+    ["zzStzQMDx1A", "2025.05.03 방콕 · BOUNCE"],
+    ["uHkAZtXP0DE", "2025.05.03 방콕 · DIVE"]
+  ],
+  "GOT7 〈HOMECOMING with I GOT 7〉":[
+    ["NJWCc_Jg2o0", "2022.05.21 서울 · 딱 좋아"],
+    ["hXWwhmmTl-s", "2022.05.21 서울 · Playground"],
+    ["GEU67gnhJgA", "2022.05.21 서울 · 첫날 소감"]
+  ],
+  "GOT7 〈KEEP SPINNING〉":[
+    ["IenCz85FBX8", "2019.06.16 서울 · PAGE"],
+    ["hityLnFJn-w", "2019.06.16 서울 · 하지하지마 (Remix)"],
+    ["7ApKCwSf3Os", "2019.06.16 서울 · Teenager (Remix)"],
+    ["yT1FBUWYTDI", "2019.06.16 서울 · 솔로 & 유닛"],
+    ["bttDx8f4Fh8", "2019.06.30 토론토 · PAGE"],
+    ["5xC3mf-2Qpk", "2019.06.30 토론토 · 딱 좋아"],
+    ["LO3e-X5tQto", "2019.06.30 토론토 · 안 보여"],
+    ["uLhhz5rUK2c", "2019.07.03 댈러스 · 하드캐리"],
+    ["bvBm_IdeB-c", "2019.07.03 댈러스 · Look"],
+    ["K7eL0kORWwY", "2019.07.03 댈러스 · Lullaby"],
+    ["hLuHEm4LSMo", "2019.07.03 댈러스 · PAGE"],
+    ["MGk3tMGJtRE", "2019.07.10 오클랜드 · Lullaby"],
+    ["uJyZ9nuPvfA", "2019.08.22 시드니 · PAGE"],
+    ["9kamIMXNKbc", "2019.08.22 시드니 · 지켜줄게"],
+    ["11cSwguTg38", "2019.08.25 멜버른 · Paradise"],
+    ["OJlzTyZL6Mg", "2019.08.25 멜버른 · 안 보여"],
+    ["ZeY1ZdZN5xs", "2019.08.25 멜버른 · PAGE"],
+    ["n_U9up8TSMw", "2019.10 베를린 · PAGE"],
+    ["bXSSVDCyXOk", "2019.10.16 마드리드 · I Am Me"]
+  ],
+  "GOT7 2019 FAN FEST 〈SEVEN SECRETS〉":[
+    ["YGrCrs1w6I4", "2019.09.07 방콕 · PAGE"],
+    ["TPPUb9VV4Do", "2019.09.07 방콕 · ECLIPSE"],
+    ["iENxEYQXRrs", "2019.09.07 방콕 · Paradise"]
+  ],
+  "GOT7 Japan Tour 2019 〈Our Loop〉":[
+    ["wLc1jZTnd9c", "2019.08.04 고베 · ANGEL"],
+    ["nO7uBag7gYk", "2019.08.04 고베 · LOVE LOOP (Remix)"],
+    ["eLFHnn1BmK4", "2019.08.06 나고야 · I WON'T LET YOU GO"],
+    ["hKMEyvoCG-w", "2019.08.06 나고야 · Lion Boy"],
+    ["Z7WXx97Rd2k", "2019.08.06 나고야 · Shining on You"],
+    ["e0aoaTuK7_M", "2019.08.18 후쿠오카 · Summer Vibes"],
+    ["3m5KGwyYPyY", "2019.08.18 후쿠오카 · Lion Boy"],
+    ["OJ2HDdJrjEs", "2019.08.18 후쿠오카 · THE New Era"],
+    ["MUXkSGKVVtw", "2019.08.18 후쿠오카 · I WON'T LET YOU GO"],
+    ["DMUG0HBM900", "2019.08.18 후쿠오카 · LOVE LOOP"],
+    ["Ue97HUujDeQ", "2019.08.18 후쿠오카 · Sing for U"]
+  ],
+  "GOT7 〈축구왕을 꿈꾸며 날아라 갓세븐〉":[
+    ["1mClabbcpdk", "2019.01.05 서울 · 우리집 (2PM)"],
+    ["zhUc8CEppH0", "2019.01.05 서울 · 랜덤 댄스"],
+    ["OQwKZUP3cMs", "2019.01.05 서울 · I Am Me"],
+    ["MF15oURTqhY", "2019.01.05 서울 · 우리집 (4K)"],
+    ["Ua9DZIu6XrE", "2019.01.06 서울 · 우리집 (2PM)"]
+  ],
+  "GOT7 ARENA SPECIAL 2018-2019 〈Road 2 u〉":[
+    ["3VyVuOZUTA4", "2018.12.18 도쿄 · THE New Era"],
+    ["iFlxV5kaW1c", "2018.12.19 도쿄 · 25"],
+    ["Npmt7thfMpM", "2019.02.03 고베 · THE New Era"],
+    ["2NVqDWbxyxE", "2019.02.03 고베 · Paradise"]
+  ],
+  "GOT7 NESTIVAL 2018 〈WINTER TALE〉":[
+    ["JvD1TMM0UGs", "2018.12.21 방콕 · 고마워"],
+    ["eEk4H9c_zEw", "2018.12.23 방콕 · 토크"]
+  ],
+  "GOT7 〈EYES ON YOU〉":[
+    ["4nvluEOXp4Y", "2018.05.04 서울 · 고마워"],
+    ["mgF-8zMzDrQ", "2018.05.04 서울 · King"],
+    ["ViKRmRO97w0", "2018.05.04 서울 · 우리"],
+    ["drFeHbekyz0", "2018.05.05 서울 · King"],
+    ["9nHJsAQBdfI", "2018.05.06 서울 · Beggin' on My Knees"],
+    ["mf4oJ38lpwo", "2018.05.06 서울 · Look"],
+    ["dYSgskDAN6c", "2018.05.06 서울 · Face"],
+    ["LEK6xkO-fB0", "2018.05.06 서울 · Prove It"],
+    ["iYKPKtvPEAg", "2018.07.06 로스앤젤레스 · 마무리 인사"]
+  ],
+  "GOT7 Japan Fan Connecting Hall Tour 2018 〈THE New Era〉":[
+    ["l5MayhnQaiM", "2018.05.28 나고야 · THE New Era"],
+    ["XiNq_PJUaps", "2018.05.28 나고야 · TURN UP"]
+  ],
+  "GOT7 〈아가새 연구론〉":[
+    ["0eKWqhIiJtI", "2018.02.03 서울 · 얼굴로 말해요"],
+    ["p_vskfj2cBo", "2018.02.04 서울 · 랜덤 플레이 댄스"]
+  ],
+  "GOT7 Japan Tour 2017 〈TURN UP〉":[
+    ["S25jCOcV5tY", "2017.11.12 후쿠오카 · 게임 타임"]
+  ],
+  "GOT7 TOUR 2017 〈NESTIVAL〉":[
+    ["42ocIarsUiE", "2017.06.18 방콕 · 토크 (진영 & 마크)"]
+  ],
+  "GOT7 해외 팬미팅 2017":[
+    ["8f5qLWUDO8A", "2017.04.20 시드니 · OUT"]
+  ],
+  "GOT7 〈달빛 아래 우리〉":[
+    ["skAY35-NXFY", "2017.02.05 서울 · 소감"],
+    ["YSenzZfbbg4", "2017.02.05 서울 · Skyway"]
+  ],
+  "JYP NATION 〈MIX & MATCH〉":[
+    ["kucMOFcqq6U", "2016.08.07 서울 · 그녀는 예뻤다"],
+    ["MmczBuoRMys", "2016.08.07 서울 · 미친거 아니야? (2PM)"]
+  ],
+  "GOT7 〈FLY〉":[
+    ["CKcq2HXuCKg", "2016.04 서울 · REWIND"],
+    ["wg3ggjZ9AjM", "2016.06.18 광저우 · Me Gustas Tu (여자친구)"],
+    ["fncRxPrM-Qk", "2016.07.03 시카고 · Higher (마크 & 진영)"]
+  ],
+  "GOT7 해외 팬미팅 2015":[
+    ["7cN7fgkFHic", "2015.06.07 도쿄 · LOVE TRAIN"],
+    ["ls7vI4TM0nw", "2015.06.10 오사카 · O.M.G"]
   ]
 };
