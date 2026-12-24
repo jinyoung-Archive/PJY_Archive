@@ -108,7 +108,9 @@ const lives = {
     ["Z8BJr3MEqXQ","2026.05.28","외사랑 (with 최유리) 선공개","들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
     ["vhIczTpSM9E","2026.05.26","열일곱 (with 원필) 선공개 라이브","뮤직레시피","1theK Live"],
     ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","","pl"],["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
-    ["Zv7DIcQPJEI","2023.01.20","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"]
+    ["Zv7DIcQPJEI","2023.01.20","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"],
+    ["n2-3uA1gb_8","2018.12.21 · GOT7","MIRACLE (가사 ASMR)","진영이 가사를 읽어 주는 ASMR","GOT7 공식"],
+    ["4o7dvziI7Bo","2017.08.04 · JJ Project","내일, 오늘 (가사 ASMR)","진영이 가사를 읽어 주는 ASMR","M2 공식"]
   ],
   "커버":[
     ["Ins4TkjnjHo","2026.12.13 · 서울","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 최유리 콘서트 2026 〈머무름〉 ENCORE · 게스트","최유리 Choi Yu Ree"],
@@ -134,8 +136,9 @@ const lives = {
     ["d_-qSnfEajI","2020.12 · GOT7","Breath (넌 날 숨 쉬게 해)","뮤직뱅크 201204","KBS Kpop",[["rlGABQVi_OA","가요대전 201225"],["kPljdrQQOXs","가요대전 201225 · 페이스캠"]]],
     ["WhQsRUBq-cE","2020.12 · GOT7","LAST PIECE","〈Breath of Love : Last Piece〉 · 음악중심 201205","MBCkpop 예능연구소",[["INfBdE1QOKg","뮤직뱅크 201204"],["SybkL92_jIs","인기가요 201206"],["Xx6DYDffwDU","인기가요 201206 · 페이스캠"],["9Chcd0FVU1E","가요대축제 201218 · OUT + LAST PIECE"],["aEU4ng58TXY","주간아이돌 201202 · 미방"]]],
     ["WC8DBre-WmU","2020.04 · GOT7","POISON","음악중심 200425 · 행커칩실종사건 🤭","MBCkpop 예능연구소",[["1qP6Qu_mqhw","뮤직뱅크 200424"],["plnewvd1eXg","인기가요 200426 · 페이스캠"],["rlGABQVi_OA","가요대전 201225"],["kPljdrQQOXs","가요대전 201225 · 페이스캠"]]],
-    ["vCb7RcJyPgA","2020.04 · GOT7","NOT BY THE MOON","〈DYE〉 · 엠카운트다운 200423","M2 MPD직캠",[["2PttCA2iZM4","엠카운트다운 200423 · 입덕직캠"],["zSDPSf7IKZk","뮤직뱅크 200424"],["vBeD56OJVOE","음악중심 200425"],["L7elrqUWM4M","인기가요 200426"],["ZPy_a4Y5x5A","인기가요 200426 · 페이스캠"],["w6TxjAB4eik","엠카운트다운 200430"],["3HPE9gMgIG0","뮤직뱅크 200501"],["BjGtKLockPQ","음악중심 200502"],["_otAZ68GdqU","인기가요 200503"],["jYWcPrb36eA","주간아이돌 200422 · 미방"],["xIVqr3_szbI","스튜디오 춤 200423 · UNFILTERED"]]],
-    ["f2zgPqPRdEw","2020.04 · GOT7","AURA","〈DYE〉 · 엠카운트다운 200423","M2 MPD직캠"],
+    ["vCb7RcJyPgA","2020.04 · GOT7","NOT BY THE MOON","〈DYE〉 · 엠카운트다운 200423","M2 MPD직캠",[["2PttCA2iZM4","엠카운트다운 200423 · 입덕직캠"],["zSDPSf7IKZk","뮤직뱅크 200424"],["vBeD56OJVOE","음악중심 200425"],["L7elrqUWM4M","인기가요 200426"],["ZPy_a4Y5x5A","인기가요 200426 · 페이스캠"],["w6TxjAB4eik","엠카운트다운 200430"],["3HPE9gMgIG0","뮤직뱅크 200501"],["BjGtKLockPQ","음악중심 200502"],["_otAZ68GdqU","인기가요 200503"],["jYWcPrb36eA","주간아이돌 200422 · 미방"],["xIVqr3_szbI","스튜디오 춤 200423 · UNFILTERED"],["CakkrqrWKGY","LIVE PREMIERE 200503 · GOT7"]]],
+    ["f2zgPqPRdEw","2020.04 · GOT7","AURA","〈DYE〉 · 엠카운트다운 200423","M2 MPD직캠",[["7v9R4ORwCAs","LIVE PREMIERE 200502 · GOT7"]]],
+    ["9yF7lGzd4Q0","2020.04 · GOT7","Girls Girls Girls (2020 ver.)","주간아이돌 200422 · 미방","ALL THE K-POP"],
     ["r4FMkREURqA","2019.11 · GOT7","니가 부르는 나의 이름 (You Calling My Name)","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠",[["y8d32X6w-Cs","엠카운트다운 191107 · 입덕직캠"],["TC7YrpC3IsI","뮤직뱅크 191108"],["WJrkU2WvDd4","음악중심 191109"],["16wiPmRVdbw","인기가요 191110"],["SPziskcKtDA","인기가요 191110 · 페이스캠"],["LP-haNi3IzU","뮤직뱅크 191115"],["9EWXBagOvaM","음악중심 191116"],["g9jNqtuzoDE","인기가요 191117 · 페이스캠"],["KVizJPAZDfY","가요대축제 191227 · 하지하지마 + 니가 부르는 나의 이름"]]],
     ["uf_qV74hyHo","2019.11 · GOT7","Thursday","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠",[["4vxL2au0Z-0","엠카운트다운 191107 · 입덕직캠"]]],
     ["hEcNAAbX2OE","2019.11 · GOT7","Crash & Burn","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠"],

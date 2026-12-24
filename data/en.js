@@ -376,6 +376,7 @@ const EN_UI = {
   "아시아경제":"Asia Economy",
   "맥스무비":"Maxmovie",
   "헤럴드뮤즈":"Herald Muse",
+  "GOT7 OFFLINE · 진영 편 모음":"GOT7 OFFLINE · Jinyoung episodes", "진영의 개인 활동 비하인드":"Behind the scenes of Jinyoung's solo schedules", "진영 편만 4편":"4 Jinyoung episodes only", "W Korea 뷰티 필름 촬영":"W Korea beauty film shoot", "HEAR, HERE 비하인드":"HEAR, HERE behind", "서울드라마어워즈 MC":"Seoul Drama Awards MC", "JJ Project 〈Bounce〉 활동 비하인드":"Behind JJ Project's 〈Bounce〉 promotions", "데뷔 무대":"Debut stage", "팬 사인회":"Fan signing", "백스테이지":"Backstage", "화보 촬영장":"At a photo shoot", "MIRACLE (가사 ASMR)":"MIRACLE (lyric ASMR)", "내일, 오늘 (가사 ASMR)":"Tomorrow, Today (lyric ASMR)", "진영이 가사를 읽어 주는 ASMR":"Jinyoung reads the lyrics, ASMR style", "복면가왕 라이브 무대 모음.zip":"King of Mask Singer live stages.zip", "준호와의 케미 모음":"Chemistry with Junho", "박진영 X JYP 하이라이트":"Park Jinyoung X JYP highlights", "JYP 편 포함":"incl. JYP's episode", "무대 모음":"Stage compilation", "한보름과 맞붙은 진영":"Jinyoung vs. Han Bo-reum", "발끈한 도연에게 눌린 진영":"Jinyoung overpowered by a fired-up Do-yeon", "진영 모음":"Jinyoung compilation", "진선규 X 진영 X 비비 동향 케미":"Hometown chemistry: Jin Seon-kyu X Jinyoung X BIBI", "지상군 페스티벌 비하인드":"Ground Forces Festival behind", "코리아헤럴드":"The Korea Herald",
   "일간스포츠":"Ilgan Sports",
   "텐아시아":"TenAsia",
   "TV리포트":"TV Report",

@@ -7,7 +7,7 @@
 // ★ 새 항목을 넣으면 EN_UI 의 "추천 영상" 묶음에도 영문을 같이 추가
 const recv = {
   "GOT7 콘텐츠":[
-    // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, "pl"(재생목록일 때 — 연속재생 팝업 + 재생목록 ↗ 버튼 두 개. ID 여러 개를 쉼표로 적으면 연속재생만, 넷째 칸에 재생목록 ID를 적으면 둘 다)]], 회차 목록[[영상ID, 이름]]]
+    // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, "pl"(재생목록일 때 — 연속재생 팝업 + 재생목록 ↗ 글자 링크. ID 여러 개를 쉼표로 적으면 연속재생만, 넷째 칸에 재생목록 ID를 적으면 둘 다)]], 회차 목록[[영상ID, 이름]]]
     ["p6b945Gm18c", "2022.05.23", "Come and get it, GOT7 (네이버 NOW)", "NANANA 완전체 컴백 라이브쇼 · 네이버 NOW 종료로 원본은 볼 수 없음", "네이버 NOW. 공식", [["p6b945Gm18c", "공식 하이라이트"], ["H3hou0wUNk0", "풀버전 1시간 57분 · 영어 자막 · 팬 업로드"]]],
     ["Aof2m8I3tYo", "2019", "GOT7의 레알타이 (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막", "True CJ Creations 공식", [["PLHBtqsLmd4WnGtQEMvNn3xA6h55bhr6NE", "", "pl"]],
       [["Aof2m8I3tYo", "EP.1"], ["amBUXMeHrUk", "EP.2"], ["jV853cYin9s", "EP.3"], ["be-eqCBpvh0", "EP.4"], ["n1xQsFOhDAk", "EP.5"], ["B5PcdPniPOc", "EP.6"], ["572PLlAdLMo", "EP.7"], ["lQjYJNTiXiA", "EP.8"], ["coTYxdRgYys", "EP.9"], ["qhiJWRoHN9A", "EP.10"], ["Qrbn1hU7n5E", "EP.11"], ["lE1z7Nljg9w", "EP.12"], ["sLSHc8qBL1A", "EP.13"]]],
@@ -47,7 +47,11 @@ const recv = {
     ["_WAfXpCn4cU", "2016", "GOT7ing (갓세븐잉)", "화마다 주제가 다른 자체 예능 · 전 10화", "GOT7 공식", [["PLOovTXi99MbxZGQ2HX_fTDUboJCb0unHa", "", "pl"]],
       [["_WAfXpCn4cU", "EP.1 · 회식중"], ["RJ8441aqO30", "EP.2 · 연습중"], ["hJcutaTkvTE", "EP.3 · 노래중"], ["9bf2_v-t47g", "EP.4 · 휴가중-1"], ["9ls4eXftW90", "EP.5 · 휴가중-2"], ["KohnrYOPzlc", "EP.6 · 힐링중"], ["zAaHLiY__R4", "EP.7 · 볼링중"], ["-0zGn1ziYGs", "EP.8 · 몰카중"], ["XOpGoiFTq24", "EP.9 · 방콕중"], ["mfC6ERAoQB4", "EP.10 · 게임중"]]],
     ["GIHRvWHXqUU", "2018", "갓세븐의 워킹잇홀리데이 in 제주", "제주 푸드트럭 여행 예능 · EP.1·2·4 클립 모음", "MBC every1 공식", [["PLGvuch1E8yjgycSRPk-TgB18D_WY6Qtll", "", "pl"]]],
+    ["psfyRDkKjHI", "2020", "GOT7 OFFLINE · 진영 편 모음", "진영의 개인 활동 비하인드 · 진영 편만 4편", "GOT7 공식", [["psfyRDkKjHI,d6sNcuo-h1U,zZMu_9OItEE,vKWJmRui1gg", "", "pl"]],
+      [["psfyRDkKjHI", "#1 · W Korea 뷰티 필름 촬영"], ["d6sNcuo-h1U", "#10 · 화양연화 비하인드"], ["zZMu_9OItEE", "#17 · HEAR, HERE 비하인드"], ["vKWJmRui1gg", "#18 · 서울드라마어워즈 MC"]]],
     ["PAPeQuU76oI", "2017", "JJ Diary the Moments", "진영·JB의 JJ Project 활동 기록 · 전 28편", "GOT7 공식", [["PLOovTXi99Mbw4RHI1mN-NtY0H1Z0npqvI", "", "pl"]]],
+    ["bel7qkPZLbE", "2012", "Real JJ", "JJ Project 〈Bounce〉 활동 비하인드 · EP.1~4", "GOT7 공식", [["bel7qkPZLbE,oPYMAowTXps,g_cuCjoCCYA,EPC_CX_q8OQ", "", "pl"]],
+      [["bel7qkPZLbE", "EP.1 · 데뷔 무대"], ["oPYMAowTXps", "EP.2 · 팬 사인회"], ["g_cuCjoCCYA", "EP.3 · 백스테이지"], ["EPC_CX_q8OQ", "EP.4 · 화보 촬영장"]]],
     ["FCUWps3muP0", "2019 ~ 2020", "GOT7 TOURLOG", "월드투어 비하인드 · 전 25화", "GOT7 공식", [["FCUWps3muP0,a5VYkBke9GM,1CGgczBXQvs,hLvsltyB0xE,3V9-YUGoz4k,-ZBLpQsCW_0,iyiJ6QWpMck,Re3tUgxCCK4,x2EID5S5T0I,HvMpPitGbhU,dM0LjI7RKDI,D-ZEdTXSeow,n59INB00v4U,u6CrosxkArA,dgoBAHwNNW8,wC1sfG757Mc,RmshOekUxPM,9wUrCzpHH6k,8DG2cuwiH1I,BMqOYelZx3I,PtQ2nbGGoA4,Ii-eiJezHMo,fSgw0Toxvzw,gAyAIChWJvA,zO1mO3Ii674", "", "pl", "PLOovTXi99MbyT-XkP9Ga2OKSvvEUbg57K"]]]
   ],
   "V LIVE":[

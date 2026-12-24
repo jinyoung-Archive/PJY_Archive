@@ -151,8 +151,9 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .igb .igi{width:17px;height:17px;margin:0;vertical-align:0}
 .btns{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:8px}
 .btns .mini{text-align:left}
-.plp{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px}
-.plp .pn{margin-right:.25em}
+.plp{display:inline-flex;align-items:center;gap:9px;max-width:100%}
+.plp a.pltx{font-size:12px;font-weight:600;color:var(--deep);white-space:nowrap;text-decoration:none;padding:4px 0}
+.plp a.pltx:hover{text-decoration:underline;text-underline-offset:2px}
 #mags .btns{margin-bottom:8px}
 .rfans{border-top:1px solid var(--line)}
 .rfan{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:15px 6px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
@@ -173,6 +174,10 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .vc.ivopen{grid-column:1/-1;cursor:default}
 .vc.ivopen:hover{transform:none}
 @media(min-width:760px){.vc.ivopen{display:grid;grid-template-columns:300px 1fr;align-items:start}}
+/* 인터뷰 요약을 펼치면 카드가 가로 전체로 넓어짐 (전문 보기와 같은 방식) */
+.arw:has(>.arsum[open]),#mags .vc:has(.arsum[open]){grid-column:1/-1}
+#mags .vc:has(.arsum[open]):hover{transform:none}
+@media(min-width:760px){#mags .vc:has(.arsum[open]){display:grid;grid-template-columns:300px 1fr;align-items:start}}
 .ivt{margin-top:12px;padding:16px 18px;background:var(--bg);border-radius:12px;font-size:14.5px;line-height:1.85;max-height:75vh;overflow:auto;cursor:text;word-break:keep-all}
 .ivt p{margin:0 0 .95em}
 .ivt .q{font-weight:700;color:var(--deep);margin-top:1.4em}
@@ -611,7 +616,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 </main>
 
-<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 24<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
+<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 25<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -628,25 +633,25 @@ const YTI='<svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#
 const EV = (id,t,l) => `<button class="mini" onclick="openM('${id}','${t} · ${l}')">${YTI}${l}</button>`;
 const NVI='<svg class="igi nvi" viewBox="0 0 24 24" role="img" aria-label="NAVER"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.9 12.5 9.9 6.8H6.6v10.4h3.5v-5.7l4 5.7h3.3V6.8h-3.5z"/></svg>';
 const EL = (u,l) => `<a class="mini" href="${u}" target="_blank" rel="noopener">${LI(u)}${l} ↗</a>`;
-// 재생목록 버튼 (사이트 공용) — [목록, 앞이름, 'pl', 재생목록 주소(선택)] → 연속재생(팝업) + 재생목록 ↗(새 창). 목록 자리에 영상 여러 개를 쉼표로 적으면 연속재생만
+// 재생목록 버튼 (사이트 공용) — [목록, 앞이름, 'pl', 재생목록 주소(선택)] → 연속재생 버튼(팝업) + 옆에 재생목록 ↗ 글자 링크(새 창). 목록 자리에 영상 여러 개를 쉼표로 적으면 연속재생만
 const plBtns = (b,t) => {
   const n = b[1] ? b[1]+' ' : '', ids = b[0].includes(','), l = b[3] || (ids ? '' : b[0]);
-  return `<span class="plp"><button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${t.replace(/'/g,'’')} · ${n}연속재생','${ids?'ids':'pl'}')">${YTI}${n}연속재생</button>${l?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.youtube.com/playlist?list=${l}','_blank','noopener')">${YTI}${b[1]?`<span class="pn">${b[1]}</span>`:''}재생목록 ↗</button>`:''}</span>`;
+  return `<span class="plp"><button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${t.replace(/'/g,'’')} · ${n}연속재생','${ids?'ids':'pl'}')">${YTI}${n}연속재생</button>${l?`<a class="pltx" href="https://www.youtube.com/playlist?list=${l}" target="_blank" rel="noopener" onclick="event.stopPropagation()">재생목록 ↗</a>`:''}</span>`;
 };
 const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=4b88629e"></script>
-<script src="data/film.js?v=253748ae"></script>
-<script src="data/interview.js?v=7716facb"></script>
+<script src="data/music.js?v=a0df84ef"></script>
+<script src="data/film.js?v=379bba0a"></script>
+<script src="data/interview.js?v=b8ab4bdf"></script>
 <script src="data/official.js?v=f04a4286"></script>
 <script src="data/concerts.js?v=389d27b8"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
-<script src="data/picks.js?v=a1232545"></script>
-<script src="data/recv.js?v=905397f1"></script>
-<script src="data/en.js?v=5024abd7"></script>
+<script src="data/picks.js?v=5a55a090"></script>
+<script src="data/recv.js?v=e4fa8be1"></script>
+<script src="data/en.js?v=7dc2e27e"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -812,7 +817,7 @@ function renderF(){
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
     (f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(b[0])}${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:b[2]==='pl'?plBtns(b,f[2]):b[2]==='up'?`<span class="upb"><button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${f[2]} · ${b[1]}')">${YTI}${b[1]}</button><small>${b[3]} 업로드</small></span>`:`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${f[2]} · ${b[1]}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(f))).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
-  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}${Array.isArray(etc[ftab][0])?`<div class="arts">${etc[ftab].map(([y,t,r,im,pos,lk])=>`<div class="ar wth"><span class="arth"><i>${t}</i>${im?`<img src="${im.length===11?`https://i.ytimg.com/vi/${im}/mqdefault.jpg`:im}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:${pos||'50%'} 50%" onerror="this.remove()">`:''}</span><span class="dt">${y}</span><div class="tx">${t}<small>${[r,OTT(t)].filter(Boolean).join(' · ')}</small>${lk?`<div class="btns">${lk}</div>`:''}</div></div>`).join('')}</div>`:`<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.search(/<(a|button) /), txt=(i<0?e:e.slice(0,i)).replace(/[\s·]+$/,''), lk=i<0?'':e.slice(i).replace(/(<\/(?:a|button)>)[\s·]+(?=<)/g,'$1');return `<li>${[txt,OTT(t)].filter(Boolean).join(' · ')}${lk?`<div class="btns">${lk}</div>`:''}</li>`}).join('')}</ul>`}`;
+  if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}${Array.isArray(etc[ftab][0])?`<div class="arts">${etc[ftab].map(([y,t,r,im,pos,lk])=>`<div class="ar wth"><span class="arth"><i>${t}</i>${im?`<img src="${im.length===11?`https://i.ytimg.com/vi/${im}/mqdefault.jpg`:im}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:${pos||'50%'} 50%" onerror="this.remove()">`:''}</span><span class="dt">${y}</span><div class="tx">${t}<small>${[r,OTT(t)].filter(Boolean).join(' · ')}</small>${lk?`<div class="btns">${lk}</div>`:''}</div></div>`).join('')}</div>`:`<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.search(/<(a |button |span class="plp")/), txt=(i<0?e:e.slice(0,i)).replace(/[\s·]+$/,''), lk=i<0?'':e.slice(i).replace(/(<\/(?:a|button)>)[\s·]+(?=<)/g,'$1');return `<li>${[txt,OTT(t)].filter(Boolean).join(' · ')}${lk?`<div class="btns">${lk}</div>`:''}</li>`}).join('')}</ul>`}`;
 }
 renderF();
 renderG();
