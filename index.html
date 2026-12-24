@@ -361,6 +361,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .badge{font-size:11px;font-weight:700;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .badge.w{background:var(--deep);color:#fff}
 .badge.n{background:var(--bg2);color:var(--sub)}
+.badge.p{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 1px var(--pink2)}
 .ai .c{flex:1;min-width:220px}
 .ai .avs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;max-width:280px}
 .ai .av{width:132px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit}
@@ -577,7 +578,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- AWARDS -->
 <section id="awards">
-  <div class="sh"><span class="no">06</span><h2>수상 내역</h2><p>배우 박진영의 수상과 주요 후보 기록입니다.</p></div>
+  <div class="sh"><span class="no">06</span><h2>수상 내역</h2><p>배우 박진영의 수상과 주요 후보, 시상자로 선 무대를 모았어요.</p></div>
   <div class="tabs" id="atabs"></div>
   <div class="aw" id="aw"></div>
 </section>
@@ -633,15 +634,15 @@ const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=8249ec16"></script>
-<script src="data/film.js?v=5472b0cf"></script>
+<script src="data/film.js?v=8858ed21"></script>
 <script src="data/interview.js?v=19d4b750"></script>
 <script src="data/official.js?v=f04a4286"></script>
 <script src="data/concerts.js?v=ff5a89a9"></script>
-<script src="data/awards.js?v=22e32974"></script>
+<script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=5523a916"></script>
 <script src="data/recv.js?v=6c8b2be5"></script>
-<script src="data/en.js?v=54c7e722"></script>
+<script src="data/en.js?v=92bf2156"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -916,12 +917,12 @@ renderBH();
 /* ---------- AWARDS ---------- */
 let atab="전체";
 function renderA(){
-  $('#atabs').innerHTML = ["전체","수상","후보"].map(k=>`<button class="tab ${k===atab?'on':''}" onclick="atab='${k}';renderA()">${k}</button>`).join('');
-  const list = awards.filter(a=>atab==="전체"||(atab==="수상"?a[1]==="w":a[1]==="n"));
+  $('#atabs').innerHTML = ["전체","수상","후보","시상"].map(k=>`<button class="tab ${k===atab?'on':''}" onclick="atab='${k}';renderA()">${k}</button>`).join('');
+  const list = awards.filter(a=>atab==="전체"?a[1]!=="p":a[1]==={"수상":"w","후보":"n","시상":"p"}[atab]);
   const years=[...new Set(list.map(a=>a[0].slice(0,4)))];
   $('#aw').innerHTML = years.map(y=>`<div class="ay"><div class="y">${y}</div>${list.filter(a=>a[0].startsWith(y)).map(a=>`
-    <div class="ai"><span class="badge ${a[1]}">${a[1]==='w'?'수상':'후보'}</span>
-      <div class="c"><b>${a[2]}</b> · ${a[3]}<div><span class="adt">${a[0]}</span>${a[4]?`<span>〈${a[4]}〉</span> `:''}${a[5]}</div>${a[7]?`<q>${a[7]}</q>`:''}${a[8]?`<details class="arsum"><summary>시상평</summary>${a[8]}</details>`:''}</div>
+    <div class="ai"><span class="badge ${a[1]}">${{w:'수상',n:'후보',p:'시상'}[a[1]]}</span>
+      <div class="c"><b>${a[2]}</b> · ${a[3]}<div><span class="adt">${a[0]}</span>${a[4]?`<span>〈${a[4]}〉</span> `:''}${a[5]}</div>${a[7]?`<q>${a[7]}</q>`:''}${a[8]?`<details class="arsum"><summary>시상평</summary>${a[8]}</details>`:''}${a[9]?`<div class="clk">${a[9]}</div>`:''}</div>
       ${a[6]?`<div class="avs">${a[6].map(v=>`<button class="av" onclick="openM('${v[0]}','${a[2]} · ${v[1]}')"><span class="th" style="background-image:url(${TH(v[0])})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>`).join('')}</div>`:''}
     </div>`).join('')}</div>`).join('');
 }
@@ -1089,7 +1090,7 @@ const SUBNAV = {
   interview: [...document.querySelectorAll('#interview h3.sub')].map(h=>h.textContent),
   concert: Object.keys(concerts),
   bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','JYP 인스타'],
-  awards: ['전체','수상','후보'],
+  awards: ['전체','수상','후보','시상'],
   picks: Object.keys(picks),
   recv: Object.keys(recv),
   pfps: [...document.querySelectorAll('#pfps h3.sub')].map(h=>h.firstChild.textContent)
