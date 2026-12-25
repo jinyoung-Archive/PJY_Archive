@@ -123,7 +123,8 @@ const lives = {
     ["0IMwrLxImmo","2021.03.25 · 인스타 라이브","At My Worst 외 3곡 (기타 커버)","At My Worst (Pink Sweat$)<br>comethru (Jeremy Zucker)<br>Shallow (Lady Gaga & Bradley Cooper)<br>Best Part (Daniel Caesar & H.E.R.)","rcsj9909"],
     ["6Xg8w_XzysM","2018.12.02 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
     ["rVUlHPx3ta4","2018.11.25 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"],
-    ["dkP1O3HqVPc","2017.03.24 · 채널A","I Love You","원곡: 포지션 · 싱데렐라 19회 개인기","play 채널A"]
+    ["dkP1O3HqVPc","2017.03.24 · 채널A","I Love You","원곡: 포지션 · 싱데렐라 19회 개인기","play 채널A"],
+    ["YVKLygHt-LU","2014.02.05 · MBC 라디오","내 여자라니까 (한 소절)","원곡: 이승기 · 윤하의 별이 빛나는 밤에","MBCkpop"]
   ],
   "OST":[
     ["b6RCtAC2ht4","2022.09.14 · CGV","You Can Be Loved (with 백아연)","프린세스 아야 OST · 바리 왕자 목소리 · 뮤직비디오","CGV 공식",[["HPvRF1vGNRo","더빙 메이킹 220906"],["9MmCsSzBcQQ","스페셜 예고편 220824"],["7-6IcBna21A","듀엣 챌린지 · 바리왕자 편 220929"]]],
@@ -139,12 +140,13 @@ const lives = {
     ["vCb7RcJyPgA","2020.04 · GOT7","NOT BY THE MOON","〈DYE〉 · 엠카운트다운 200423","M2 MPD직캠",[["2PttCA2iZM4","엠카운트다운 200423 · 입덕직캠"],["zSDPSf7IKZk","뮤직뱅크 200424"],["vBeD56OJVOE","음악중심 200425"],["L7elrqUWM4M","인기가요 200426"],["ZPy_a4Y5x5A","인기가요 200426 · 페이스캠"],["w6TxjAB4eik","엠카운트다운 200430"],["3HPE9gMgIG0","뮤직뱅크 200501"],["BjGtKLockPQ","음악중심 200502"],["_otAZ68GdqU","인기가요 200503"],["jYWcPrb36eA","주간아이돌 200422 · 미방"],["xIVqr3_szbI","스튜디오 춤 200423 · UNFILTERED"],["CakkrqrWKGY","LIVE PREMIERE 200503 · GOT7"]]],
     ["f2zgPqPRdEw","2020.04 · GOT7","AURA","〈DYE〉 · 엠카운트다운 200423","M2 MPD직캠",[["7v9R4ORwCAs","LIVE PREMIERE 200502 · GOT7"]]],
     ["9yF7lGzd4Q0","2020.04 · GOT7","Girls Girls Girls (2020 ver.)","주간아이돌 200422 · 미방","ALL THE K-POP"],
+    ["GUNFnZXvESI","2019.12 · GOT7","안 보여 (Come On)","가요대제전 191231","MBCkpop 예능연구소"],
     ["r4FMkREURqA","2019.11 · GOT7","니가 부르는 나의 이름 (You Calling My Name)","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠",[["y8d32X6w-Cs","엠카운트다운 191107 · 입덕직캠"],["TC7YrpC3IsI","뮤직뱅크 191108"],["WJrkU2WvDd4","음악중심 191109"],["16wiPmRVdbw","인기가요 191110"],["SPziskcKtDA","인기가요 191110 · 페이스캠"],["LP-haNi3IzU","뮤직뱅크 191115"],["9EWXBagOvaM","음악중심 191116"],["g9jNqtuzoDE","인기가요 191117 · 페이스캠"],["KVizJPAZDfY","가요대축제 191227 · 하지하지마 + 니가 부르는 나의 이름"]]],
-    ["uf_qV74hyHo","2019.11 · GOT7","Thursday","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠",[["4vxL2au0Z-0","엠카운트다운 191107 · 입덕직캠"]]],
-    ["hEcNAAbX2OE","2019.11 · GOT7","Crash & Burn","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠"],
+    ["uf_qV74hyHo","2019.11 · GOT7","Thursday","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠",[["4vxL2au0Z-0","엠카운트다운 191107 · 입덕직캠"],["zU1jnKDxBWk","뮤직뱅크 191122"],["f8Yed9VLiIg","음악중심 191123"],["97rLt2U2SXY","인기가요 191124 · 페이스캠"]]],
+    ["hEcNAAbX2OE","2019.11 · GOT7","Crash & Burn","〈Call My Name〉 · 엠카운트다운 191107","M2 MPD직캠",[["IViHIEO9zfA","인기가요 191110"]]],
     ["CdMWg2Nb9gc","2019.05 · GOT7","ECLIPSE","〈SPINNING TOP〉 · 엠카운트다운 190523","M2 MPD직캠",[["YXOMZ9KRgmA","엠카운트다운 190523 · 입덕직캠"],["b6mVKJJjN7E","뮤직뱅크 190524"],["WXcMaBOITfc","인기가요 190526"],["ch3Jxvdlwv0","인기가요 190526 · 페이스캠"],["5zR1S_Tpe3A","음악중심 190601"],["eNkF-KU4SpI","인기가요 190602"],["eKzZLLZGV5I","가요대전 191225"]]],
     ["OhqjLjDy4lI","2018.12 · GOT7","MIRACLE","뮤직뱅크 181207","KBS Kpop",[["FA3Y8HCki8c","음악중심 181208"]]],
-    ["p_sA9oFFivs","2018.09 · GOT7","Lullaby","〈Present : YOU〉 · 컴백쇼 180917","M2 MPD직캠",[["iM4ifPdTfWg","엠카운트다운 180920"],["ady0ZNsMXNs","뮤직뱅크 180921"],["2_XRFrKXTnc","음악중심 180922"],["aBcpvxNcvG0","뮤직뱅크 180928"],["hQ9IxKRvJX0","음악중심 180929"],["sVJoevWwvXs","음악중심 181006"]]],
+    ["p_sA9oFFivs","2018.09 · GOT7","Lullaby","〈Present : YOU〉 · 컴백쇼 180917","M2 MPD직캠",[["iM4ifPdTfWg","엠카운트다운 180920"],["ady0ZNsMXNs","뮤직뱅크 180921"],["2_XRFrKXTnc","음악중심 180922"],["SIRNJQ1ukKQ","음악중심 180922 · 4K"],["aBcpvxNcvG0","뮤직뱅크 180928"],["hQ9IxKRvJX0","음악중심 180929"],["sVJoevWwvXs","음악중심 181006"]]],
     ["npqKU_W62ak","2018.09 · GOT7","I Am Me","〈Present : YOU〉 · 컴백쇼 180917","M2 MPD직캠"],
     ["FY7-o7SExjo","2018.03 · GOT7","Look","〈Eyes On You〉 · 엠카운트다운 180322","M2 MPD직캠",[["iOdmz832oS4","엠카운트다운 180315"],["EpYumXCSAtU","음악중심 180317"],["P86Uqg3UwXM","음악중심 180331"]]],
     ["mnOlhMy3cvo","2017.10 · GOT7","You Are","〈7 for 7〉 · 엠카운트다운 171019","M2 MPD직캠"],

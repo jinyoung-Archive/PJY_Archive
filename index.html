@@ -593,7 +593,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- RECOMMENDED VIDEOS -->
 <section id="recv">
-  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>팬분들이 운영하는 팬 채널과, GOT7 시절 진영이 나온 콘텐츠, 다른 채널의 V LIVE 방송을 모았습니다.</p></div>
+  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>팬분들이 운영하는 팬 채널과, GOT7 시절 진영이 나온 콘텐츠, V LIVE 방송을 모았습니다.</p></div>
   <div class="tabs" id="rtabs"></div>
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
@@ -642,16 +642,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=a0df84ef"></script>
-<script src="data/film.js?v=379bba0a"></script>
+<script src="data/music.js?v=10988041"></script>
+<script src="data/film.js?v=5549ef20"></script>
 <script src="data/interview.js?v=b8ab4bdf"></script>
 <script src="data/official.js?v=f04a4286"></script>
 <script src="data/concerts.js?v=389d27b8"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=5a55a090"></script>
-<script src="data/recv.js?v=e4fa8be1"></script>
-<script src="data/en.js?v=7dc2e27e"></script>
+<script src="data/recv.js?v=9b5e59bf"></script>
+<script src="data/en.js?v=66efaa69"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -808,8 +808,8 @@ function card(id,yr,nm,rl,src,btns){
     ${btns||''}</div></div>`;
 }
 let ftab="드라마";
-// 카드 안 영상 목록 (일곱째 칸) — 6편부터는 접힘, 누르면 팝업 재생. 필모그래피·추천 영상 공용
-const epList = v => v[6]?`${v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${v[2]} · ${e[1]}')">${e[1]}</a>`).join('')}</div>${v[6].length>5?'</details>':''}`:'';
+// 카드 안 영상 목록 (일곱째 칸) — 6편부터는 접힘, 누르면 팝업 재생 (셋째 칸이 'out'이면 유튜브 새 창 ↗). 필모그래피·추천 영상 공용
+const epList = v => v[6]?`${v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>e[2]==='out'?`<a href="https://www.youtube.com/watch?v=${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e[1]} ↗</a>`:`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${v[2]} · ${e[1]}')">${e[1]}</a>`).join('')}</div>${v[6].length>5?'</details>':''}`:'';
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
@@ -1046,20 +1046,20 @@ let rtab = "GOT7 콘텐츠", rcat = '전체', rlim = 12;
 // V LIVE 카드: vlivearchive로 연결 · 썸네일은 보관 사이트(또는 네이버 원본) → images/vlive/번호.jpg(원본이 png면 .png) → 빈 자리(V LIVE 글자) 순서
 const vlCard = v => `<div class="vc" onclick="window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')">
     <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
-    <div class="bd"><span class="src">${v[4]} · vlivearchive에서 보기 ↗</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">${v[2]}</span></div></div>`;
+    <div class="bd"><span class="src">${v[4]} · vlivearchive에서 보기 ↗</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">${v[2]}</span>${v[7]?`<div class="btns"><button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button></div>`:''}</div></div>`;
 function renderR(){
   const VL = rtab==='V LIVE';
   $('#rcats').style.display = VL ? '' : 'none';
   $('#rmore').parentElement.style.display = VL ? '' : 'none';
   if (VL) {
-    const A = recv['V LIVE'], cats = ['전체','눕방·라이브','배우·작품','매체·스페셜','V PICK!'], L = A.filter(v=>rcat==='전체'||v[2]===rcat);
+    const A = recv['V LIVE'], cats = ['전체','GOT2DAY','눕방·라이브','배우·작품','매체·스페셜','V PICK!'], L = A.filter(v=>rcat==='전체'||v[2]===rcat);
     $('#rcats').innerHTML = cats.map(c=>`<button class="${c===rcat?'on':''}" onclick="rcat='${c}';rlim=12;renderR()">${c} ${c==='전체'?A.length:A.filter(v=>v[2]===c).length}</button>`).join('');
     $('#rmore').style.display = L.length>rlim ? '' : 'none';
     $('#rless').style.display = rlim>12 ? '' : 'none';
     $('#rmore').textContent = `더보기 (${Math.min(rlim,L.length)} / ${L.length})`;
   }
   $('#rtabs').innerHTML = Object.keys(recv).map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${recv[k].length}</small></button>`).join('');
-  $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : VL ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '';
+  $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : VL ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a><a href="https://www.youtube.com/playlist?list=PLM7lOFiaUSYY" target="_blank" rel="noopener">GOT2DAY 유튜브 재생목록 ↗</a>` : '';
   $('#rlinks').style.display = rtab==='GOT7 콘텐츠' || VL ? '' : 'none';
   $('#rgrid').className = rtab==='추천 팬계정' ? 'rfans' : 'grid';
   $('#rgrid').innerHTML = VL ? recv['V LIVE'].filter(v=>rcat==='전체'||v[2]===rcat).slice(0,rlim).map(vlCard).join('')
