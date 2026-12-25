@@ -161,7 +161,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .rfan b{font-weight:700;font-size:15px}
 .rfan i{font-style:normal;font-size:12.5px;color:var(--sub)}
 .rfan em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:var(--deep);white-space:nowrap}
-/* 카드 안 회차 목록 (추천 영상 · GOT7 콘텐츠) — 누르면 그 회차만 팝업 재생 */
+/* 카드 안 회차 목록 (추천 영상 · 영상 모음) — 누르면 그 회차만 팝업 재생 */
 .upb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;max-width:100%}
 .upb small{font-size:12px;color:var(--sub,#8a7a80);white-space:nowrap}
 .eplist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12.5px;line-height:1.5}
@@ -593,7 +593,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- RECOMMENDED VIDEOS -->
 <section id="recv">
-  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>팬분들이 운영하는 팬 채널과, GOT7 시절 진영이 나온 콘텐츠, V LIVE 방송을 모았습니다.</p></div>
+  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>GOT7 시절 진영이 나온 콘텐츠와 V LIVE 방송을 채널별로 모았습니다. 팬분들이 운영하는 채널도 소개합니다.</p></div>
   <div class="tabs" id="rtabs"></div>
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
@@ -644,7 +644,7 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=10988041"></script>
+<script src="data/music.js?v=d89b5838"></script>
 <script src="data/film.js?v=5549ef20"></script>
 <script src="data/interview.js?v=b8ab4bdf"></script>
 <script src="data/official.js?v=f04a4286"></script>
@@ -652,8 +652,8 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=5a55a090"></script>
-<script src="data/recv.js?v=6d2ade40"></script>
-<script src="data/en.js?v=c180559e"></script>
+<script src="data/recv.js?v=02e8d4f1"></script>
+<script src="data/en.js?v=fb41ce49"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -788,7 +788,7 @@ function renderW(){
 }
 function renderL(){
   $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
-  $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], l[5]?`<div class="btns">${l[5].map(b=>b[2]==='pl'?plBtns(b,l[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(l[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')).join('');
+  $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], ltab==='음방 직캠'?epList({2:l[2],6:l[5]},true):l[5]?`<div class="btns">${l[5].map(b=>b[2]==='pl'?plBtns(b,l[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(l[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')).join('');
 }
 
 /* ---------- FILM ---------- */
@@ -810,8 +810,8 @@ function card(id,yr,nm,rl,src,btns){
     ${btns||''}</div></div>`;
 }
 let ftab="드라마";
-// 카드 안 영상 목록 (일곱째 칸) — 6편부터는 접힘, 누르면 팝업 재생 (셋째 칸이 'out'이면 유튜브 새 창 ↗). 필모그래피·추천 영상 공용
-const epList = v => v[6]?`${v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>e[2]==='out'?`<a href="https://www.youtube.com/watch?v=${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e[1]} ↗</a>`:`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${JQ(v[2])} · ${JQ(e[1])}')">${e[1]}</a>`).join('')}</div>${v[6].length>5?'</details>':''}`:'';
+// 카드 안 영상 목록 (일곱째 칸) — 6편부터는 접힘(둘째 인자가 true면 편수와 상관없이 접힘 — 음방 직캠), 누르면 팝업 재생 (셋째 칸이 'out'이면 유튜브 새 창 ↗, 첫 칸이 숫자면 vlivearchive 새 창 ↗). 필모그래피·추천 영상 공용
+const epList = (v,fold) => v[6]?`${fold||v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>typeof e[0]==='number'?`<a href="https://vlivearchive.com/video/${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e[1])} ↗</a>`:e[2]==='out'?`<a href="https://www.youtube.com/watch?v=${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e[1]} ↗</a>`:`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${JQ(v[2])} · ${JQ(e[1])}')">${e[1]}</a>`).join('')}</div>${fold||v[6].length>5?'</details>':''}`:'';
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
@@ -1044,30 +1044,35 @@ function renderP(){
 renderP();
 
 /* ---------- RECOMMENDED VIDEOS (추천 영상) ---------- */
-let rtab = "GOT7 콘텐츠", rcat = '전체', rlim = 12;
-// V LIVE 카드: vlivearchive로 연결 · 10번째 칸 [[번호,"이름"]…]은 한 카드로 묶은 같은 시리즈 영상 버튼 · 썸네일은 보관 사이트(또는 네이버 원본) → images/vlive/번호.jpg(원본이 png면 .png) → 빈 자리(V LIVE 글자) 순서
+let rtab = "영상 모음", rcat = '전체', rlim = 12;
+// V LIVE 카드: vlivearchive로 연결 · 10번째 칸 [[번호,"이름"]…]은 한 카드로 묶은 영상 버튼, 11번째 칸은 시리즈 영상 목록 · 썸네일은 보관 사이트(또는 네이버 원본) → images/vlive/번호.jpg(원본이 png면 .png) → 빈 자리(V LIVE 글자) 순서
 const vlCard = v => `<div class="vc" onclick="${v[8]==='편집본'?`openM('${v[7]}',this.querySelector('.nm').textContent)`:`window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')`}">
     <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
-    <div class="bd"><span class="src">${v[4]} · ${v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">${v[2]}</span>${(v[7]&&v[8]!=='편집본')||v[9]?`<div class="btns">${v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}</div></div>`;
+    <div class="bd"><span class="src">${v[4]} · ${v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">V LIVE</span>${(v[7]&&v[8]!=='편집본')||(v[9]||[]).length?`<div class="btns">${v[7].includes(',')?plBtns([v[7],'','pl'],v[3]):v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}${epList([,,v[3],,,,v[10]])}</div></div>`;
+const RTABS = ['영상 모음','추천 팬계정'];
+// 영상 모음 = recv 의 "GOT7 콘텐츠" + "V LIVE" 를 합친 것 · 소분류는 출처(채널) 기준(recvCats, data/recv.js)
+const rAll = [...recv['GOT7 콘텐츠'].map(v=>({v,ch:v[4]})), ...recv['V LIVE'].map(v=>({v,vl:1,ch:v[4]}))];
+rAll.forEach(x=>{ const K = Object.keys(recvCats); x.c = K.find(k=>recvCats[k].includes(x.v[0])) || K.find(k=>recvCats[k].includes(x.ch)); });
+const rCount = k => k==='영상 모음' ? rAll.length : recv[k].length;
 function renderR(){
-  const VL = rtab==='V LIVE';
-  $('#rcats').style.display = VL ? '' : 'none';
-  $('#rmore').parentElement.style.display = VL ? '' : 'none';
-  if (VL) {
-    const A = recv['V LIVE'], cats = ['전체','GOT2DAY','눕방·라이브','배우·작품','매체·스페셜','V PICK!'], L = A.filter(v=>rcat==='전체'||v[2]===rcat);
-    $('#rcats').innerHTML = cats.map(c=>`<button class="${c===rcat?'on':''}" onclick="rcat='${c}';rlim=12;renderR()">${c} ${c==='전체'?A.length:A.filter(v=>v[2]===c).length}</button>`).join('');
+  const fan = rtab==='추천 팬계정', L = rAll.filter(x=>rcat==='전체'||x.c===rcat);
+  $('#rcats').style.display = fan ? 'none' : '';
+  $('#rmore').parentElement.style.display = fan ? 'none' : '';
+  if (!fan) {
+    $('#rcats').innerHTML = ['전체',...Object.keys(recvCats)].map(c=>`<button class="${c===rcat?'on':''}" onclick="rcat='${c}';rlim=12;renderR()">${c} ${c==='전체'?rAll.length:rAll.filter(x=>x.c===c).length}</button>`).join('');
     $('#rmore').style.display = L.length>rlim ? '' : 'none';
     $('#rless').style.display = rlim>12 ? '' : 'none';
     $('#rmore').textContent = `더보기 (${Math.min(rlim,L.length)} / ${L.length})`;
   }
-  $('#rtabs').innerHTML = Object.keys(recv).map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${recv[k].length}</small></button>`).join('');
-  $('#rlinks').innerHTML = rtab==='GOT7 콘텐츠' ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : VL ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a><a href="https://www.youtube.com/playlist?list=PLM7lOFiaUSYY" target="_blank" rel="noopener">GOT2DAY 유튜브 재생목록 ↗</a>` : '';
-  $('#rlinks').style.display = rtab==='GOT7 콘텐츠' || VL ? '' : 'none';
+  $('#rtabs').innerHTML = RTABS.map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${rCount(k)}</small></button>`).join('');
+  const g7 = !fan && (rcat==='전체'||rcat==='GOT7 공식'), vl = !fan && L.some(x=>x.vl && x.v[8]!=='편집본');
+  $('#rlinks').innerHTML = (g7 ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLM7lOFiaUSYY" target="_blank" rel="noopener">GOT2DAY 유튜브 재생목록 ↗</a>` : '')
+    + (vl ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '');
+  $('#rlinks').style.display = g7 || vl ? '' : 'none';
   $('#rgrid').className = rtab==='추천 팬계정' ? 'rfans' : 'grid';
-  $('#rgrid').innerHTML = VL ? recv['V LIVE'].filter(v=>rcat==='전체'||v[2]===rcat).slice(0,rlim).map(vlCard).join('')
-    : rtab==='추천 팬계정'
+  $('#rgrid').innerHTML = fan
     ? recv[rtab].map(c=>`<a class="rfan" href="https://www.youtube.com/@${c[0]}" target="_blank" rel="noopener"><b>${c[1]}</b><i>@${c[0]}</i><em>채널 바로가기 ↗</em></a>`).join('')
-    : recv[rtab].map(v=>card(v[0],v[1],v[2],v[3],v[4],
+    : L.slice(0,rlim).map(({v,vl})=>vl ? vlCard(v) : card(v[0],v[1],v[2],v[3],v[4],
         (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='pl'?plBtns(b,v[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(v[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')
         + epList(v))).join('');
 }
@@ -1106,7 +1111,7 @@ const SUBNAV = {
   bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','JYP 인스타'],
   awards: ['전체','수상','후보','시상'],
   picks: Object.keys(picks),
-  recv: Object.keys(recv),
+  recv: RTABS,
   pfps: [...document.querySelectorAll('#pfps h3.sub')].map(h=>h.firstChild.textContent)
 };
 function goSub(s, i){
@@ -1208,6 +1213,8 @@ const EN_PATTERNS = [
   [/^더보기 \((\d+) \/ (\d+)\)$/, 'More ($1 / $2)'],
   [/^(작사|작곡) (\d+)곡$/, (m,a,n) => `${a==='작사'?'Lyrics':'Music'} ${n} songs`],
   [/^영상 목록 (\d+)편$/, 'Video list ($1)'],
+  [/^총 (\d+)편$/, '$1 episodes'],
+  [/^(#[\d-]+) ([^·]+) \+ ([^·]+)$/, (m,n,a,b) => `${n} ${enLook(a)||a} + ${enLook(b)||b}`],      // GOT2DAY 회차: "#03 잭슨 + 진영"
   [/^진영 직캠 (\d+)편 연속재생$/, 'Jinyoung fancams ($1) · Play all'],
   [/^([\d.]+) ([가-힣]+)$/, (m,a,b) => { const e = enLook(b); return e ? `${a} ${e}` : null; }],      // 공연 직캠: "2025.01.31 서울"
   [/^([\d.]+) 업로드$/, 'Uploaded $1'],
