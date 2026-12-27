@@ -87,8 +87,9 @@ const mags = [
   ["MARIE CLAIRE","2022.11","진영이 직접 정정하는 프로필 팩트체크","K0CGqyP3DuY",[]],
   ["GQ KOREA","2021.07","올백으로 정의구현 · 페이퍼 인터뷰","vKgl9F6-SGo",[["화보 인터뷰 · GQ","https://www.gqkorea.co.kr/2021/06/28/%EC%A7%84%EC%98%81-%EB%B0%94%EB%8B%A4%EB%A5%BC-%EB%B3%B4%EB%A9%B4-%EA%B7%B8%EB%83%A5-%ED%8E%B8%EC%95%88%ED%95%B4%EC%A7%80%EB%8A%94-%EA%B2%8C-%EC%9E%88%EC%96%B4%EC%9A%94/"]]],
   ["ESQUIRE KOREA","2021.06월호","BOSS X 러셀 애슬레틱 화보 · 댓글 인터뷰","nFB1PYIQok0",[["패션필름","yt:X_y2pacfvT4"]]],
-  ["W KOREA","2026.10월호","Vol.10 Best Performances 화보 & 인터뷰 · ‘100일의 거짓말’","kM2xa8X2EoM",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2026/09/19/%EB%8D%94%EB%B8%94%EC%9C%A0-%EC%BD%94%EB%A6%AC%EC%95%84-vol-10-%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%EB%B0%95%EC%A7%84%EC%98%81"],["화보 비하인드 · W KOREA","https://www.wkorea.com/2026/10/02/%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%ED%99%94%EB%B3%B4-%EB%92%A4%EC%9D%98-%EC%88%9C%EA%B0%84%EB%93%A4"]],
-    {f:"W_2026.09.txt", src:"W KOREA Vol.10 · 「정답 없는 세상에서 결국 답에 가까운 것을 찾으려는 마음, 박진영」 · 에디터 이예지 · 인터뷰어 이마루 · 2026.09.19"}],
+  // 인터뷰 전문 버튼은 파일이 없어 뺌 (2026.12.28). 인터뷰 폴더에 파일을 넣으면 아래 카드의 마지막 칸으로 되살리기:
+  // {f:"W_2026.09.txt", src:"W KOREA Vol.10 · 「정답 없는 세상에서 결국 답에 가까운 것을 찾으려는 마음, 박진영」 · 에디터 이예지 · 인터뷰어 이마루 · 2026.09.19"}
+  ["W KOREA","2026.10월호","Vol.10 Best Performances 화보 & 인터뷰 · ‘100일의 거짓말’","kM2xa8X2EoM",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2026/09/19/%EB%8D%94%EB%B8%94%EC%9C%A0-%EC%BD%94%EB%A6%AC%EC%95%84-vol-10-%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%EB%B0%95%EC%A7%84%EC%98%81"],["화보 비하인드 · W KOREA","https://www.wkorea.com/2026/10/02/%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%ED%99%94%EB%B3%B4-%EB%92%A4%EC%9D%98-%EC%88%9C%EA%B0%84%EB%93%A4"]]],
   ["MEN NOBLESSE","2025.05","Fill The Blank 인터뷰","GBpgBitR6co",[["화보 인터뷰 · MEN Noblesse","https://www.mennoblesse.com/article/%EC%82%AC%EC%9C%A0%ED%95%98%EB%8A%94-%EC%A7%84%EC%98%81/"]]],
   ["W KOREA","2025.03월호","노정의와 ‘마녀’ 커플 케미","ecVqZDpFNLE",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2025/02/22/%EB%84%88%EB%8A%94-%EB%82%98%EC%9D%98-%EA%B5%AC%EC%9B%90-%EB%B0%95%EC%A7%84%EC%98%81%EA%B3%BC-%EB%85%B8%EC%A0%95%EC%9D%98/"]]],
   ["HARPER'S BAZAAR","2022.10","진영이 추천하는 애정템 (제작비 지원)","OKymGACmuzU",[]],
