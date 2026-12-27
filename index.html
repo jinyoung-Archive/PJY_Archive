@@ -318,6 +318,14 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .yts.ig{grid-template-columns:repeat(4,1fr)}
 .yts.ig .yi{flex-direction:column;align-items:stretch;gap:8px}
 .yts.ig .yi .t{width:100%;aspect-ratio:1}
+.bbl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-size:14px;line-height:1.7;max-width:900px;word-break:keep-all;display:flex;gap:20px;align-items:flex-start}
+.bbi{flex:none;width:200px}
+.bbi img{display:block;width:100%;border-radius:12px}
+@media(max-width:640px){.bbl{flex-direction:column}.bbi{width:100%;max-width:260px;margin:0 auto}}
+.bbl p{margin:0 0 12px}
+.bbl dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+.bbl dt{font-weight:700;color:var(--deep)}
+.bbl dd{margin:0}
 .arts{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;align-items:start}
 .ar{display:flex;gap:14px;align-items:flex-start;background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line);transition:.2s}
 .ar:hover{border-color:var(--pink2);transform:translateY(-2px)}
@@ -569,13 +577,29 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- BH CHANNEL -->
 <section id="bh">
-  <div class="sh"><span class="no">05</span><h2>공식 채널</h2><p>진영 공식 유튜브 채널과 BH엔터테인먼트 공식 유튜브·인스타그램·네이버 블로그, 이전 소속사 JYP ACTORS 인스타그램에 올라온 진영 콘텐츠를 모았습니다. 유튜브는 여기서 바로 재생되고, 인스타그램과 블로그는 원본으로 이동합니다.</p></div>
+  <div class="sh"><span class="no">05</span><h2>공식 채널</h2><p>진영 공식 유튜브 채널과 BH엔터테인먼트 공식 유튜브·인스타그램·네이버 블로그, GOT7 공식 유튜브, 이전 소속사 JYP ACTORS 인스타그램에 올라온 콘텐츠를 모았습니다. 유튜브는 여기서 바로 재생되고, 인스타그램과 블로그는 원본으로 이동합니다.</p></div>
   <div class="tabs" id="bhtabs"></div>
   <div id="bhyt-wrap">
     <div class="bhlinks" id="ytlinks"></div>
     <div class="ycats" id="bhcats"></div>
     <div class="yts" id="bhyt"></div>
     <div class="morebar"><button class="more" id="bhmore" onclick="bhlim+=20;renderBH()">더보기</button><button class="more" id="bhless" onclick="bhlim=20;renderBH();$('#bhyt-wrap').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
+  </div>
+  <div id="bhbb-wrap">
+    <div class="bhlinks"><a href="https://store.dearu.com/BH/home/startalk/PRO1730679056LDtW3/buying?lang=ko&amp;currency=KRW" target="_blank" rel="noopener">BH 버블 박진영 구독하기 ↗</a></div>
+    <div class="bbl">
+      <a class="bbi" href="https://store.dearu.com/BH/home/startalk/PRO1730679056LDtW3/buying?lang=ko&amp;currency=KRW" target="_blank" rel="noopener"><img src="images/bubble.jpg" alt="BH 버블 박진영" loading="lazy"></a>
+      <div>
+      <p>진영이 보내는 메시지와 사진, 라이브를 받아 보고 답장도 보낼 수 있는 유료 구독 서비스입니다.</p>
+      <dl>
+        <dt>이용권</dt><dd>월 4,500원, 매월 자동 결제 (2026. 12 웹 스토어 기준)</dd>
+        <dt>이용 방법</dt><dd>구독 페이지에서 이용권을 산 뒤 bubble for BHEnt. 앱에서 이용합니다.</dd>
+        <dt>메시지</dt><dd>메시지와 라이브는 정해진 날짜 없이 비정기적으로 옵니다.</dd>
+        <dt>구독 취소</dt><dd>앱을 지워도 구독은 취소되지 않습니다. 웹 스토어의 MY메뉴에서 취소합니다.</dd>
+        <dt>주의</dt><dd>버블의 메시지, 사진, 영상, 음성은 구독자 전용이라 외부로 유출하면 안 됩니다.</dd>
+      </dl>
+      </div>
+    </div>
   </div>
   <div id="bhbl-wrap">
     <div class="bhlinks"><a href="https://blog.naver.com/bhent" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.9 12.5 9.9 6.8H6.6v10.4h3.5v-5.7l4 5.7h3.3V6.8h-3.5z"/></svg>BH 네이버 블로그 ↗</a></div>
@@ -616,7 +640,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 </main>
 
-<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 25<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
+<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 28<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -644,16 +668,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=d89b5838"></script>
-<script src="data/film.js?v=5549ef20"></script>
+<script src="data/music.js?v=d104512e"></script>
+<script src="data/film.js?v=1b848b64"></script>
 <script src="data/interview.js?v=b8ab4bdf"></script>
-<script src="data/official.js?v=f04a4286"></script>
-<script src="data/concerts.js?v=389d27b8"></script>
+<script src="data/official.js?v=7dde3584"></script>
+<script src="data/concerts.js?v=95b7a2fa"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
-<script src="data/picks.js?v=5a55a090"></script>
-<script src="data/recv.js?v=02e8d4f1"></script>
-<script src="data/en.js?v=fb41ce49"></script>
+<script src="data/picks.js?v=3f817c22"></script>
+<script src="data/recv.js?v=ff57b869"></script>
+<script src="data/en.js?v=6ff128a9"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -793,7 +817,7 @@ function renderL(){
 
 /* ---------- FILM ---------- */
 const OTT = t => OTTS[t] ? `<span class="ott" title="OTT 2026.12 기준">${[...OTTS[t]].map(c=>OTTN[c]).join(' · ')}</span>` : '';
-function card(id,yr,nm,rl,src,btns){
+function card(id,yr,nm,rl,src,btns,play){   // play: 썸네일을 눌렀을 때 실행할 코드(선택, 연속재생 카드)
   // id 앞에 '!'가 붙으면 퍼가기가 막힌 영상 → 유튜브 새 창으로 열기
   // id가 'ig:코드'면 인스타그램 게시물 → 인스타 썸네일, 누르면 인스타그램 새 창
   if (id.startsWith('ig:')) { const c=id.slice(3);
@@ -801,8 +825,9 @@ function card(id,yr,nm,rl,src,btns){
     <div class="th" style="background-image:url(${ADTH.has(c)?`images/ad/${c}.jpg`:`https://www.instagram.com/p/${c}/media/?size=l`});background-position:center 25%"><span class="pbadge igb">${IGI}</span><span class="play"></span></div>
     <div class="bd"><span class="src ig">${IGI}${src} ↗</span><span class="yr">${yr}</span><span class="nm">${nm}</span>${rl?`<span class="rl">${rl}</span>`:''}
     ${btns||''}</div></div>`; }
-  const ext = id.startsWith('!'), v = ext ? id.slice(1) : id;
-  const go = ext ? `window.open('https://www.youtube.com/watch?v=${v}','_blank','noopener')` : `openM('${v}','${JQ(nm)}')`;
+  // id 뒤에 '@초'를 붙이면 그 시간부터 재생
+  const ext = id.startsWith('!'), [v,t] = (ext ? id.slice(1) : id).split('@');
+  const go = play || (ext ? `window.open('https://www.youtube.com/watch?v=${v}','_blank','noopener')` : `openM('${v}','${JQ(nm)}'${t?`,'',${t}`:''})`);
   if (ext) src += ' · 유튜브에서 보기 ↗';
   return `<div class="vc" onclick="${go}">
     <div class="th" style="background-image:url(${ADTH.has(v)?`images/ad/${v}.jpg`:TH(v)})"><span class="play"></span></div>
@@ -902,16 +927,18 @@ function renderBL(){
 }
 renderBL();
 let bhtab='진영 유튜브', bhcat='전체', bhlim=20;
-const YTSRC={'진영 유튜브':pjyyt,'BH 유튜브':bhyt,'BH 인스타':bhig,'JYP 인스타':jypig};
+const YTSRC={'진영 유튜브':pjyyt,'BH 유튜브':bhyt,'BH 인스타':bhig,'GOT7 유튜브':g7yt,'JYP 인스타':jypig};
 const YTLNK={'진영 유튜브':'<a href="https://www.youtube.com/@jinyounggg" target="_blank" rel="noopener">박진영 PJY 유튜브 채널 ↗</a>',
   'BH 인스타':'<a href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener">'+IGI+'@bhent_official ↗</a>',
+  'GOT7 유튜브':'<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 ↗</a>',
   'JYP 인스타':'<a href="https://www.instagram.com/jypactors_official/" target="_blank" rel="noopener">'+IGI+'@jypactors_official ↗</a><span class="ytnote">BH 이적 전 소속사(2015~2020) · 지금은 업데이트되지 않는 계정입니다</span>',
   'BH 유튜브':'<a href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLl5Op18rRk4guWuyeHIR9VY983HG9B-ZD" target="_blank" rel="noopener">BH ParkJinYoung 재생목록 (공식) ↗</a><a href="https://www.youtube.com/playlist?list=PLN8B_uQlGnKQ" target="_blank" rel="noopener">BH ParkJinYoung 재생목록 (아카이브) ↗</a>'};
 function renderBH(){
-  const n={'진영 유튜브':pjyyt.length,'BH 유튜브':bhyt.length,'BH 인스타':bhig.length,'BH 블로그':bh.length,'JYP 인스타':jypig.length}, Y=YTSRC[bhtab];
-  $('#bhtabs').innerHTML = Object.keys(n).map(k=>`<button class="tab ${k===bhtab?'on':''}" onclick="bhtab='${k}';bhcat='전체';bhlim=20;renderBH()">${k}</button>`).join('');
+  const n=['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','GOT7 유튜브','JYP 인스타'], Y=YTSRC[bhtab];
+  $('#bhtabs').innerHTML = n.map(k=>`<button class="tab ${k===bhtab?'on':''}" onclick="bhtab='${k}';bhcat='전체';bhlim=20;renderBH()">${k}</button>`).join('');
   $('#bhyt-wrap').style.display = Y ? '' : 'none';
-  $('#bhbl-wrap').style.display = Y ? 'none' : '';
+  $('#bhbl-wrap').style.display = bhtab==='BH 블로그' ? '' : 'none';
+  $('#bhbb-wrap').style.display = bhtab==='진영 버블' ? '' : 'none';
   if(!Y) return;
   $('#ytlinks').innerHTML = YTLNK[bhtab];
   const IG=/인스타/.test(bhtab);
@@ -1046,13 +1073,16 @@ renderP();
 /* ---------- RECOMMENDED VIDEOS (추천 영상) ---------- */
 let rtab = "영상 모음", rcat = '전체', rlim = 12;
 // V LIVE 카드: vlivearchive로 연결 · 10번째 칸 [[번호,"이름"]…]은 한 카드로 묶은 영상 버튼, 11번째 칸은 시리즈 영상 목록 · 썸네일은 보관 사이트(또는 네이버 원본) → images/vlive/번호.jpg(원본이 png면 .png) → 빈 자리(V LIVE 글자) 순서
-const vlCard = v => `<div class="vc" onclick="${v[8]==='편집본'?`openM('${v[7]}',this.querySelector('.nm').textContent)`:`window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')`}">
-    <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
-    <div class="bd"><span class="src">${v[4]} · ${v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">V LIVE</span>${(v[7]&&v[8]!=='편집본')||(v[9]||[]).length?`<div class="btns">${v[7].includes(',')?plBtns([v[7],'','pl'],v[3]):v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}${epList([,,v[3],,,,v[10]])}</div></div>`;
+const vlCard = v => `<div class="vc" onclick="${(v[7]||'').includes(',')?`openM('${v[7]}','${JQ(v[3])} · 연속재생','ids')`:v[8]==='편집본'?`openM('${v[7]}',this.querySelector('.nm').textContent)`:`window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')`}">
+    <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.style.objectPosition='50% 39%'" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
+    <div class="bd"><span class="src">${v[4]} · ${(v[7]||'').includes(',')?'유튜브 연속재생':v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">V LIVE</span>${(v[7]&&v[8]!=='편집본')||(v[9]||[]).length?`<div class="btns">${v[7].includes(',')?plBtns([v[7],'','pl'],v[3]):v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}${epList([,,v[3],,,,v[10]])}</div></div>`;
 const RTABS = ['영상 모음','추천 팬계정'];
 // 영상 모음 = recv 의 "GOT7 콘텐츠" + "V LIVE" 를 합친 것 · 소분류는 출처(채널) 기준(recvCats, data/recv.js)
 const rAll = [...recv['GOT7 콘텐츠'].map(v=>({v,ch:v[4]})), ...recv['V LIVE'].map(v=>({v,vl:1,ch:v[4]}))];
 rAll.forEach(x=>{ const K = Object.keys(recvCats); x.c = K.find(k=>recvCats[k].includes(x.v[0])) || K.find(k=>recvCats[k].includes(x.ch)); });
+// 최신순 정렬: 연도 칸의 마지막 날짜 기준 (기간이면 끝나는 날, 연도만 있으면 같은 해의 날짜 있는 카드 뒤, 같은 날짜는 data/recv.js 순서)
+const rDay = s => { const m = s.match(/\d{4}(?:\.\d{2}){0,2}/g); return m ? m[m.length-1].replace(/\./g,'').padEnd(8,'0') : '0'; };
+rAll.sort((a,b) => rDay(b.v[1]).localeCompare(rDay(a.v[1])));
 const rCount = k => k==='영상 모음' ? rAll.length : recv[k].length;
 function renderR(){
   const fan = rtab==='추천 팬계정', L = rAll.filter(x=>rcat==='전체'||x.c===rcat);
@@ -1065,16 +1095,16 @@ function renderR(){
     $('#rmore').textContent = `더보기 (${Math.min(rlim,L.length)} / ${L.length})`;
   }
   $('#rtabs').innerHTML = RTABS.map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${rCount(k)}</small></button>`).join('');
-  const g7 = !fan && (rcat==='전체'||rcat==='GOT7 공식'), vl = !fan && L.some(x=>x.vl && x.v[8]!=='편집본');
-  $('#rlinks').innerHTML = (g7 ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLM7lOFiaUSYY" target="_blank" rel="noopener">GOT2DAY 유튜브 재생목록 ↗</a>` : '')
+  const g7 = !fan && (rcat==='전체'||rcat==='GOT7 JYP'), vl = !fan && L.some(x=>x.vl && x.v[8]!=='편집본');
+  $('#rlinks').innerHTML = (g7 ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLM7lOFiaUSYY" target="_blank" rel="noopener">V LIVE 유튜브 재생목록 ↗</a>` : '')
     + (vl ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '');
   $('#rlinks').style.display = g7 || vl ? '' : 'none';
   $('#rgrid').className = rtab==='추천 팬계정' ? 'rfans' : 'grid';
   $('#rgrid').innerHTML = fan
     ? recv[rtab].map(c=>`<a class="rfan" href="https://www.youtube.com/@${c[0]}" target="_blank" rel="noopener"><b>${c[1]}</b><i>@${c[0]}</i><em>채널 바로가기 ↗</em></a>`).join('')
     : L.slice(0,rlim).map(({v,vl})=>vl ? vlCard(v) : card(v[0],v[1],v[2],v[3],v[4],
-        (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='pl'?plBtns(b,v[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(v[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')
-        + epList(v))).join('');
+        (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='pl'?plBtns(b,v[2]):b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${YTI}${b[1]} ↗</a>`:`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(v[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')
+        + epList(v), v[5]&&v[5][0]&&v[5][0][2]==='pl' && `openM('${v[5][0][0]}','${JQ(v[2])} · ${v[5][0][1]?JQ(v[5][0][1])+' ':''}연속재생','${v[5][0][0].includes(',')?'ids':'pl'}')`)).join('');
 }
 renderR();
 
@@ -1108,7 +1138,7 @@ const SUBNAV = {
   film: ['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오','방송 예능','유튜브','라디오','오디오북'].filter(k=>film[k]),
   interview: [...document.querySelectorAll('#interview h3.sub')].map(h=>h.textContent),
   concert: Object.keys(concerts),
-  bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','JYP 인스타'],
+  bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','GOT7 유튜브','JYP 인스타'],
   awards: ['전체','수상','후보','시상'],
   picks: Object.keys(picks),
   recv: RTABS,

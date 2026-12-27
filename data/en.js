@@ -42,15 +42,15 @@ const EN_UI = {
   // 메뉴 · 섹션 제목
   "프로필":"Profile", "디스코그래피":"Discography", "공연":"Concerts", "필모그래피":"Filmography",
   "화보 & 인터뷰":"Photoshoots & Interviews", "공식 채널":"Official Channels", "수상 내역":"Awards",
-  "취향":"Taste", "진영웹진":"Jinyoung Webzine", "추천 영상":"Recommended Videos", "GOT7의 레알타이 (XtvN)":"GOT7's Real Thai (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막":"Thailand travel reality show · 13 episodes · Thai subtitles", "True CJ Creations 공식":"True CJ Creations (official)", "GOT7 공식 유튜브 채널 (현재)":"GOT7 official YouTube channel (current)", "GOT7 JYP 시절 유튜브 채널":"GOT7 YouTube channel (JYP era)", "진영 GOT2DAY 연속재생":"Jinyoung GOT2DAY · play all", "진영 GOT2DAY 18편 연속재생":"Play all 18 Jinyoung GOT2DAY episodes", "GOT2DAY 유튜브 재생목록":"GOT2DAY YouTube playlist", "딩고뮤직 GOT7 편":"Dingo Music × GOT7", "킬링보이스":"Killing Voice", "라이브":"Live", "인터뷰":"Interview", "댄스 8편":"Dance · 8 videos", "딩고 뮤직 공식":"Dingo Music official", "AURA 촬영현장 비하인드":"AURA behind the scenes", "AURA 블라인드 안무":"AURA blindfolded choreography", "Lullaby 잭팟라이브":"Lullaby Jackpot Live", "100초 댄스":"100-second dance", "YOU ARE 밴라이브":"YOU ARE Van Live", "채팅 인터뷰":"Chat interview", "Never Ever 쿠킹라이브":"Never Ever Cooking Live", "BH ParkJinYoung 재생목록 (아카이브)":"BH ParkJinYoung playlist (archive)", "GOT2DAY · 진영 출연편 모음":"GOT2DAY · Jinyoung episodes", "진영이 나온 회차만 18편":"18 episodes featuring Jinyoung", "프사모음":"Profile Pictures",
+  "취향":"Taste", "진영웹진":"Jinyoung Webzine", "추천 영상":"Recommended Videos", "GOT7의 레알타이 (XtvN)":"GOT7's Real Thai (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막":"Thailand travel reality show · 13 episodes · Thai subtitles", "True CJ Creations 공식":"True CJ Creations (official)", "GOT7 공식 유튜브 채널 (현재)":"GOT7 official YouTube channel (current)", "GOT7 JYP 시절 유튜브 채널":"GOT7 YouTube channel (JYP era)", "진영 GOT2DAY 연속재생":"Jinyoung GOT2DAY · play all", "진영 GOT2DAY 18편 연속재생":"Play all 18 Jinyoung GOT2DAY episodes", "유튜브 연속재생":"YouTube play all", "V LIVE 유튜브 재생목록":"V LIVE YouTube playlist", "딩고뮤직 GOT7 편":"Dingo Music × GOT7", "킬링보이스":"Killing Voice", "라이브":"Live", "인터뷰":"Interview", "댄스 8편":"Dance · 8 videos", "딩고 뮤직 공식":"Dingo Music official", "AURA 촬영현장 비하인드":"AURA behind the scenes", "AURA 블라인드 안무":"AURA blindfolded choreography", "Lullaby 잭팟라이브":"Lullaby Jackpot Live", "100초 댄스":"100-second dance", "YOU ARE 밴라이브":"YOU ARE Van Live", "채팅 인터뷰":"Chat interview", "Never Ever 쿠킹라이브":"Never Ever Cooking Live", "BH ParkJinYoung 재생목록 (아카이브)":"BH ParkJinYoung playlist (archive)", "GOT2DAY · 진영 출연편 모음":"GOT2DAY · Jinyoung episodes", "진영이 나온 회차만 18편":"18 episodes featuring Jinyoung", "프사모음":"Profile Pictures",
   // 섹션 소개
   "솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡, 진영이 작사 · 작곡에 참여한 곡을 모았습니다. 곡을 누르면 바로 재생됩니다.":
     "Solo releases and OSTs, Jinyoung's solo tracks on GOT7 · JJ Project albums, and the songs he co-wrote. Click a song to play it.",
   "단독 콘서트와 팬미팅 일정을 모았습니다. 영상은 공연 비하인드입니다.":"Solo concerts and fan meetings. The videos are concert behind-the-scenes.",
   "공식 채널에 공개된 예고편과 클립입니다. 영화는 리뷰 영상도 함께 걸었습니다.":"Trailers and clips from official channels. Films also include review videos.",
   "매거진별로 화보 영상, 인터뷰 기사, BH 촬영 비하인드를 한 카드에 묶었습니다.":"Each card bundles a magazine's photoshoot video, interview article and BH behind-the-scenes.",
-  "진영 공식 유튜브 채널과 BH엔터테인먼트 공식 유튜브·인스타그램·네이버 블로그, 이전 소속사 JYP ACTORS 인스타그램에 올라온 진영 콘텐츠를 모았습니다. 유튜브는 여기서 바로 재생되고, 인스타그램과 블로그는 원본으로 이동합니다.":
-    "Jinyoung content from his official YouTube channel, BH Entertainment's YouTube, Instagram and Naver blog, and his former agency JYP ACTORS' Instagram. YouTube videos play right here; Instagram and blog posts open the original.",
+  "진영 공식 유튜브 채널과 BH엔터테인먼트 공식 유튜브·인스타그램·네이버 블로그, GOT7 공식 유튜브, 이전 소속사 JYP ACTORS 인스타그램에 올라온 콘텐츠를 모았습니다. 유튜브는 여기서 바로 재생되고, 인스타그램과 블로그는 원본으로 이동합니다.":
+    "Content from Jinyoung's official YouTube channel, BH Entertainment's YouTube, Instagram and Naver blog, the official GOT7 YouTube channel, and his former agency JYP ACTORS' Instagram. YouTube videos play right here; Instagram and blog posts open the original.",
   "배우 박진영의 수상과 주요 후보, 시상자로 선 무대를 모았습니다.":"Awards, major nominations and award-presenting moments of actor Park Jinyoung.",
   "진영이 추천한 영화·드라마와 음악, 그리고 추천하거나 읽은 책을 모았습니다.":"Movies, dramas and music Jinyoung recommended, and books he recommended or read.",
   "진영이 SNS 계정에 걸었던 프로필 사진을 계정별로 모았습니다. 원본을 찾지 못한 시기는 날짜만 남겼습니다.":"Profile pictures Jinyoung used on his social accounts. Periods without a found image show the date only.",
@@ -376,6 +376,17 @@ const EN_UI = {
   "아시아경제":"Asia Economy",
   "맥스무비":"Maxmovie",
   "헤럴드뮤즈":"Herald Muse",
+  "진영 버블":"Jinyoung bubble", "GOT7 유튜브":"GOT7 YouTube", "GOT7 공식 유튜브 채널":"GOT7 official YouTube channel", "BH 버블 박진영 구독하기":"Subscribe to Park Jinyoung on BH bubble", "진영이 보내는 메시지와 사진, 라이브를 받아 보고 답장도 보낼 수 있는 유료 구독 서비스입니다.":"A paid subscription service where you receive messages, photos and lives from Jinyoung and can reply to him.", "이용권":"Pass", "월 4,500원, 매월 자동 결제 (2026. 12 웹 스토어 기준)":"4,500 KRW per month, renews automatically (web store, as of Dec 2026)", "이용 방법":"How to use", "구독 페이지에서 이용권을 산 뒤 bubble for BHEnt. 앱에서 이용합니다.":"Buy a pass on the subscription page, then use it in the bubble for BHEnt. app.", "메시지":"Messages", "메시지와 라이브는 정해진 날짜 없이 비정기적으로 옵니다.":"Messages and lives come irregularly, with no fixed schedule.", "구독 취소":"Cancelling", "앱을 지워도 구독은 취소되지 않습니다. 웹 스토어의 MY메뉴에서 취소합니다.":"Deleting the app does not cancel the subscription. Cancel it from the MY menu in the web store.", "주의":"Note", "버블의 메시지, 사진, 영상, 음성은 구독자 전용이라 외부로 유출하면 안 됩니다.":"Messages, photos, videos and voice notes on bubble are for subscribers only and must not be shared elsewhere.",
+  "〈Present : YOU〉 전 7화":"All 7 episodes of 〈Present : YOU〉", "〈DYE〉와 〈Last Piece〉는 한 편씩":"One episode each from 〈DYE〉 and 〈Last Piece〉", "〈Present : YOU〉 재생목록":"〈Present : YOU〉 playlist",
+  "진영 라이브":"Jinyoung Lives", "진영의 'Never Ever' Game Time (3분 미리보기)":"Jinyoung's 'Never Ever' Game Time (3-min preview)", "JB, 진영의 뽐녕나잇🌴🍑 (3분 미리보기)":"JB, Jinyoung's Bbomnyoung Night 🌴🍑 (3-min preview)", "GOT7 mission clear (진영 & 영재)":"GOT7 mission clear (Jinyoung & Youngjae)", "94년생 동갑내기 (마크 & 진영)":"94년생 동갑내기 (Mark & Jinyoung)", "Def.🌴 & 녕나잇🍑 (JB & 진영)":"Def.🌴 & 녕나잇🍑 (JB & Jinyoung)", "왕개박개 (잭슨 & 진영)":"왕개박개 (Jackson & Jinyoung)", "[ #GOT7NOW ] 리허설 가기 전 녕겸🐥 (진영 & 유겸)":"[ #GOT7NOW ] 리허설 가기 전 녕겸🐥 (Jinyoung & Yugyeom)", "💚 (마크 & 진영)":"💚 (Mark & Jinyoung)", "💚 (진영 & 유겸)":"💚 (Jinyoung & Yugyeom)",
+  "SPUR 인터뷰":"SPUR interview",
+  "아이돌 라디오 유니버스":"IDOL RADIO UNIVERSE",
+  "2026.12.25에 올라온 모음 영상의 17분 39초부터":"From 17:39 of a compilation uploaded 2026.12.25",
+  "친한친구 방송반, 영재의 친한친구 속 진영":"Jinyoung on Best Friend radio shows",
+  "LAST PIECE 안무 연습":"LAST PIECE dance practice",
+  "진영은 WAVE":"Jinyoung on WAVE",
+  "멤버별 수록곡 소개":"Members introduce the tracks",
+  "킬링파트 모아보기":"Killing parts compilation",
   "잭슨":"Jackson", "영재":"Youngjae", "그날 (진영)":"The Day (Jinyoung)",
   "영상 모음":"Videos",
   "웹 예능":"Web variety",

@@ -120,6 +120,7 @@ const lives = {
     ["kZ6et9sanKQ","2026.05.29 · KBS","리무진서비스 EP.217","당신은 참.. (성시경) · All of Me (John Legend) · 거짓말 거짓말 거짓말 (이적)","KBS Kpop"],
     ["to3sjq-CAvA","2026.05.29","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 들어봐! 유리의 숲 2","들어봐! 유리의 숲",[["3Vr33LwOK-E","1시간 반복 재생 · 딩고 팝핀"]]],
     ["Lho0YdTRqwc","2025.06.06","City Of Stars (with 이재인 · 정용화)","원곡: Ryan Gosling & Emma Stone · 정용화의 엘피룸 EP.08","정용화의 엘피룸 LP Room"],
+    ["2rNXtFeIevY@1059","2022.04.07 · MBC 라디오","서른 즈음에","원곡: 김광석 · GOT7 영재의 친한친구 · 2026.12.25에 올라온 모음 영상의 17분 39초부터","아이돌 라디오 유니버스"],
     ["0IMwrLxImmo","2021.03.25 · 인스타 라이브","At My Worst 외 3곡 (기타 커버)","At My Worst (Pink Sweat$)<br>comethru (Jeremy Zucker)<br>Shallow (Lady Gaga & Bradley Cooper)<br>Best Part (Daniel Caesar & H.E.R.)","rcsj9909"],
     ["6Xg8w_XzysM","2018.12.02 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
     ["rVUlHPx3ta4","2018.11.25 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"],

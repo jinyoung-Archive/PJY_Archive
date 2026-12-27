@@ -36,6 +36,61 @@ const pjyyt = [
   ["27XT0bgcM_Y", "2025.12.07", "음악", "ParkJinYoung(박진영) - 'Christmas Fever' SONG CLIP Teaser🌲"]
 ];
 
+// GOT7 유튜브(@GOT7_isourname, 2021년부터 쓰는 채널) 영상 전체 + 진영이나 단체가 나온 쇼츠 — 2026.12.28 기준, 예약 작업 대상 아님
+const g7yt = [
+  ["r3Glsb_zH2M", "2025.07.21", "비하인드", "2025 GOT7 CONCERT 'NESTFEST' in BANGKOK BEHIND FILM EP 2"],
+  ["M8WFPOXE9rs", "2025.07.21", "비하인드", "2025 GOT7 CONCERT 'NESTFEST' in BANGKOK BEHIND FILM EP 1"],
+  ["zhQg7m-O5Xs", "2025.07.15", "음악", "2025 GOT7 CONCERT 'NESTFEST' in BANGKOK HIGHLIGHT VIDEO"],
+  ["A27-iX6kk4s", "2025.05.09", "음악", "2025 GOT7 CONCERT 'NESTFEST' in BANGKOK RECAP VIDEO"],
+  ["alov54-wTBg", "2025.03.15", "비하인드", "2025 GOT7 CONCERT 〈NESTFEST〉 BEHIND FILM"],
+  ["o9oTZDdUDlc", "2025.03.05", "음악", "2025 GOT7 CONCERT 〈NESTFEST〉 RECAP VIDEO"],
+  ["TffQYb6Rhuc", "2025.03.05", "쇼츠", "2025 GOT7 CONCERT 〈NESTFEST〉 RECAP VIDEO #갓세븐 #GOT7 #NESTFEST #GOT7_NESTFEST"],
+  ["E0PKiIU50Lk", "2025.02.27", "비하인드", "GOT7 'PYTHON' 음악 방송 비하인드ㅣMUSIC SHOW Behind The Scenes"],
+  ["IZgXv8OB6mE", "2025.02.16", "비하인드", "2025 GOT7 CONCERT 'NESTFEST' VCR Behind The Scenes"],
+  ["o-TRBPWeZWY", "2025.02.13", "비하인드", "GOT7 'PYTHON' MV Behind The Scenes"],
+  ["nL88mOfHBSA", "2025.02.08", "음악", "GOT7 'PYTHON' Dance Practice (Husband ver.)"],
+  ["7Gb-lc0TyqY", "2025.02.07", "비하인드", "GOT7 [WINTER HEPTAGON] Recording Behind"],
+  ["Pss9bjQYToM", "2025.02.07", "음악", "GOT7 'PYTHON' MV (Performance ver.)"],
+  ["7_R1RqFVQVM", "2025.02.05", "음악", "GOT7 'PYTHON' Dance Practice (Fix ver.)"],
+  ["XTJq5Vf8wHQ", "2025.01.29", "쇼츠", "Love me, hold on me like a python🐍#GOT7 #갓세븐 #MARK #JINYOUNG #IVE #아이브 #LEESEO #PYTHON #GOT7_PYTHON"],
+  ["5ZRtOMRHqm4", "2025.01.27", "쇼츠", "𝑫𝒐𝒄𝒕𝒐𝒓! 𝑫𝒐𝒄𝒕𝒐𝒓! hold on me like a #PYTHON🐍 #JACKSON #JINYOUNG #ZB1 #제로베이스원 #ZHANGHAO #GOT7_PYHTON"],
+  ["B8uBWaf0OVM", "2025.01.26", "쇼츠", "hold on me like a python🐍 #GOT7 #갓세븐 #JACKSON #잭슨 #JINYOUNG #진영 #YOUNGJAE #영재 #PYTHON #GOT7_PYTHON"],
+  ["C55MD4P2F1o", "2025.01.25", "쇼츠", "파이톤미노🫨🫨 #GOT7 #갓세븐 #PYTHON #GOT7_PYTHON"],
+  ["IzBu4Z-d4zM", "2025.01.23", "비하인드", "GOT7 [WINTER HEPTAGON] Jacket Behind The Scenes"],
+  ["4d5C_PQl8Tg", "2025.01.20", "음악", "GOT7 'PYTHON' MV"],
+  ["w8iak1Am8kk", "2025.01.20", "쇼츠", "GOT7 'PYTHON' MV  #GOT7 #갓세븐 #PYTHON #GOT7_PYTHON #WINTER_HEPTAGON #GOT7_WINTER_HEPTAGON"],
+  ["dNO0INyliyo", "2025.01.20", "쇼츠", "GOT7 'PYTHON' MV  #GOT7 #갓세븐 #PYTHON #GOT7_PYTHON #WINTER_HEPTAGON #GOT7_WINTER_HEPTAGON"],
+  ["KNXaPUVlaXU", "2025.01.17", "음악", "GOT7 'PYTHON' MV TEASER"],
+  ["7tUPLqEhxcU", "2025.01.15", "음악", "GOT7 【WINTER HEPTAGON】 HIGHLIGHT MEDLEY"],
+  ["4nHKAyh-uUE", "2022.08.05", "비하인드", "[GOT7 IS OUR NAME] episode.17 GOT7 EP 《GOT7》 Press Conference"],
+  ["FIdjGSx0Dqk", "2022.08.03", "비하인드", "[GOT7 IS OUR NAME] episode.16 FANCON 【HOMECOMING】 Behind The Scene (3)"],
+  ["-VHiDfJ4epE", "2022.08.01", "비하인드", "[GOT7 IS OUR NAME] episode.15 FANCON 【HOMECOMING】 Behind The Scene (2)"],
+  ["OqShyfS5ceQ", "2022.07.29", "비하인드", "[GOT7 IS OUR NAME] episode.14 FANCON 【HOMECOMING】 Behind The Scene (1)"],
+  ["FiYGd9bl1aI", "2022.07.27", "비하인드", "[GOT7 IS OUR NAME] episode.13 FANCON 【HOMECOMING】 Practice Behind The Scene"],
+  ["sJILCgfw7Zs", "2022.07.25", "비하인드", "[GOT7 IS OUR NAME] episode.12 Music Video Behind The Scene (2)"],
+  ["Bz4USFeRaT8", "2022.07.22", "비하인드", "[GOT7 IS OUR NAME] episode.11 Music Video Behind The Scene (1)"],
+  ["9Pt5RypyzrM", "2022.07.20", "비하인드", "[GOT7 IS OUR NAME] episode.10 Dance Practice Behind The Scene (3)"],
+  ["d6VFnd26JDs", "2022.07.18", "비하인드", "[GOT7 IS OUR NAME] episode.09 Dance Practice Behind The Scene (2)"],
+  ["J46uSksyoAY", "2022.07.15", "비하인드", "[GOT7 IS OUR NAME] episode.08 Dance Practice Behind The Scene (1)"],
+  ["QlQqcJyhxqg", "2022.07.13", "비하인드", "[GOT7 IS OUR NAME] episode.07 Drawing by.GOT7"],
+  ["1NeP7GuaU24", "2022.07.11", "비하인드", "[GOT7 IS OUR NAME] episode.06 Concept Photo Behind The Scene (4)"],
+  ["6UWTK3fOf9w", "2022.07.07", "비하인드", "[GOT7 IS OUR NAME] episode.05 Concept Photo Behind The Scene (3)"],
+  ["cPI47DCKPdE", "2022.07.05", "비하인드", "[GOT7 IS OUR NAME] episode.04 Concept Photo Behind The Scene (2)"],
+  ["yKodAVjRW1o", "2022.07.01", "비하인드", "[GOT7 IS OUR NAME] episode.03 Concept Photo Behind The Scene (1)"],
+  ["kIFuVLBkXAM", "2022.06.29", "비하인드", "[GOT7 IS OUR NAME] episode.02 Recording Behind The Scene (2)"],
+  ["f0vCNGJ9wt8", "2022.06.27", "비하인드", "[GOT7 IS OUR NAME] episode.01 Recording Behind The Scene (1)"],
+  ["ZRUMyQfMWVw", "2022.06.24", "음악", "GOT7 \"NANANA\" Choreography Practice Video"],
+  ["3Iqacp1LzIc", "2022.06.22", "비하인드", "GOT7 ‘HOMECOMING’ 2022 FANCON VCR"],
+  ["-p-m-fw7UjM", "2022.06.20", "비하인드", "GOT7 EP 《GOT7》 UNBOXING🎁"],
+  ["swFZYdbSnmI", "2022.06.13", "음악", "GOT7 \"NANANA\" Performance Video"],
+  ["IZ0oQ6nzKxo", "2022.05.23", "음악", "GOT7 \"NANANA\" OFFICIAL M/V"],
+  ["BQs5LdgmFso", "2022.05.20", "음악", "GOT7 EP 《GOT7》 'NANANA' M/V TRAILER"],
+  ["wqvrwbAtKHQ", "2022.05.18", "음악", "GOT7 EP 《GOT7》 HIGHLIGHT MEDLEY"],
+  ["2XXGsafpoqk", "2021.02.27", "비하인드", "GOT7 \"ENCORE\" M/V - BEHIND THE SCENES"],
+  ["tAe0yUEzAaI", "2021.02.20", "음악", "GOT7 \"ENCORE\" OFFICIAL M/V"],
+  ["xVuQNHazJdk", "2021.02.19", "음악", "GOT7 \"ENCORE\" M/V TEASER"]
+];
+
 const bhyt = [
   ["m97lMTkMElU", "2026.11.30", "비하인드", "[BHIND] 녕태웅의 피땀눈물~🩸💦🤞🏻 '100일의 거짓말' 마지막 촬영"],
   ["bTEbJrdE_Yc", "2026.11.20", "쇼츠", "미리 메리 크리스마스, Tiffany & Co."],
@@ -175,6 +230,7 @@ const bh = [
 ];
 
 const bhig = [
+  ["Dhaic3lH0o_", "2026.12.26", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN TAIPEI"],
   ["DhK741CGnnk", "2026.12.20", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN TOKYO"],
   ["Dgv-zvYoK0U", "2026.12.09", "소식", "사진", "[happycial] 독립유공자 후손 위해 굿네이버스에 5,100만 원 기부"],
   ["DgkkUVpErgp", "2026.12.05", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN MANILA"],
