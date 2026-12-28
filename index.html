@@ -678,7 +678,7 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=3011405f"></script>
-<script src="data/recv.js?v=c1f372c0"></script>
+<script src="data/recv.js?v=6bd68f4b"></script>
 <script src="data/en.js?v=9932a410"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
@@ -1077,7 +1077,7 @@ let rtab = "영상 모음", rcat = '전체', rlim = 12;
 // V LIVE 카드: vlivearchive로 연결 · 10번째 칸 [[번호,"이름"]…]은 한 카드로 묶은 영상 버튼, 11번째 칸은 시리즈 영상 목록 · 썸네일은 보관 사이트(또는 네이버 원본) → images/vlive/번호.jpg(원본이 png면 .png) → 빈 자리(V LIVE 글자) 순서
 const vlCard = v => `<div class="vc" onclick="${(v[7]||'').includes(',')?`openM('${v[7]}','${JQ(v[3])} · 연속재생','ids')`:v[8]==='편집본'?`openM('${v[7]}',this.querySelector('.nm').textContent)`:`window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')`}">
     <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.style.objectPosition='50% 39%'" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
-    <div class="bd"><span class="src">${v[4]} · ${(v[7]||'').includes(',')?'유튜브 연속재생':v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">V LIVE</span>${(v[7]&&v[8]!=='편집본')||(v[9]||[]).length?`<div class="btns">${v[7].includes(',')?plBtns([v[7],'','pl'],v[3]):v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}${epList([,,v[3],,,,v[10]])}</div></div>`;
+    <div class="bd"><span class="src">${v[4]} · ${(v[7]||'').includes(',')?'유튜브 연속재생':v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">V LIVE</span>${(v[7]&&v[8]!=='편집본')||(v[9]||[]).length?`<div class="btns">${v[7].includes(',')?plBtns([v[7],'','pl'],v[3]):v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}${epList([,,v[3],,,,v[10]],true)}</div></div>`;
 const RTABS = ['영상 모음','추천 팬계정'];
 // 영상 모음 = recv 의 "GOT7 콘텐츠" + "V LIVE" 를 합친 것 · 소분류는 출처(채널) 기준(recvCats, data/recv.js)
 const rAll = [...recv['GOT7 콘텐츠'].map(v=>({v,ch:v[4]})), ...recv['V LIVE'].map(v=>({v,vl:1,ch:v[4]}))];
@@ -1106,7 +1106,7 @@ function renderR(){
     ? recv[rtab].map(c=>`<a class="rfan" href="https://www.youtube.com/@${c[0]}" target="_blank" rel="noopener"><b>${c[1]}</b><i>@${c[0]}</i><em>채널 바로가기 ↗</em></a>`).join('')
     : L.slice(0,rlim).map(({v,vl})=>vl ? vlCard(v) : card(v[0],v[1],v[2],v[3],v[4],
         (v[5]?`<div class="btns">${v[5].map(b=>b[2]==='pl'?plBtns(b,v[2]):b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${YTI}${b[1]} ↗</a>`:`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(v[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')
-        + epList(v), v[5]&&v[5][0]&&v[5][0][2]==='pl' && `openM('${v[5][0][0]}','${JQ(v[2])} · ${v[5][0][1]?JQ(v[5][0][1])+' ':''}연속재생','${v[5][0][0].includes(',')?'ids':'pl'}')`)).join('');
+        + epList(v,true), v[5]&&v[5][0]&&v[5][0][2]==='pl' && `openM('${v[5][0][0]}','${JQ(v[2])} · ${v[5][0][1]?JQ(v[5][0][1])+' ':''}연속재생','${v[5][0][0].includes(',')?'ids':'pl'}')`)).join('');
 }
 renderR();
 
