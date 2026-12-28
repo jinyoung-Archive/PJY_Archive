@@ -13,8 +13,8 @@ const recvCats = {
   "GOT7 V LIVE":["GOT7 V LIVE"],   // GOT7 채널에서 진영이 혼자 또는 둘이 한 V LIVE (노션 7-1 목록, 2026.12.27)
   "V PICK!":["V PICK!"],
   "V COOKIE":["V COOKIE"],
-  "예능":["M2 공식","피키캐스트 공식","딩고 뮤직 공식","떰즈 (현 트리플 뷰) 공식","네이버 NOW. 공식","True CJ Creations 공식","MBC every1 공식","W KOREA 공식","JTBC Entertainment","ALL THE K-POP"],
-  "방송사":["MBCkpop","KBS Kpop","SBSKPOP 공식","tr1JfdQmErs"],
+  "웹예능":["M2 공식","피키캐스트 공식","딩고 뮤직 공식","떰즈 (현 트리플 뷰) 공식","네이버 NOW. 공식","W KOREA 공식"],
+  "방송사":["MBCkpop","KBS Kpop","SBSKPOP 공식","tr1JfdQmErs","True CJ Creations 공식","MBC every1 공식","JTBC Entertainment","ALL THE K-POP"],
   "디스패치":["Dispatch"],
   "배우 활동":["JYP ACTORS","V MOVIE"]
 };
