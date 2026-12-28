@@ -375,7 +375,7 @@ const EN_UI = {
   "이데일리":"Edaily",
   "아시아경제":"Asia Economy",
   "맥스무비":"Maxmovie",
-  "헤럴드뮤즈":"Herald Muse",
+  "헤럴드뮤즈":"Herald Muse", "언플러그드바바":"Unpluggedbaba", "천진난만한 미소의 배우 진영을 만나다":"Meeting Jinyoung, an actor with an innocent smile", "〈눈발〉 인터뷰":"A Stray Goat interview", "웹매거진 원문 페이지가 사라져 링크가 없습니다. 전문은 '인터뷰 전문' 버튼에서 볼 수 있습니다.":"The original web magazine page is gone, so there is no link. Tap the full interview button to read it.",
   "피렌체 출국 · RNX tv":"Departure for Florence · RNX tv",
   "주간아이돌 · 쇼챔피언 갓세븐 영상 모음":"GOT7 on Weekly Idol · Show Champion", "MBC every1 예능과 무대 클립 · 〈워킹잇홀리데이〉 클립 포함 · 200여 편":"MBC every1 variety and stage clips · includes ‘Working Eat Holiday’ clips · 200+ videos",
   // 아이돌룸 (2026.12.28)

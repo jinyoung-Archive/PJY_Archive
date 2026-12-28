@@ -179,6 +179,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 @media(min-width:760px){#mags .vc:has(.arsum[open]){display:grid;grid-template-columns:300px 1fr;align-items:start}}
 .ivt{margin-top:12px;padding:16px 18px;background:var(--bg);border-radius:12px;font-size:14.5px;line-height:1.85;max-height:75vh;overflow:auto;cursor:text;word-break:keep-all}
 .ivt p{margin:0 0 .95em}
+.ivt .ph img{display:block;width:100%;max-width:420px;border-radius:10px}
 .ivt .q{font-weight:700;color:var(--deep);margin-top:1.4em}
 .ivt .tt{font-family:"Paperlogy";font-weight:800;font-size:21px;line-height:1.4;color:var(--ink);margin:4px 0 .5em}
 .ivt .tt b{font-weight:inherit}
@@ -670,14 +671,14 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=d104512e"></script>
 <script src="data/film.js?v=c5ab90b5"></script>
-<script src="data/interview.js?v=166214ce"></script>
+<script src="data/interview.js?v=c98e664a"></script>
 <script src="data/official.js?v=032f9350"></script>
 <script src="data/concerts.js?v=3efc572e"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
-<script src="data/picks.js?v=3011405f"></script>
+<script src="data/picks.js?v=3da77842"></script>
 <script src="data/recv.js?v=37e7ee66"></script>
-<script src="data/en.js?v=b171ed85"></script>
+<script src="data/en.js?v=f114b4b0"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -870,6 +871,8 @@ async function togIV(btn,i){
         // 맨 첫 줄이 # 제목이면 잡지 타이틀, 바로 다음 문단은 서브타이틀(리드)
         const hd = /^#+\s*/.test(pa); pa = pa.replace(/^#+\s*/,'');
         const tt = /^#/.test(all[0]);
+        const ph = pa.match(/^!\[(.*?)\]\((images\/[\w\/.-]+)\)$/); // ![설명](images/…) 한 줄 = 사진
+        if (ph) return `<p class="ph"><img src="${ph[2]}" alt="${esc(ph[1])}" loading="lazy"></p>`;
         const cls = j===0 && hd ? 'tt' : j===1 && tt && !hd ? 'lead' : hd ? 'h' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : '';
         return `<p${cls?` class="${cls}"`:''}>${esc(pa).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;
       }).join('')
@@ -883,13 +886,13 @@ async function togIV(btn,i){
 $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv],i)=>{
   // v가 'img:주소'면 영상 대신 화보 사진을 썸네일로 쓰고, 누르면 첫 번째 기사 링크로 이동
   if (v && v.startsWith('img:')) {
-    const im = v.slice(4), go = links[0][1];
+    const im = v.slice(4), go = links[0] && links[0][1]; // 원문 링크가 없으면 사진을 눌렀을 때 인터뷰 전문을 펼침
     const lk2 = links.map(l=>l[1].startsWith('yt:')
       ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${JQ(mag)} · ${JQ(l[0])}')">${YTI}${l[0]}</button>`
       : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(l[1])}${l[0]} ↗</a>`).join('');
-    return `<div class="vc" onclick="window.open('${go}','_blank','noopener')">
+    return `<div class="vc" onclick="${go?`window.open('${go}','_blank','noopener')`:`this.querySelector('.ivb').click()`}">
     <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    <div class="btns">${lk2}${ivBtn(iv,i)}</div>${sumBox(isum(links.map(l=>l[1])))}${ivBox(iv)}</div></div>`;
+    <div class="btns">${lk2}${ivBtn(iv,i)}</div>${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}${ivBox(iv)}</div></div>`;
   }
   const lk = links.map(l=>l[1].startsWith('yt:')
     ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${JQ(mag)} · ${JQ(l[0])}')">${YTI}${l[0]}</button>`
@@ -899,7 +902,7 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv],i)=>{
     : `<div class="th nov"><span>${mag}</span></div>`;
   return `<div class="vc${v?'':' nolink'}" ${v?`onclick="openM('${v}','${JQ(mag)} · ${JQ(ttl)}')"`:''}>
     ${thumb}<div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    ${lk||iv?`<div class="btns">${lk}${ivBtn(iv,i)}</div>`:''}${sumBox(isum(links.map(l=>l[1])))}${ivBox(iv)}</div></div>`;
+    ${lk||iv?`<div class="btns">${lk}${ivBtn(iv,i)}</div>`:''}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}${ivBox(iv)}</div></div>`;
 }).join('');
 
 // th: 썸네일 칸을 붙일 때 사진이 없으면 보일 이름
