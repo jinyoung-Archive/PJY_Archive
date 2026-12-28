@@ -301,7 +301,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 @media (max-width:760px){.crt .cr,.crt .yr{display:none}.crm{display:block}.crt .rol{width:1%}.crt .rb{display:block;text-align:center;margin:0 0 4px}}
 .ptbl .yr{width:84px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:560px){.ptbl{font-size:13px}.ptbl th,.ptbl td{padding:10px 8px}.ptbl .no{width:30px}.ptbl .yr{width:56px}}
-.morebar{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.morebar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .morebar .more{margin:0}
 .ycats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .ycats button{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
@@ -576,7 +576,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="grid" id="mags"></div>
   <h3 class="sub">언론 인터뷰</h3>
   <div class="arts" id="iarts"></div>
-  <div class="morebar"><button class="more" id="amore" onclick="alim+=10;renderArts()">더보기</button><button class="more" id="aless" onclick="alim=10;renderArts();$('#iarts').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
+  <div class="morebar"><button class="more" id="amore" onclick="alim+=10;renderArts()">더보기</button><button class="more" id="aall" onclick="alim=9999;renderArts()">모두 펼치기</button><button class="more" id="aless" onclick="alim=10;renderArts();$('#iarts').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
 
 <!-- BH CHANNEL -->
@@ -587,7 +587,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
     <div class="bhlinks" id="ytlinks"></div>
     <div class="ycats" id="bhcats"></div>
     <div class="yts" id="bhyt"></div>
-    <div class="morebar"><button class="more" id="bhmore" onclick="bhlim+=20;renderBH()">더보기</button><button class="more" id="bhless" onclick="bhlim=20;renderBH();$('#bhyt-wrap').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
+    <div class="morebar"><button class="more" id="bhmore" onclick="bhlim+=20;renderBH()">더보기</button><button class="more" id="bhall" onclick="bhlim=9999;renderBH()">모두 펼치기</button><button class="more" id="bhless" onclick="bhlim=20;renderBH();$('#bhyt-wrap').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
   </div>
   <div id="bhbb-wrap">
     <div class="bhlinks"><a href="https://store.dearu.com/BH/home/startalk/PRO1730679056LDtW3/buying?lang=ko&amp;currency=KRW" target="_blank" rel="noopener">BH 버블 박진영 구독하기 ↗</a></div>
@@ -608,7 +608,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div id="bhbl-wrap">
     <div class="bhlinks"><a href="https://blog.naver.com/bhent" target="_blank" rel="noopener"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path fill="#fff" d="M13.9 12.5 9.9 6.8H6.6v10.4h3.5v-5.7l4 5.7h3.3V6.8h-3.5z"/></svg>BH 네이버 블로그 ↗</a></div>
     <div class="arts" id="bhblog"></div>
-    <div class="morebar"><button class="more" id="blmore" onclick="bllim+=10;renderBL()">더보기</button><button class="more" id="blless" onclick="bllim=10;renderBL();$('#bhbl-wrap').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
+    <div class="morebar"><button class="more" id="blmore" onclick="bllim+=10;renderBL()">더보기</button><button class="more" id="blall" onclick="bllim=9999;renderBL()">모두 펼치기</button><button class="more" id="blless" onclick="bllim=10;renderBL();$('#bhbl-wrap').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
   </div>
 </section>
 
@@ -626,14 +626,14 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
   <div class="grid" id="rgrid"></div>
-  <div class="morebar"><button class="more" id="rmore" onclick="rlim+=12;renderR()">더보기</button><button class="more" id="rless" onclick="rlim=12;renderR();$('#rtabs').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
+  <div class="morebar"><button class="more" id="rmore" onclick="rlim+=12;renderR()">더보기</button><button class="more" id="rall" onclick="rlim=9999;renderR()">모두 펼치기</button><button class="more" id="rless" onclick="rlim=12;renderR();$('#rtabs').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
 </section>
 
 <section id="picks">
   <div class="sh"><span class="no">08</span><h2>취향</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤습니다.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했습니다.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었습니다. 진심으로 감사드립니다.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영하겠습니다. 함께 만들어가면 좋겠습니다.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
-  <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
+  <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pall" onclick="plim=9999;renderP()">모두 펼치기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
 
 <!-- PROFILE PICS -->
@@ -681,7 +681,7 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=96894dd4"></script>
 <script src="data/recv.js?v=37e7ee66"></script>
-<script src="data/en.js?v=77843cc6"></script>
+<script src="data/en.js?v=67bfcb38"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -920,7 +920,7 @@ arts.sort((x,y)=>y[0].localeCompare(x[0]));
 let alim=10;
 function renderArts(){
   $('#iarts').innerHTML = arts.slice(0,alim).map(a=>artHTML(a,a[3])).join('');
-  $('#amore').style.display = arts.length>alim ? '' : 'none';
+  $('#aall').style.display = $('#amore').style.display = arts.length>alim ? '' : 'none';
   $('#aless').style.display = alim>10 ? '' : 'none';
   $('#amore').textContent = `더보기 (${Math.min(alim,arts.length)} / ${arts.length})`;
 }
@@ -928,7 +928,7 @@ renderArts();
 
 let bllim=10;
 function renderBL(){
-  $('#blmore').style.display = bh.length>bllim ? '' : 'none';
+  $('#blall').style.display = $('#blmore').style.display = bh.length>bllim ? '' : 'none';
   $('#blless').style.display = bllim>10 ? '' : 'none';
   $('#blmore').textContent = `더보기 (${Math.min(bllim,bh.length)} / ${bh.length})`;
   $('#bhblog').innerHTML = bh.slice(0,bllim).map((b,i)=>artHTML([b[1],String(bh.length-i).padStart(2,'0'),b[2],'blog.naver.com/bhent',`https://blog.naver.com/bhent/${b[0]}`,b[3]||''],'BH 블로그')).join('');
@@ -954,7 +954,7 @@ function renderBH(){
   const cats=(IG?['전체','비하인드','화보','음악·공연','작품','소식']:['전체','비하인드','쇼츠','VLOG·기타','음악']).filter(c=>c==='전체'||Y.some(v=>v[2]===c));
   $('#bhcats').innerHTML = cats.map(c=>`<button class="${c===bhcat?'on':''}" onclick="bhcat='${c}';bhlim=20;renderBH()">${c} ${c==='전체'?Y.length:Y.filter(v=>v[2]===c).length}</button>`).join('');
   const L = Y.filter(v=>bhcat==='전체'||v[2]===bhcat);
-  $('#bhmore').style.display = L.length>bhlim ? '' : 'none';
+  $('#bhall').style.display = $('#bhmore').style.display = L.length>bhlim ? '' : 'none';
   $('#bhless').style.display = bhlim>20 ? '' : 'none';
   $('#bhmore').textContent = `더보기 (${Math.min(bhlim,L.length)} / ${L.length})`;
   $('#bhyt').innerHTML = IG ? L.slice(0,bhlim).map(v=>`<a class="yi" href="https://www.instagram.com/p/${v[0]}/" target="_blank" rel="noopener"><span class="t" style="background-image:url(https://www.instagram.com/p/${v[0]}/media/?size=m)${v[5]?`,url(${TH(v[5])})`:''}"></span><span class="tx"><b>${v[4]}</b><small>${v[1]} · ${v[2]} · ${v[3]} ↗</small></span></a>`).join('') : L.slice(0,bhlim).map(v=>`<a class="yi" href="https://www.youtube.com/${v[2]==='쇼츠'?'shorts/':'watch?v='}${v[0]}" onclick="event.preventDefault();openM('${v[0]}',this.querySelector('b').textContent)"><span class="t" style="background-image:url(${TH(v[0])})"><span class="play"></span></span><span class="tx"><b>${v[3]}</b><small>${v[1]} · ${v[2]}</small></span></a>`).join('');
@@ -1072,7 +1072,7 @@ function renderP(){
         L.slice(0,plim).map((x,i)=>`<tr><td class="no">${i+1}</td>${C.map(([,k])=>pcell(x,k,MV)).join('')}</tr>`).join('')
       }</tbody></table>`
     : `<div class="pempty">${ptab} 목록을 준비하고 있습니다.</div>`;
-  $('#pmore').style.display = L.length>plim ? '' : 'none';
+  $('#pall').style.display = $('#pmore').style.display = L.length>plim ? '' : 'none';
   $('#pless').style.display = plim>20 ? '' : 'none';
   $('#pmore').textContent = `더보기 (${Math.min(plim,L.length)} / ${L.length})`;
 }
@@ -1098,7 +1098,7 @@ function renderR(){
   $('#rmore').parentElement.style.display = fan ? 'none' : '';
   if (!fan) {
     $('#rcats').innerHTML = ['전체',...Object.keys(recvCats)].map(c=>`<button class="${c===rcat?'on':''}" onclick="rcat='${c}';rlim=12;renderR()">${c} ${c==='전체'?rAll.length:rAll.filter(x=>x.c===c).length}</button>`).join('');
-    $('#rmore').style.display = L.length>rlim ? '' : 'none';
+    $('#rall').style.display = $('#rmore').style.display = L.length>rlim ? '' : 'none';
     $('#rless').style.display = rlim>12 ? '' : 'none';
     $('#rmore').textContent = `더보기 (${Math.min(rlim,L.length)} / ${L.length})`;
   }

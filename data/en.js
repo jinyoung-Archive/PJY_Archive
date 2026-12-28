@@ -320,7 +320,7 @@ const EN_UI = {
   "포스터 촬영 현장":"Poster shoot set", "비하인드 스틸":"Behind stills", "메이킹":"Making", "화보 기사":"Photoshoot article", "커버 기사":"Cover story",
   "GOT7 공연 진영 직캠":"Jinyoung fancams from GOT7 concerts",
   "최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영하겠습니다. 함께 만들어가면 좋겠습니다.":"I traced the first mentions as best I could, but gaps remain. Let me know if you can fill one in, and we can build this together.",
-  "더보기":"More", "접기":"Less",
+  "더보기":"More", "모두 펼치기":"Show all", "접기":"Less",
   "고마워":"Thank You",
   "우리":"Us",
   "안 보여":"Come On",
