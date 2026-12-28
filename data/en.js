@@ -80,7 +80,7 @@ const EN_UI = {
   // 작사 · 작곡 목록
   "작사":"Lyrics", "작곡":"Music", "작사 · 작곡":"Songwriting", "참여":"Credit", "발매일":"Release date", "한국음악저작권협회 등록 기준":"Based on KOMCA registrations", "타이틀곡":"Title track", "GOT7 공동 작사":"Lyrics credited to GOT7", "보컬 디렉팅도 참여":"also vocal directing", "랩 메이킹도 참여":"also rap making", "랩 메이킹 참여":"rap making", "진영 솔로곡":"Jinyoung solo", "진영 & 유겸":"Jinyoung & Yugyeom", "마크 & 진영":"Mark & Jinyoung", "진영 & 뱀뱀":"Jinyoung & BamBam", "마크 & 진영 & 유겸":"Mark, Jinyoung & Yugyeom", "초회한정반 C":"First Press Limited C", "초회한정반 D":"First Press Limited D", "유겸":"Yugyeom", "뱀뱀":"BamBam", "마크":"Mark", "원필":"Wonpil", "이형석":"Lee Hyung-seok", "박다혜":"Park Da-hye", "안영민":"Ahn Young-min", "조미양":"Cho Mi-yang", "류다솜":"Ryu Da-som", "이우민":"Lee Woo-min", "적재":"Jukjae", "추대관":"Chu Dae-kwan", "김형석":"Kim Hyung-seok", "청담동박건우":"Cheongdamdong Park Geon-woo",
   // 필모그래피
-  "드라마":"Dramas", "영화":"Films", "광고":"Ads", "홍보":"Promotion", "뮤직비디오":"Music Videos", "방송 예능":"TV Shows", "방송 예능, MC":"TV Shows & MC", "인기가요":"Inkigayo", "고정 MC":"Regular MC", "지수(BLACKPINK), 도영(NCT)과 함께":"with Jisoo (BLACKPINK) and Doyoung (NCT)", "뱀뱀(GOT7)과 함께":"with BamBam (GOT7)", "대표 영상은 첫 방송 MC 스페셜 무대":"main video: MC special stage on the first show", "대표 영상은 2015.03.19 첫 방송":"main video: first show, 2015.03.19",
+  "드라마":"Dramas", "영화":"Films", "광고":"Ads", "홍보":"Promotion", "뮤직비디오":"Music Videos", "방송 예능":"TV Shows", "방송 예능, MC":"TV Shows & MC", "멜로디데이":"MelodyDay", "멜로디데이 〈SPEED UP〉 MV":"MelodyDay 〈SPEED UP〉 MV", "깜짝 출연":"Cameo", "1theK (원더케이)":"1theK", "준호(2PM)":"Junho (2PM)", "준호 〈FEEL〉 MV":"Junho 〈FEEL〉 MV", "한국어 버전":"Korean version", "JB와 함께 도입부에 깜짝 출연":"cameo with JB in the opening", "산이":"San E", "산이 〈맛좋은 산〉 MV":"San E 〈Tasty San〉 MV", "JYP 연습생 시절 출연":"Appeared as a JYP trainee", "San E 공식":"San E official", "인기가요":"Inkigayo", "고정 MC":"Regular MC", "지수(BLACKPINK), 도영(NCT)과 함께":"with Jisoo (BLACKPINK) and Doyoung (NCT)", "뱀뱀(GOT7)과 함께":"with BamBam (GOT7)", "대표 영상은 첫 방송 MC 스페셜 무대":"main video: MC special stage on the first show", "대표 영상은 2015.03.19 첫 방송":"main video: first show, 2015.03.19",
   "유튜브":"YouTube", "라디오":"Radio", "오디오북":"Audiobooks", "연기":"Acting", "예능":"Variety",
   "그 외 출연작":"Other works", "그 외 출연":"Other appearances", "그 외 콘텐츠":"Other content", "광고 · 홍보 이력":"Ads & promotion history",
   "브랜드 행사":"Brand Events",
@@ -375,7 +375,7 @@ const EN_UI = {
   "이데일리":"Edaily",
   "아시아경제":"Asia Economy",
   "맥스무비":"Maxmovie",
-  "헤럴드뮤즈":"Herald Muse", "언플러그드바바":"Unpluggedbaba", "〈눈발〉 인터뷰":"A Stray Goat interview", "웹매거진 원문 페이지가 사라져 링크가 없습니다. 전문은 '인터뷰 전문' 버튼에서 볼 수 있습니다.":"The original web magazine page is gone, so there is no link. Tap the full interview button to read it.",
+  "헤럴드뮤즈":"Herald Muse", "언플러그드바바":"Unpluggedbaba", "매거진M":"Magazine M", "〈눈발〉 인터뷰":"A Stray Goat interview", "잡지가 사라져 원문 링크가 없습니다. 전문은 '인터뷰 전문' 버튼에서 볼 수 있습니다.":"The magazine no longer exists, so there is no link to the original. Read the full text with the 'Full interview' button.", "웹매거진 원문 페이지가 사라져 링크가 없습니다. 전문은 '인터뷰 전문' 버튼에서 볼 수 있습니다.":"The original web magazine page is gone, so there is no link. Tap the full interview button to read it.",
   "피렌체 출국 · RNX tv":"Departure for Florence · RNX tv",
   "주간아이돌 · 쇼챔피언 갓세븐 영상 모음":"GOT7 on Weekly Idol · Show Champion", "MBC every1 예능과 무대 클립 · 〈워킹잇홀리데이〉 클립 포함 · 200여 편":"MBC every1 variety and stage clips · includes ‘Working Eat Holiday’ clips · 200+ videos",
   // 아이돌룸 (2026.12.28)
