@@ -72,7 +72,8 @@ nav a.m:hover,nav a.m.on{color:var(--deep)}
 .pfp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:56% 30%;border-radius:22px;border:6px solid #fff;box-sizing:border-box}
 .pfp figcaption{font-size:11px;color:var(--sub);text-align:center;margin-top:6px}
 .chip{display:flex;word-break:keep-all}
-.chip b{display:inline-block;flex:none;width:94px;color:var(--deep);font-weight:600}
+.chip b{display:inline-block;flex:none;width:104px;color:var(--deep);font-weight:600}
+html[lang=en] .chip b{width:140px}   /* 영문 제목이 더 길어서 넓게 (가장 긴 것: Official characters) */
 .nick{display:flex;flex-direction:column;gap:3px}
 .nick i{font-style:normal;font-weight:700;color:var(--ink);margin-right:7px}
 .nick small{color:var(--sub);font-size:.92em}
@@ -426,7 +427,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
   .hero .wrap>.links{margin-top:24px}
   .pfp{position:static;width:60%;max-width:240px;margin:0 auto 22px}
   .pfp img{aspect-ratio:4/5;border-radius:16px}
-  .chip b{width:80px}
+  .chip b{width:88px}
+  html[lang=en] .chip b{width:130px}
   .lbtn{padding:10px 14px;font-size:13px}
   section{padding:52px 0 12px}
   .sh{margin-bottom:20px;gap:10px}
