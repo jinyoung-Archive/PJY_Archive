@@ -56,7 +56,7 @@ nav a.m:hover,nav a.m.on{color:var(--deep)}
 /* hero */
 .hero{padding:72px 0 56px;background:radial-gradient(ellipse at 80% 0%,#f8d9e3 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#fbe4ea 0,transparent 50%)}
 .hero .eng{font-family:"Paperlogy";font-weight:300;letter-spacing:.35em;color:var(--deep);font-size:13px}
-.hero h1{font-size:clamp(44px,8vw,88px);font-weight:800;line-height:1.05;margin:10px 0 6px}
+.hero h1{font-size:clamp(35.2px,6.4vw,70.4px);font-weight:800;line-height:1.05;margin:10px 0 6px}
 .hero h1 span{color:var(--pink2)}
 .hero .lead{color:var(--sub);font-size:17px;max-width:560px}
 .chips{display:flex;flex-direction:column;gap:4px;margin:26px 0;font-size:14.5px}
@@ -671,15 +671,15 @@ const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=d104512e"></script>
-<script src="data/film.js?v=1b848b64"></script>
+<script src="data/film.js?v=94da65d1"></script>
 <script src="data/interview.js?v=166214ce"></script>
 <script src="data/official.js?v=7dde3584"></script>
 <script src="data/concerts.js?v=95b7a2fa"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
-<script src="data/picks.js?v=c433cec0"></script>
-<script src="data/recv.js?v=ff57b869"></script>
-<script src="data/en.js?v=6ff128a9"></script>
+<script src="data/picks.js?v=3011405f"></script>
+<script src="data/recv.js?v=c1f372c0"></script>
+<script src="data/en.js?v=9932a410"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -837,8 +837,8 @@ function card(id,yr,nm,rl,src,btns,play){   // play: 썸네일을 눌렀을 때 
     ${btns||''}</div></div>`;
 }
 let ftab="드라마";
-// 카드 안 영상 목록 (일곱째 칸) — 6편부터는 접힘(둘째 인자가 true면 편수와 상관없이 접힘 — 음방 직캠), 누르면 팝업 재생 (셋째 칸이 'out'이면 유튜브 새 창 ↗, 첫 칸이 숫자면 vlivearchive 새 창 ↗). 필모그래피·추천 영상 공용
-const epList = (v,fold) => v[6]?`${fold||v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>typeof e[0]==='number'?`<a href="https://vlivearchive.com/video/${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e[1])} ↗</a>`:e[2]==='out'?`<a href="https://www.youtube.com/watch?v=${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e[1]} ↗</a>`:`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${JQ(v[2])} · ${JQ(e[1])}')">${e[1]}</a>`).join('')}</div>${fold||v[6].length>5?'</details>':''}`:'';
+// 카드 안 영상 목록 (일곱째 칸) — 6편부터는 접힘(둘째 인자가 true면 편수와 상관없이 접힘 — 음방 직캠), 누르면 팝업 재생 (셋째 칸이 'out'이면 유튜브 새 창 ↗, 첫 칸이 숫자면 vlivearchive, 주소면 그 사이트 새 창 ↗). 필모그래피·추천 영상 공용
+const epList = (v,fold) => v[6]?`${fold||v[6].length>5?`<details class="epfold" onclick="event.stopPropagation()"><summary>영상 목록 ${v[6].length}편</summary>`:''}<div class="eplist${v[6].some(e=>e[1].length>10)?' col':''}">${v[6].map(e=>typeof e[0]==='number'?`<a href="https://vlivearchive.com/video/${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e[1])} ↗</a>`:e[0].startsWith('http')?`<a href="${esc(e[0])}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(e[1])} ↗</a>`:e[2]==='out'?`<a href="https://www.youtube.com/watch?v=${e[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${e[1]} ↗</a>`:`<a href="https://www.youtube.com/watch?v=${e[0]}" onclick="event.preventDefault();event.stopPropagation();openM('${e[0]}','${JQ(v[2])} · ${JQ(e[1])}')">${e[1]}</a>`).join('')}</div>${fold||v[6].length>5?'</details>':''}`:'';
 function renderF(){
   const fb = k=>`<button class="tab ${k===ftab?'on':''}" onclick="ftab='${k}';renderF()">${k}${k==='드라마'||k==='영화'?` <small>${film[k].length+(etc[k]||[]).length}</small>`:''}</button>`;
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
@@ -1098,7 +1098,7 @@ function renderR(){
   }
   $('#rtabs').innerHTML = RTABS.map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${rCount(k)}</small></button>`).join('');
   const g7 = !fan && (rcat==='전체'||rcat==='GOT7 JYP'), vl = !fan && L.some(x=>x.vl && x.v[8]!=='편집본');
-  $('#rlinks').innerHTML = (g7 ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLM7lOFiaUSYY" target="_blank" rel="noopener">V LIVE 유튜브 재생목록 ↗</a>` : '')
+  $('#rlinks').innerHTML = (g7 ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : '')
     + (vl ? `<a href="https://vlivearchive.com/channel/got7" target="_blank" rel="noopener">vlivearchive (V LIVE 보관 사이트) ↗</a>` : '');
   $('#rlinks').style.display = g7 || vl ? '' : 'none';
   $('#rgrid').className = rtab==='추천 팬계정' ? 'rfans' : 'grid';

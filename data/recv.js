@@ -10,7 +10,7 @@
 // 같은 출처인데 다른 분류로 보낼 카드는 썸네일 영상 ID를 적음 (tr1JfdQmErs = 엠카운트다운 직캠 모음)
 const recvCats = {
   "GOT7 JYP":["GOT7 공식","JYP · GOT7 공식","GOT7"],
-  "진영 라이브":["GOT7 V LIVE"],   // GOT7 채널에서 진영이 혼자 또는 둘이 한 V LIVE (노션 7-1 목록, 2026.12.27)
+  "GOT7 V LIVE":["GOT7 V LIVE"],   // GOT7 채널에서 진영이 혼자 또는 둘이 한 V LIVE (노션 7-1 목록, 2026.12.27)
   "V PICK!":["V PICK!"],
   "V COOKIE":["V COOKIE"],
   "웹 예능":["M2 공식","피키캐스트 공식","딩고 뮤직 공식","떰즈 (현 트리플 뷰) 공식","네이버 NOW. 공식","True CJ Creations 공식","MBC every1 공식"],
@@ -22,7 +22,7 @@ const recv = {
   "GOT7 콘텐츠":[
     // 버튼 셋째 칸이 "url"이면 첫 칸의 유튜브 주소를 새 창으로 열기 (퍼가기가 막혀 팝업 연속재생이 안 되는 재생목록)
     // 연속재생 버튼이 있는 카드는 썸네일을 눌러도 첫 번째 연속재생 버튼과 똑같이 재생
-    // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, "pl"(재생목록일 때 — 연속재생 팝업 + 재생목록 ↗ 글자 링크. ID 여러 개를 쉼표로 적으면 연속재생만, 넷째 칸에 재생목록 ID를 적으면 둘 다)]], 회차 목록[[영상ID, 이름, "out"(외부 재생이 막힌 영상 — 새 창 ↗)]]]
+    // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, "pl"(재생목록일 때 — 연속재생 팝업 + 재생목록 ↗ 글자 링크. ID 여러 개를 쉼표로 적으면 연속재생만, 넷째 칸에 재생목록 ID를 적으면 둘 다)]], 회차 목록[[영상ID, 이름, "out"(외부 재생이 막힌 영상 — 새 창 ↗)]]] · 회차 목록 첫 칸에 주소(https://…)를 적으면 그 사이트를 새 창 ↗으로 열기
     ["p6b945Gm18c", "2022.05.23", "Come and get it, GOT7 (네이버 NOW)", "NANANA 완전체 컴백 라이브쇼 · 네이버 NOW 종료로 원본은 볼 수 없음", "네이버 NOW. 공식", [["p6b945Gm18c", "공식 하이라이트"], ["H3hou0wUNk0", "풀버전 1시간 57분 · 영어 자막 · 팬 업로드"]]],
     ["Aof2m8I3tYo", "2019", "GOT7의 레알타이 (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막", "True CJ Creations 공식", [["PLHBtqsLmd4WnGtQEMvNn3xA6h55bhr6NE", "", "pl"]],
       [["Aof2m8I3tYo", "EP.1"], ["amBUXMeHrUk", "EP.2"], ["jV853cYin9s", "EP.3"], ["be-eqCBpvh0", "EP.4"], ["n1xQsFOhDAk", "EP.5"], ["B5PcdPniPOc", "EP.6"], ["572PLlAdLMo", "EP.7"], ["lQjYJNTiXiA", "EP.8"], ["coTYxdRgYys", "EP.9"], ["qhiJWRoHN9A", "EP.10"], ["Qrbn1hU7n5E", "EP.11"], ["lE1z7Nljg9w", "EP.12"], ["sLSHc8qBL1A", "EP.13"]]],
@@ -53,6 +53,12 @@ const recv = {
     ["GIHRvWHXqUU", "2018", "갓세븐의 워킹잇홀리데이 in 제주", "제주 푸드트럭 여행 예능 · EP.1·2·4 클립 모음", "MBC every1 공식", [["PLGvuch1E8yjgycSRPk-TgB18D_WY6Qtll", "", "pl"]]],
     ["psfyRDkKjHI", "2020", "GOT7 OFFLINE · 진영 편 모음", "진영의 개인 활동 비하인드 · 진영 편만 4편", "GOT7 공식", [["psfyRDkKjHI,d6sNcuo-h1U,zZMu_9OItEE,vKWJmRui1gg", "", "pl"]],
       [["psfyRDkKjHI", "#1 · W Korea 뷰티 필름 촬영"], ["d6sNcuo-h1U", "#10 · 화양연화 비하인드"], ["zZMu_9OItEE", "#17 · HEAR, HERE 비하인드"], ["vKWJmRui1gg", "#18 · 서울드라마어워즈 MC"]]],
+    ["4rpE_k2e5GM", "2014.06.19 ~ 2019.10.21", "진영 개인 티저 · 멀티트랙", "주니어 · Jr. = 진영의 예전 활동명 · 멀티트랙은 한 곡을 멤버별로 찍은 영상", "JYP · GOT7 공식", [["4rpE_k2e5GM,WCi8wX6L0lE,8XjOOljVFx0", "", "pl"]],
+      [["4rpE_k2e5GM", "Call My Name 프롤로그 필름 #JINYOUNG · 2019.10.21"], ["WCi8wX6L0lE", "니가 하면 티저 4. Junior · 2015.09.21"], ["8XjOOljVFx0", "A 스토리 4. Jr. · 2014.06.19"], ["https://m.naver.com/shorts/?seedMediaId=DD8B1368F8836F5E6A76862DC254092E3BC9&serviceType=NTV&recType=CLIP_STDO&recId=PLAYLIST_NTV51951&mediaType=LONG_FORM", "니가 하면 멀티트랙 주니어 Ver. · 네이버 클립"], ["https://m.naver.com/shorts/?seedMediaId=D983C802D6B2E1C165A426AE0E820EF3DC32&serviceType=NTV&recType=CLIP_STDO&recId=PLAYLIST_NTV43546&mediaType=LONG_FORM", "딱 좋아 멀티트랙 주니어 Ver. · 네이버 클립"], ["https://m.naver.com/shorts/?seedMediaId=4C94252C50CCEC91B864198B8C5F07A0D6FB&serviceType=NTV&recType=CLIP_STDO&recId=PLAYLIST_NTV17001&mediaType=SHORT_FORM", "A 멀티트랙 두근두근 JR · 네이버 클립"]]],
+    ["jPoMjjmWvBs", "2015.11.28 ~ 2017.12.23", "스타캐스트 · GOT7, JJ Project 비하인드", "네이버 스타캐스트로 공개된 비하인드 12편", "JYP · GOT7 공식", [["jPoMjjmWvBs,hGWeM1EK2TY,OqdfNY2mkdU,11YDf8RutaA,e8RgOA6iCYM,uitaEIj4mr8,qF7dlRk2iBA,Bad1mtvaRLY,9a92zzlhc2k,gNcAom2eIT8,fvXD8ayBdv0,_uYhgAEMPiY", "", "pl"]],
+      [["jPoMjjmWvBs", "2015.11.28 · GOT7의 고백 1화 · 약 25분"], ["hGWeM1EK2TY", "2016.08.31 · FLY IN SEOUL 피날레"], ["OqdfNY2mkdU", "2016.10.04 · 하드캐리 M/V, 재킷 촬영"], ["11YDf8RutaA", "2017.03.31 · Never Ever 컴백"], ["e8RgOA6iCYM", "2017.04.20 · 미니 팬미팅 〈지금부터 영원까지〉"], ["uitaEIj4mr8", "2017.08.01 · JJ Project 〈Verse 2〉 인터뷰"], ["qF7dlRk2iBA", "2017.08.04 · JJ Project 내일, 오늘 M/V 촬영"], ["Bad1mtvaRLY", "2017.08.18 · JJ Project 사진전"], ["9a92zzlhc2k", "2017.10.27 · 7 for 7 안무 연습"], ["gNcAom2eIT8", "2017.11.01 · 화보 촬영"], ["fvXD8ayBdv0", "2017.12.08 · 7 for 7 PRESENT EDITION 재킷"], ["_uYhgAEMPiY", "2017.12.23 · Teenager 퍼포먼스 비디오"]]],
+    ["ktdqlQ1zhg4", "2017.07.20 ~ 2017.08.18", "JJ Project 〈Verse 2〉 영상 모음", "진영·JB · 뮤직비디오, 티저, 트랙 카드, 비하인드 15편", "JYP · GOT7 공식", [["ktdqlQ1zhg4,KzJE1qer-20,ts0QfbQg5Wo,uitaEIj4mr8,qF7dlRk2iBA,enE_q6tMGjg,Bad1mtvaRLY,-ye-00XUZ8E,N1rDyb0t0S4,yfJ2VrWaUmw,RWr9azSILM8,7uQMy_3MevI,sTC-OXE7fLQ,-7T1z-U8-Ls,Id_UiNiMz7U", "", "pl"]],
+      [["ktdqlQ1zhg4", "내일, 오늘 M/V"], ["KzJE1qer-20", "내일, 오늘 티저"], ["ts0QfbQg5Wo", "앨범 스포일러"], ["uitaEIj4mr8", "스타캐스트 · 앨범 인터뷰"], ["qF7dlRk2iBA", "스타캐스트 · M/V 촬영 비하인드"], ["enE_q6tMGjg", "내일, 오늘 응원법"], ["Bad1mtvaRLY", "스타캐스트 · 사진전"], ["-ye-00XUZ8E", "트랙 카드 1 · Coming Home"], ["N1rDyb0t0S4", "트랙 카드 2 · 내일, 오늘"], ["yfJ2VrWaUmw", "트랙 카드 3 · On&On"], ["RWr9azSILM8", "트랙 카드 4 · Icarus"], ["7uQMy_3MevI", "트랙 카드 5 · Don't Wanna Know"], ["sTC-OXE7fLQ", "트랙 카드 6 · Find You"], ["-7T1z-U8-Ls", "트랙 카드 7 · 그날 (진영 솔로곡)"], ["Id_UiNiMz7U", "트랙 카드 8 · Fade Away"]]],
     ["PAPeQuU76oI", "2017", "JJ Diary the Moments", "진영·JB의 JJ Project 활동 기록 · 전 28편", "GOT7 공식", [["PLOovTXi99Mbw4RHI1mN-NtY0H1Z0npqvI", "", "pl"]]],
     ["bel7qkPZLbE", "2012", "Real JJ", "JJ Project 〈Bounce〉 활동 비하인드 · EP.1~4", "GOT7 공식", [["bel7qkPZLbE,oPYMAowTXps,g_cuCjoCCYA,EPC_CX_q8OQ", "", "pl"]],
       [["bel7qkPZLbE", "EP.1 · 데뷔 무대"], ["oPYMAowTXps", "EP.2 · 팬 사인회"], ["g_cuCjoCCYA", "EP.3 · 백스테이지"], ["EPC_CX_q8OQ", "EP.4 · 화보 촬영장"]]],
@@ -60,7 +66,7 @@ const recv = {
   ],
   "V LIVE":[
     // vlivearchive.com 영상 번호 기준 · 출처: 노션 「🎬 진영 타채널 V LIVE 모음」(2026.12.17 조사), "진영 라이브" 40장은 노션 「7-1. GOT7 V LIVE 진영 위주 135편 목록」(2026.12.27 추가) · 날짜는 실제 방송일(사이트 표기와 1~4일 다를 수 있음)
-    // [vlivearchive 번호, 방송일, 분류, 원제목, 채널, 길이, 썸네일 주소(선택, 없으면 ""), 유튜브 ID(선택), "팬"(팬 업로드일 때) 또는 "편집본"(보관 사이트에 영상이 없어 썸네일이 유튜브 편집본을 여는 경우 · 길이도 편집본 길이), [[번호, "이름"]…](한 카드로 묶은 영상 버튼, 선택), [[번호 또는 유튜브 ID, "이름"]…](시리즈 영상 목록, 선택 — 번호는 vlivearchive 새 창 ↗, 유튜브 ID는 팝업)] · 유튜브 ID 칸에 여러 개를 쉼표로 적으면 연속재생 버튼 — 주소가 없으면 thumbs.vlivearchive.com/번호.jpg · 둘 다 안 열리면 images/vlive/번호.jpg · 그것도 없으면 빈 자리
+    // [vlivearchive 번호, 방송일, 분류, 원제목, 채널, 길이, 썸네일 주소(선택, 없으면 ""), 유튜브 ID(선택), "팬"(팬 업로드일 때 · 내 채널 PJY archive 영상은 비워 둠) 또는 "편집본"(보관 사이트에 영상이 없어 썸네일이 유튜브 편집본을 여는 경우 · 길이도 편집본 길이), [[번호, "이름"]…](한 카드로 묶은 영상 버튼, 선택), [[번호 또는 유튜브 ID, "이름"]…](시리즈 영상 목록, 선택 — 번호는 vlivearchive 새 창 ↗, 유튜브 ID는 팝업)] · 유튜브 ID 칸에 여러 개를 쉼표로 적으면 연속재생 버튼 — 주소가 없으면 thumbs.vlivearchive.com/번호.jpg · 둘 다 안 열리면 images/vlive/번호.jpg · 그것도 없으면 빈 자리
     [228651, "2020.12.17", "진영 라이브", "🍑💚🐥", "GOT7 V LIVE", "30:33"],
     [228207, "2020.12.15", "매체·스페셜", "[Dispatch] \"Making Snowballs with GOT7\" ③ (JACKSON, JINYOUNG : GOT7)", "Dispatch", "12:35"],
     [219114, "2020.10.21", "V PICK!", "[GOT7] Jinyoung & Yugyeom's American gestures", "V PICK!", "3:19", "https://v-phinf.pstatic.net/20201021_105/160327622977919aNx_PNG/upload_E1848CE185A6E18486E185A9E186A8%2BE1848BE185A5E186B9.png"],
@@ -79,7 +85,7 @@ const recv = {
     [186213, "2020.04.17", "배우·작품", "🌸Jinyoung's When My Love Blooms🌸 (진영이의 화양연화)", "Dispatch", "16:07"],
     [173403, "2020.02.01", "V PICK!", "[GOT7] MARK & JINYOUNG recommending dinner menu", "V PICK!", "2:25", "https://v-phinf.pstatic.net/20200201_195/158056770133322FgD_PNG/upload_2.png"],
     [172981, "2020.01.30", "진영 라이브", "💚 (마크 & 진영)", "GOT7 V LIVE", "8:58"],
-    [152993, "2019.10.04", "배우·작품", "[Full][Actor&Chatter][JINYOUNG] (배우What수다 부산국제영화제 특집)", "V MOVIE", "70:54", "", "qZ0Bi28GIfM", "팬"],
+    [152993, "2019.10.04", "배우·작품", "[Full][Actor&Chatter][JINYOUNG] (배우What수다 부산국제영화제 특집)", "V MOVIE", "70:54", "", "qZ0Bi28GIfM"],
     [149835, "2019.09.15", "진영 라이브", "Hi", "GOT7 V LIVE", "11:18"],
     [149273, "2019.09.11", "V PICK!", "[GOT7] Hey Guys! 여기 내 미래보다 뚜렷한 녕긔탱긔 이목구비가 (Jinyoung talking about his exhibition)", "V PICK!", "1:43", "https://v-phinf.pstatic.net/20190911_13/15681395362409oMPM_PNG/upload_190919_GOT7.png"],
     [149028, "2019.09.10", "진영 라이브", "Hey, Guys", "GOT7 V LIVE", "5:05"],
@@ -87,7 +93,7 @@ const recv = {
       [["DGKVGBvD20I", "#02 진영 + 뱀뱀 · 2019.07.04 · 10:58"], ["8fNTil2pM7k", "#05 진영 + 유겸 · 2019.07.15 · 10:47"], ["pVJbkGJ3ftM", "#10 마크 + 진영 · 2019.08.01 · 9:56"], ["rWJx6X6LFmQ", "#13 잭슨 + 진영 · 2019.08.12 · 10:58"], ["TfwwZzFhEbk", "#18 진영 + 영재 · 2019.08.29 · 9:16"], ["Zjaw_-O2kCc", "#21 JB + 진영 · 2019.09.09 · 10:05"]]],
     [143809, "2019.08.08", "배우·작품", "[Park Jinyoung (GOT7)] The Bangkok Fan Meeting! Into the Waves of Being Cool and Moved", "JYP ACTORS", "4:17", "https://v-phinf.pstatic.net/20190808_294/1565257628698MGuvH_PNG/upload_EBB095ECA784EC9881_ED8CACEBAFB8ED8C85%2BEBB88CEC9DB.png"],
     [142083, "2019.07.29", "V PICK!", "[GOT7] 뽐디 녕디의 라디오 아파트 거기 남는 방 있나요 (JB & JINYOUNG reading fans' stories)", "V PICK!", "4:59", "https://v-phinf.pstatic.net/20190729_96/1564382649933MWpf2_PNG/upload_E1848CE185A6E18486E185A9E186A8%2BE1848BE185A5E186B9.png"],
-    [141176, "2019.07.28", "눕방·라이브", "[Full] RADIO APART X JIN YOUNG, JB (RADIO APART X 진영, JB)", "V COOKIE", "83:12", "", "yPdMqs-LUok", "팬"],
+    [141176, "2019.07.28", "눕방·라이브", "[Full] RADIO APART X JIN YOUNG, JB (RADIO APART X 진영, JB)", "V COOKIE", "83:12", "", "yPdMqs-LUok"],
     [121800, "2019.04.04", "배우·작품", "[박진영(GOT7)] 멋짐 폭발 <사이코메트리 그녀석> 액션 신 촬영 비하인드!", "JYP ACTORS", "2:12", "https://v-phinf.pstatic.net/20190404_197/1554355834056EICsP_JPEG/upload_EBB095ECA784EC988128GOT729_EBB88CEC9DB4EC95B1.JPG"],
     [120405, "2019.03.26", "매체·스페셜", "[ⓓxV] \"진영이가 봄이다\" (JIN YOUNG : GOT7)", "Dispatch", "2:35"],
     [116384, "2019.03.05", "매체·스페셜", "\"빠질 수 밖에\" (진영 : GOT7)", "Dispatch", "1:51", "https://v-phinf.pstatic.net/20190305_144/15517672441843Nrhe_PNG/upload_0305%2BECA784EC9881%2BEC8DB8EB84AC.png"],
@@ -120,8 +126,7 @@ const recv = {
     [40087, "2017.08.28", "V PICK!", "[GOT7] 공허함을 지날 땐 뽐녕나잇 불어와 (JJ project's good night V live)", "V PICK!", "4:05"],
     [39972, "2017.08.27", "진영 라이브", "Def.🌴 & 녕나잇🍑 (JB & 진영)", "GOT7 V LIVE", "57:46"],
     [39266, "2017.08.17", "진영 라이브", "JB, 진영의 뽐녕나잇🌴🍑 (3분 미리보기)", "GOT7 V LIVE", "3:00"],
-    [38390, "2017.08.16", "눕방·라이브", "[Full] JJ PROJECT X Orgel Live - JJ PROJECT의 오르골라이브", "V COOKIE", "53:03", "", "NjyLOwVFFQM", "팬", [],
-      [[38909, "Don't Wanna Know · 4:01"], [38910, "그날 (진영) · 4:08"], [38912, "Fade Away (JB) · 2:55"], [38921, "On & On · 3:42"], [38927, "내일, 오늘 · 4:20"]]],
+    [38390, "2017.08.16", "눕방·라이브", "[Full] JJ PROJECT X Orgel Live - JJ PROJECT의 오르골라이브", "V COOKIE", "53:03", "", "NjyLOwVFFQM"],
     [38294, "2017.08.09", "V PICK!", "[GOT7] 바쁜 하루 중에도 녕나잇 끝없이 돌려봐 (Sweet Jinyoung saying good night)", "V PICK!", "2:18"],
     [37958, "2017.08.06", "V PICK!", "[GOT7] 내일도 오늘도 활력소 뽐녕나잇 (JB changing filters with JinYoung)", "V PICK!", "2:18"],
     [37844, "2017.08.04", "V PICK!", "[1년 전 오늘의 GOT7&DAY6] 투닥투닥 녕필의 현실친구적 모먼트 (JinYoung & Wonpil a year ago)", "V PICK!", "3:51"],
@@ -140,7 +145,7 @@ const recv = {
     [14683, "2016.10.02 ~ 2016.11.07", "GOT2DAY", "GOT2DAY 2016 · 진영 출연편", "GOT7", "총 6편", "", "sIsDnQq8FD8,g1a2NWd27zo,CbpyEcvUEqo,GfAEInM5FmA,C3csVyXmeC0,B3mlcX7KulE", "", [],
       [["sIsDnQq8FD8", "#03 진영 + 뱀뱀 · 2016.10.02 · 9:22"], ["g1a2NWd27zo", "#05 마크 + 진영 · 2016.10.06 · 9:20"], ["CbpyEcvUEqo", "#09 진영 + 유겸 · 2016.10.14 · 9:46"], ["GfAEInM5FmA", "#13 진영 + 영재 · 2016.10.22 · 9:52"], ["C3csVyXmeC0", "#17 잭슨 + 진영 · 2016.10.30 · 10:00"], ["B3mlcX7KulE", "#21 JB + 진영 · 2016.11.07 · 9:36"]]],
     [16516, "2016.11.04", "V PICK!", "[GOT7] 지녕이+침대+목소리=행복 (Sweet Voice JinYoung)", "V PICK!", "3:36"],
-    [16211, "2016.11.03", "눕방·라이브", "[FULL] GOT7 Jin-Young's LieV - GOT7 진영의 눕방 라이브!", "V COOKIE", "53:07", "https://v-phinf.pstatic.net/20161103_48/1478182128263fQD9U_JPEG/upload_%C4%B8%C3%B3.JPG", "cKlLCpv_lzU", "팬"],
+    [16211, "2016.11.03", "눕방·라이브", "[FULL] GOT7 Jin-Young's LieV - GOT7 진영의 눕방 라이브!", "V COOKIE", "53:07", "https://v-phinf.pstatic.net/20161103_48/1478182128263fQD9U_JPEG/upload_%C4%B8%C3%B3.JPG", "bR32rRtzu1U"],
     [14785, "2016.10.04", "V PICK!", "[GOT7] 책읽어주는남자 진영이 (JinYoung reading books)", "V PICK!", "3:07"],
     [12115, "2016.08.07", "진영 라이브", "GOT7 쉬는 시간 2!^^", "GOT7 V LIVE", "11:40", "", "", "", [[12114, "GOT7 쉬는 시간! · 0:26"]]],
     [12089, "2016.08.06", "진영 라이브", "94년생 동갑내기 (마크 & 진영)", "GOT7 V LIVE", "13:02"],
