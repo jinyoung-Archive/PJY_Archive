@@ -163,8 +163,6 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .rfan i{font-style:normal;font-size:12.5px;color:var(--sub)}
 .rfan em{margin-left:auto;font-style:normal;font-weight:600;font-size:12.5px;color:var(--deep);white-space:nowrap}
 /* 카드 안 회차 목록 (추천 영상 · 영상 모음) — 누르면 그 회차만 팝업 재생 */
-.upb{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;max-width:100%}
-.upb small{font-size:12px;color:var(--sub,#8a7a80);white-space:nowrap}
 .eplist{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12.5px;line-height:1.5}
 .eplist.col{flex-direction:column;gap:3px}
 .epfold{margin-top:10px}
@@ -671,7 +669,7 @@ const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=d104512e"></script>
-<script src="data/film.js?v=94da65d1"></script>
+<script src="data/film.js?v=1640719f"></script>
 <script src="data/interview.js?v=166214ce"></script>
 <script src="data/official.js?v=7dde3584"></script>
 <script src="data/concerts.js?v=95b7a2fa"></script>
@@ -679,7 +677,7 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=3011405f"></script>
 <script src="data/recv.js?v=601e40d9"></script>
-<script src="data/en.js?v=713a60c5"></script>
+<script src="data/en.js?v=ce1abae8"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -844,7 +842,7 @@ function renderF(){
   const fg = [['연기 · 광고 · 홍보','g1',['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오']],['예능 · 라디오 · 오디오북','g2',['방송 예능','유튜브','라디오','오디오북']]];
   $('#ftabs').innerHTML = fg.map(g=>`<div class="frow ${g[1]}"><span class="flb">${g[0]}</span>${g[2].filter(k=>film[k]).map(fb).join('')}</div>`).join('');
   $('#fgrid').innerHTML = film[ftab].map(f=>card(f[0],f[1],f[2],f[3],f[4],
-    (f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(b[0])}${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:b[2]==='pl'?plBtns(b,f[2]):b[2]==='up'?`<span class="upb"><button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(f[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button><small>${b[3]} 업로드</small></span>`:`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(f[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(f))).join('');
+    (f[5]?`<div class="btns">${f[5].map(b=>b[2]==='url'?`<a class="mini" href="${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(b[0])}${b[1]} ↗</a>`:b[2]==='ig'?`<button class="mini" onclick="event.stopPropagation();window.open('https://www.instagram.com/p/${b[0]}/','_blank','noopener')">${IGI}${b[1]} ↗</button>`:b[2]==='pl'?plBtns(b,f[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(f[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(f))).join('');
   $('#fetc').style.display = (etc[ftab]||[]).length ? '' : 'none';
   if ((etc[ftab]||[]).length) $('#fetc').innerHTML = `<b>${{'방송 예능':'그 외 출연 · MC','유튜브':'그 외 콘텐츠','광고 · 홍보':'광고 · 홍보 이력'}[ftab]||'그 외 출연작'}</b>${ftab==='드라마'||ftab==='영화'?'<span class="ottnote">OTT 시청처 · 2026.12 기준</span>':''}${Array.isArray(etc[ftab][0])?`<div class="arts">${etc[ftab].map(([y,t,r,im,pos,lk])=>`<div class="ar wth"><span class="arth"><i>${t}</i>${im?`<img src="${im.length===11?`https://i.ytimg.com/vi/${im}/mqdefault.jpg`:im}" alt="" loading="lazy" referrerpolicy="no-referrer" style="object-position:${pos||'50%'} 50%" onerror="this.remove()">`:''}</span><span class="dt">${y}</span><div class="tx">${t}<small>${[r,OTT(t)].filter(Boolean).join(' · ')}</small>${lk?`<div class="btns">${lk}</div>`:''}</div></div>`).join('')}</div>`:`<ul>${etc[ftab].map(e=>{const t=(e.match(/<span>([^<]+)<\/span>/)||[])[1], i=e.search(/<(a |button |span class="plp")/), txt=(i<0?e:e.slice(0,i)).replace(/[\s·]+$/,''), lk=i<0?'':e.slice(i).replace(/(<\/(?:a|button)>)[\s·]+(?=<)/g,'$1');return `<li>${[txt,OTT(t)].filter(Boolean).join(' · ')}${lk?`<div class="btns">${lk}</div>`:''}</li>`}).join('')}</ul>`}`;
 }
@@ -1249,7 +1247,6 @@ const EN_PATTERNS = [
   [/^(#[\d-]+) ([^·]+) \+ ([^·]+)$/, (m,n,a,b) => `${n} ${enLook(a)||a} + ${enLook(b)||b}`],      // GOT2DAY 회차: "#03 잭슨 + 진영"
   [/^진영 직캠 (\d+)편 연속재생$/, 'Jinyoung fancams ($1) · Play all'],
   [/^([\d.]+) ([가-힣]+)$/, (m,a,b) => { const e = enLook(b); return e ? `${a} ${e}` : null; }],      // 공연 직캠: "2025.01.31 서울"
-  [/^([\d.]+) 업로드$/, 'Uploaded $1'],
   [/^최종업뎃 (.+)$/, 'Last updated $1'],
   [/^\(만 (\d+)세\)$/, '(age $1)'],
   [/^(\d{4}\.\d\d\.\d\d) (?:개봉|공개)$/, 'Released $1'],
