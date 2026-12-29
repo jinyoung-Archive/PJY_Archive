@@ -16,7 +16,8 @@ const recvCats = {
   "웹예능":["M2 공식","피키캐스트 공식","딩고 뮤직 공식","떰즈 (현 트리플 뷰) 공식","네이버 NOW. 공식","W KOREA 공식"],
   "방송사":["MBCkpop","KBS Kpop","SBSKPOP 공식","tr1JfdQmErs","True CJ Creations 공식","MBC every1 공식","JTBC Entertainment","ALL THE K-POP"],
   "디스패치":["Dispatch"],
-  "배우 활동":["JYP ACTORS","V MOVIE"]
+  "배우 활동":["JYP ACTORS","V MOVIE"],
+  "지상군페스티벌":["!40hgAQrVFQs"]   // 2023 지상군페스티벌 카드 (출처가 팬 채널이라 영상 ID로 지정)
 };
 const recv = {
   "GOT7 콘텐츠":[
@@ -24,6 +25,9 @@ const recv = {
     // 연속재생 버튼이 있는 카드는 썸네일을 눌러도 첫 번째 연속재생 버튼과 똑같이 재생
     // [썸네일 영상ID, 연도, 제목, 메모, 출처, 버튼[[ID, 이름, "pl"(재생목록일 때 — 연속재생 팝업 + 재생목록 ↗ 글자 링크. ID 여러 개를 쉼표로 적으면 연속재생만, 넷째 칸에 재생목록 ID를 적으면 둘 다)]], 회차 목록[[영상ID, 이름, "out"(외부 재생이 막힌 영상 — 새 창 ↗)]]] · 회차 목록 첫 칸에 주소(https://…)를 적으면 그 사이트를 새 창 ↗으로 열기
     ["5Fn_y9zY28c", "2022.05.24", "갓세븐 완전체 부루마블 게임", "강원도 양양 바다에서 한 부루마블 · 진행은 진영 · 약 14분", "W KOREA 공식"],
+    // 군 복무 중 무대 · 세로 영상은 넣지 않음 · 육군 공식 채널엔 연습 영상만 있어 무대는 팬 직캠 · 팬 직캠은 연속재생 없이 "out"(유튜브 새 창)으로만 연결, 육군 공식 2편은 팝업 · 소분류는 '지상군페스티벌'
+    ["!40hgAQrVFQs", "2023.09.25 ~ 2023.10.10", "2023 지상군페스티벌", "군 복무 중 육군 특별공연팀으로 선 계룡 무대 · 육군 공식 연습 영상 2편, 팬 직캠 15편", "TAKEABOW Jinyoung · 팬 업로드", null,
+      [["-O5_2Tul2ec", "2023.09.25 · 특별공연팀 연습 현장 · 육군 공식"], ["9loOBGtSXlk", "2023.10.02 · 한미 연합공연 연습 현장 · 육군 공식"], ["MncRw6qMbHU", "2023.10.06 · Super Shy", "out"], ["4QaQK5FtdPs", "2023.10.06 · Fast Forward", "out"], ["8NgDSNAp-08", "2023.10.06 · 에너제틱, 인사", "out"], ["GaFlUJJlVHk", "2023.10.06 · Shoot Out, 하드캐리", "out"], ["40hgAQrVFQs", "2023.10.07 · Super Shy", "out"], ["GAESduzmNns", "2023.10.07 · 너의 바다, In The Stars", "out"], ["ERTpKiQuhYk", "2023.10.07 · 군가 메들리", "out"], ["hJo7fAsp65Q", "2023.10.07 · My Everything", "out"], ["4-5RP6Q7e8c", "2023.10.07 · Fast Forward", "out"], ["y2odRo_nwL8", "2023.10.07 · Shoot Out, 하드캐리", "out"], ["jOHuBfXeSW4", "2023.10.09 · Super Shy", "out"], ["S8V5jcVQzHg", "2023.10.09 · 에너제틱", "out"], ["DGQn9pC_NeU", "2023.10.10 · Fast Forward", "out"], ["V8uTK8ubP-8", "2023.10.10 · 에너제틱", "out"], ["1GWqVXMKliY", "2023.10.10 · 하드캐리", "out"]]],
     ["p6b945Gm18c", "2022.05.23", "Come and get it, GOT7 (네이버 NOW)", "NANANA 완전체 컴백 라이브쇼 · 네이버 NOW 종료로 원본은 볼 수 없음", "네이버 NOW. 공식", [["p6b945Gm18c", "공식 하이라이트"], ["H3hou0wUNk0", "풀버전 1시간 57분 · 영어 자막 · 팬 업로드"]]],
     ["Aof2m8I3tYo", "2019", "GOT7의 레알타이 (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막", "True CJ Creations 공식", [["PLHBtqsLmd4WnGtQEMvNn3xA6h55bhr6NE", "", "pl"]],
       [["Aof2m8I3tYo", "EP.1"], ["amBUXMeHrUk", "EP.2"], ["jV853cYin9s", "EP.3"], ["be-eqCBpvh0", "EP.4"], ["n1xQsFOhDAk", "EP.5"], ["B5PcdPniPOc", "EP.6"], ["572PLlAdLMo", "EP.7"], ["lQjYJNTiXiA", "EP.8"], ["coTYxdRgYys", "EP.9"], ["qhiJWRoHN9A", "EP.10"], ["Qrbn1hU7n5E", "EP.11"], ["lE1z7Nljg9w", "EP.12"], ["sLSHc8qBL1A", "EP.13"]]],
