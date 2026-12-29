@@ -380,6 +380,9 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .badge.p{background:#fff;color:var(--deep);box-shadow:inset 0 0 0 1px var(--pink2)}
 .ai .c{flex:1;min-width:220px}
 .ai .avs{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:flex-start;max-width:280px}
+.ai .avw{width:132px}
+.ai .avw .av{width:100%}
+.ai .avw .plp a.pltx{font-size:11.5px;padding:2px 0}
 .ai .av{width:132px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit}
 .ai .av .th{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;background:#eee center/cover}
 .ai .av .play{width:24px;height:24px;left:6px;bottom:6px}
@@ -458,7 +461,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
   .ai .c{min-width:0}
   .ai{flex-wrap:wrap}
   .ai .avs{flex-basis:100%;max-width:none;justify-content:flex-start}
-  .ai .av{width:calc(50% - 4px)}
+  .ai .av,.ai .avw{width:calc(50% - 4px)}
   .modal{padding:10px}
 }
 #toTop{position:fixed;right:24px;bottom:24px;z-index:90;width:48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;font:700 12px/1 "Pretendard",sans-serif;letter-spacing:.04em;box-shadow:0 6px 18px rgba(201,112,141,.35);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;opacity:0;pointer-events:none;transform:translateY(10px);transition:.25s}
@@ -670,15 +673,15 @@ const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=cf5371eb"></script>
-<script src="data/film.js?v=698fd4ea"></script>
+<script src="data/film.js?v=42c43140"></script>
 <script src="data/interview.js?v=0ad7efb5"></script>
 <script src="data/official.js?v=032f9350"></script>
-<script src="data/concerts.js?v=5d4b826e"></script>
+<script src="data/concerts.js?v=6e787195"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=96894dd4"></script>
-<script src="data/recv.js?v=12f1c895"></script>
-<script src="data/en.js?v=f0e61f4b"></script>
+<script src="data/recv.js?v=ed9aca03"></script>
+<script src="data/en.js?v=108339f2"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -981,8 +984,6 @@ renderA();
 
 /* ---------- CONCERTS ---------- */
 let ctab = "박진영 SOLO";
-// 진영 직캠 묶음: 여러 편이면 연속재생 한 칸 + 접는 목록(왼쪽), 한 편이면 그 영상만
-const fanCam = L => !L ? [] : L.length>1 ? [[L.map(v=>v[0]).join(','),`진영 직캠 ${L.length}편 연속재생 · 팬 업로드`,'ids']] : [[L[0][0],`${L[0][1]} · 진영 직캠 · 팬 업로드`]];
 function renderC(){
   const today=new Date(); today.setHours(0,0,0,0);
   const soon=d=>{const [y,m,dd]=d.split("~")[0].split(".").map(Number);return new Date(y,m-1,dd||1)>today};
@@ -990,8 +991,8 @@ function renderC(){
   $("#cw").innerHTML = concerts[ctab].map(c=>`<div class="ay"><div class="y">${c[0]}</div>
     <div class="ai"><span class="badge ${c[1].includes("팬미팅")?"n":"w"}">${c[1]}</span>
       <div class="c"><b>${c[2]}</b><div>${c[3]}</div>
-        <ul class="cs">${c[4].map(t=>`<li><span class="d">${t[0]}</span><span class="ct">${t[1]}</span><span>${t[2]}</span>${soon(t[0])?`<span class="soon">예정</span>`:""}</li>`).join("")}</ul>${c[6]?`<div class="clk">${c[6].map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener">${LI(l[1])}${l[0]} ↗</a>`).join("")}</div>`:""}${(gotCams[c[2]]||[]).length>1?epList({6:gotCams[c[2]].map(e=>[e[0].replace("@","&t="),e[1],"out"])},true,"팬캠 영상목록"):""}</div>
-      ${c[5]||gotCams[c[2]]?`<div class="avs">${[...(c[5]||[]),...fanCam(gotCams[c[2]])].map(v=>`<button class="av" onclick="openM('${v[0]}','${JQ(c[2])} · ${JQ(v[1])}'${v[2]?`,'${v[2]}'`:""})"><span class="th" style="background-image:url(${TH(v[2]==='pl'?c[5].find(x=>!x[2])[0]:v[0].slice(0,11))})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>`).join("")}</div>`:""}
+        <ul class="cs">${c[4].map(t=>`<li><span class="d">${t[0]}</span><span class="ct">${t[1]}</span><span>${t[2]}</span>${soon(t[0])?`<span class="soon">예정</span>`:""}</li>`).join("")}</ul>${c[6]?`<div class="clk">${c[6].map(l=>`<a class="mini" href="${l[1]}" target="_blank" rel="noopener">${LI(l[1])}${l[0]} ↗</a>`).join("")}</div>`:""}${gotCams[c[2]]?epList({6:gotCams[c[2]].map(e=>[e[0].replace("@","&t="),e[1],"out"])},true,"팬캠 영상목록"):""}</div>
+      ${c[5]?`<div class="avs">${c[5].map(v=>`${v[2]==='pl'?'<div class="avw">':''}<button class="av" onclick="openM('${v[0]}','${JQ(c[2])} · ${JQ(v[1])}'${v[2]?`,'${v[2]}'`:""})"><span class="th" style="background-image:url(${TH(v[2]==='pl'?v[3]||c[5].find(x=>!x[2])[0]:v[0].slice(0,11))})"><span class="play"></span></span><span class="lb">${v[1]}</span></button>${v[2]==='pl'?`<span class="plp"><a class="pltx" href="https://www.youtube.com/playlist?list=${v[0]}" target="_blank" rel="noopener">재생목록 ↗</a></span></div>`:''}`).join("")}</div>`:""}
     </div></div>`).join("");
 }
 renderC();
@@ -1258,7 +1259,6 @@ const EN_PATTERNS = [
   [/^팬캠 영상목록 (\d+)편$/, 'Fancam list ($1)'],
   [/^총 (\d+)편$/, '$1 episodes'],
   [/^(#[\d-]+) ([^·]+) \+ ([^·]+)$/, (m,n,a,b) => `${n} ${enLook(a)||a} + ${enLook(b)||b}`],      // GOT2DAY 회차: "#03 잭슨 + 진영"
-  [/^진영 직캠 (\d+)편 연속재생$/, 'Jinyoung fancams ($1) · Play all'],
   [/^([\d.]+) ([가-힣]+)$/, (m,a,b) => { const e = enLook(b); return e ? `${a} ${e}` : null; }],      // 공연 직캠: "2025.01.31 서울"
   [/^최종업뎃 (.+)$/, 'Last updated $1'],
   [/^\(만 (\d+)세\)$/, '(age $1)'],

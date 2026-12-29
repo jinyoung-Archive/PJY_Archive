@@ -3,7 +3,7 @@
 
 // [연도 표시, 구분, 공연명, 메모, [[날짜 YYYY.MM.DD(~DD), 도시, 공연장], ...], [[영상ID, 버튼 이름], ...], [[BH 링크 이름, 주소], ...](선택)]
 // ★ 새 도시·공연장·공연 구분은 맨 아래 '영문 모드'의 EN_UI 에도 함께 넣기
-// 공연: 탭 이름 → [연도, 종류, 제목, 설명, [[날짜, 도시, 장소], ...], 영상[[id, 이름]], 링크[[이름, 주소]]]
+// 공연: 탭 이름 → [연도, 종류, 제목, 설명, [[날짜, 도시, 장소], ...], 영상[[id, 이름]] 또는 연속재생[[재생목록ID, 이름, "pl", 썸네일 영상ID]], 링크[[이름, 주소]]] (연속재생 밑에는 "재생목록 ↗" 링크가 자동으로 붙음)
 // GOT7 탭은 나무위키 ‘GOT7/공연’ 문서(2026-11-09 수정판) 기준 · 영상은 나중에 추가
 const concerts = {
   "박진영 SOLO":[
@@ -16,10 +16,11 @@ const concerts = {
     [["QJfMWHDIAFg","서울 비하인드 · BH"],["UvLj76-9jgE","방콕 비하인드 · BH"],["AF21s8Hyx0Q","마닐라 · 타이베이 비하인드 · BH"]]],
   ["2020","온라인 팬미팅","〈Hear, Here〉 온라인 팬미팅","포토북 〈Hear, Here〉 발매 기념",
     [["2020.07.19","온라인","티켓링크 인터넷 스트리밍 생중계 · 오후 3시"]],
-    [["BNdnaTWPBFo","Part 1 · 팬 업로드"],["6HW3QRUpXgo","My Youth 라이브 · 팬 업로드"],["vQIgEFAzOtM","팬미팅 비하인드 · 박경림 TV"]]],
+    [["PLB3zELA2-qH3i2qTgm4BR78twMxA5NfKx","연속재생 · 팬 업로드","pl","iYXBVG_O3Pg"],["vQIgEFAzOtM","팬미팅 비하인드 · 박경림 TV"]]],
   ["2019","팬미팅","〈사이코메트리 그녀석〉 드라마 팬미팅","첫 단독 팬미팅",
     [["2019.07.21","방콕","Union Hall 2, Union Mall"]],
-    [["6wqx4CP06T8","방콕 현장 · 영어 자막 · 팬 업로드"]]]
+    [["6wqx4CP06T8","방콕 현장 · 영어 자막 · 팬 업로드"]],
+    [["방콕 팬미팅 · V LIVE","https://vlivearchive.com/video/143809"]]]
   ],
   "GOT7":[
     ["2025","콘서트","GOT7 〈NESTFEST〉","서울 · 방콕",[["2025.01.31~02.02","서울","올림픽공원 SK올림픽핸드볼경기장 · 1.31 추가 오픈 · 2.1~2 온라인 동시"],["2025.05.02~03","방콕","라차망칼라 국립 경기장"]],
@@ -62,9 +63,26 @@ const concerts = {
   ]
 };
 
-// GOT7 공연 진영 직캠 (팬 업로드) — 공연명(위 목록의 셋째 칸과 글자까지 같게): [[영상ID, "날짜 도시 · 곡명"], ...] 날짜순
-// 카드에는 연속재생 한 칸(팝업) + 접는 '팬캠 영상목록'(누르면 유튜브 새 창)으로 나옴 · 같은 영상은 유튜브 재생목록 ‘GOT7 공연 진영 직캠’에도 넣기
+// 공연 진영 직캠 (팬 업로드, 솔로 공연 포함) — 공연명(위 목록의 셋째 칸과 글자까지 같게): [[영상ID, "날짜 도시 · 곡명"], ...] 날짜순
+// 카드에는 접는 '팬캠 영상목록'(누르면 유튜브 새 창)으로만 나옴 (직캠 연속재생은 2026.12.29 사용자 요청으로 없앰) · 날짜가 없는 영상은 업로드 시기로 확인해 연.월까지만 적음
 const gotCams = {
+  "PARK JINYOUNG 1ST CONCERT TOUR [CODE#]":[
+    ["DegE0RLuqfs", "2026.11.07 서울 · 나는 괜찮을까요"],
+    ["f38ORKZBOYc", "2026.11.07 서울 · 달이 될게"],
+    ["QROE9M40zZo", "2026.11.07 서울 · 생각을 멈추다 보면"],
+    ["l6Ty1NACLbM", "2026.11.08 서울 · 외사랑 (사운드체크)"],
+    ["bn9nAn0GjgQ", "2026.11.08 서울 · 니가 부르는 나의 이름"],
+    ["tjTIdrHHTKs", "2026.11.08 서울 · 하지하지마"],
+    ["bBwNtUKrrgc", "2026.11.08 서울 · EVERLOVE"]
+  ],
+  "2023 PARK JINYOUNG FANCONCERT [RENDEZVOUS]":[
+    ["WHA-js6yFZw", "2023.01.28 서울 · Cotton Candy"],
+    ["XkV6qEFRegI", "2023.01.28 서울 · 너를 만남이란 기적"],
+    ["pN1wWoMrLN8", "2023.01.29 서울 · DIVE"],
+    ["tky4Q9lFOOI", "2023.01.29 서울 · 잘 자"],
+    ["FSoCF0k9y_0", "2023.02.10 도쿄 · Cotton Candy"],
+    ["kocnElOiAh0", "2023.02.10 도쿄 · DIVE (Japanese ver.)"]
+  ],
   "GOT7 〈NESTFEST〉":[
     ["0KyAt0cUw3c", "2025.01.31 서울 · Lullaby"],
     ["2aY7GwMh5ms", "2025.01.31 서울 · 하지하지마"],
@@ -93,13 +111,18 @@ const gotCams = {
   "GOT7 〈HOMECOMING with I GOT 7〉":[
     ["NJWCc_Jg2o0", "2022.05.21 서울 · 딱 좋아"],
     ["hXWwhmmTl-s", "2022.05.21 서울 · Playground"],
-    ["GEU67gnhJgA", "2022.05.21 서울 · 첫날 소감"]
+    ["GEU67gnhJgA", "2022.05.21 서울 · 첫날 소감"],
+    ["n-aML4iFY0s", "2022.05.22 서울 · A"],
+    ["zt4ycuZuOZk", "2022.05.22 서울 · AURA"],
+    ["go0TWmnEfdE", "2022.05.22 서울 · OUT"],
+    ["FMabptgNlkQ", "2022.05.22 서울 · Don't Leave Me Alone"]
   ],
   "GOT7 〈KEEP SPINNING〉":[
     ["IenCz85FBX8", "2019.06.16 서울 · PAGE"],
     ["hityLnFJn-w", "2019.06.16 서울 · 하지하지마 (Remix)"],
     ["7ApKCwSf3Os", "2019.06.16 서울 · Teenager (Remix)"],
     ["yT1FBUWYTDI", "2019.06.16 서울 · 솔로 & 유닛"],
+    ["GUJgpuowlfg", "2019.06.16 서울 · 솔로 & 유닛 무대"],
     ["bttDx8f4Fh8", "2019.06.30 토론토 · PAGE"],
     ["5xC3mf-2Qpk", "2019.06.30 토론토 · 딱 좋아"],
     ["LO3e-X5tQto", "2019.06.30 토론토 · 안 보여"],
@@ -139,19 +162,30 @@ const gotCams = {
     ["zhUc8CEppH0", "2019.01.05 서울 · 랜덤 댄스"],
     ["OQwKZUP3cMs", "2019.01.05 서울 · I Am Me"],
     ["MF15oURTqhY", "2019.01.05 서울 · 우리집 (4K)"],
+    ["OKKyScwzXT0", "2019.01.05 서울 · I Am Me"],
     ["Ua9DZIu6XrE", "2019.01.06 서울 · 우리집 (2PM)"]
   ],
   "GOT7 ARENA SPECIAL 2018-2019 〈Road 2 u〉":[
+    ["aygJsjd1eKk", "2018.12 도쿄 · 25"],
     ["3VyVuOZUTA4", "2018.12.18 도쿄 · THE New Era"],
+    ["XJ0gcXLT4qw", "2018.12.18 도쿄 · I WON'T LET YOU GO"],
     ["iFlxV5kaW1c", "2018.12.19 도쿄 · 25"],
     ["Npmt7thfMpM", "2019.02.03 고베 · THE New Era"],
-    ["2NVqDWbxyxE", "2019.02.03 고베 · Paradise"]
+    ["2NVqDWbxyxE", "2019.02.03 고베 · Paradise"],
+    ["vM8IlpRCEPo", "2019.02.03 고베 · 25"]
   ],
   "GOT7 NESTIVAL 2018 〈WINTER TALE〉":[
     ["JvD1TMM0UGs", "2018.12.21 방콕 · 고마워"],
     ["eEk4H9c_zEw", "2018.12.23 방콕 · 토크"]
   ],
   "GOT7 〈EYES ON YOU〉":[
+    ["DUDISpV14ok", "2018.05 서울 · Teenager"],
+    ["mQDlLr5rNUU", "2018.05 서울 · Beggin' on My Knees"],
+    ["9Wk9RlcuY5M", "2018.05 서울 · Never Ever"],
+    ["EiaRUkmTXcw", "2018.05 서울 · Girls Girls Girls (Remix)"],
+    ["5f0fBv4jo9c", "2018.05 서울 · 고마워"],
+    ["1S4EtcSYfZI", "2018.05 서울 · King"],
+    ["CEO-dPdqH64", "2018.05 서울 · Firework"],
     ["4nvluEOXp4Y", "2018.05.04 서울 · 고마워"],
     ["mgF-8zMzDrQ", "2018.05.04 서울 · King"],
     ["ViKRmRO97w0", "2018.05.04 서울 · 우리"],
@@ -160,15 +194,22 @@ const gotCams = {
     ["mf4oJ38lpwo", "2018.05.06 서울 · Look"],
     ["dYSgskDAN6c", "2018.05.06 서울 · Face"],
     ["LEK6xkO-fB0", "2018.05.06 서울 · Prove It"],
+    ["8TzMNJFolSw", "2018.06.16 타이베이 · Firework"],
     ["iYKPKtvPEAg", "2018.07.06 로스앤젤레스 · 마무리 인사"]
   ],
   "GOT7 Japan Fan Connecting Hall Tour 2018 〈THE New Era〉":[
+    ["PFKmRrl7IPA", "2018.05 오사카 · TWO (유닛)"],
     ["l5MayhnQaiM", "2018.05.28 나고야 · THE New Era"],
-    ["XiNq_PJUaps", "2018.05.28 나고야 · TURN UP"]
+    ["XiNq_PJUaps", "2018.05.28 나고야 · TURN UP"],
+    ["l4ETrRApfFk", "2018.05.28 나고야 · 댄스"],
+    ["lsIbCi-T5X0", "2018.05.28 나고야 · TWO 댄스"]
   ],
   "GOT7 〈아가새 연구론〉":[
     ["0eKWqhIiJtI", "2018.02.03 서울 · 얼굴로 말해요"],
-    ["p_vskfj2cBo", "2018.02.04 서울 · 랜덤 플레이 댄스"]
+    ["p_vskfj2cBo", "2018.02.04 서울 · 랜덤 플레이 댄스"],
+    ["bVR_WzoyUfM", "2018.02.04 서울 · Remember You"],
+    ["EdYRKFQf68U", "2018.02.04 서울 · 랜덤 댄스"],
+    ["uN5knuJpvPU", "2018.02.04 서울 · 1:31AM"]
   ],
   "GOT7 Japan Tour 2017 〈TURN UP〉":[
     ["S25jCOcV5tY", "2017.11.12 후쿠오카 · 게임 타임"]
@@ -183,16 +224,28 @@ const gotCams = {
     ["skAY35-NXFY", "2017.02.05 서울 · 소감"],
     ["YSenzZfbbg4", "2017.02.05 서울 · Skyway"]
   ],
+  "GOT7 해외 팬미팅 2016":[
+    ["duuXGGJQbgQ", "2016.12.21 세부 · BOOM X 3"],
+    ["N9TfVNzFiEw", "2016.12.23 마닐라 · No Jam"]
+  ],
   "JYP NATION 〈MIX & MATCH〉":[
     ["kucMOFcqq6U", "2016.08.07 서울 · 그녀는 예뻤다"],
     ["MmczBuoRMys", "2016.08.07 서울 · 미친거 아니야? (2PM)"]
   ],
   "GOT7 〈FLY〉":[
     ["CKcq2HXuCKg", "2016.04 서울 · REWIND"],
+    ["KcM4dOyXpZ4", "2016.05.14 오사카 · 이.별."],
     ["wg3ggjZ9AjM", "2016.06.18 광저우 · Me Gustas Tu (여자친구)"],
+    ["K5lnarTxe5s", "2016.06.18 광저우 · Back To Me"],
+    ["K6ThURwr8bw", "2016.06.18 광저우 · HOME RUN"],
     ["fncRxPrM-Qk", "2016.07.03 시카고 · Higher (마크 & 진영)"]
   ],
+  "GOT7 Japan Tour 2016 〈モリ↑ガッテヨ〉":[
+    ["fyWItPjf5Kc", "2016.02.28 치바 · 따라와"]
+  ],
   "GOT7 해외 팬미팅 2015":[
+    ["-WHda1KRV2w", "2015.03 방콕 · 너란 걸"],
+    ["3LA7zVEExQQ", "2015.03.21 쿠알라룸푸르 · BOUNCE"],
     ["7cN7fgkFHic", "2015.06.07 도쿄 · LOVE TRAIN"],
     ["ls7vI4TM0nw", "2015.06.10 오사카 · O.M.G"]
   ]

@@ -13,11 +13,10 @@ const recvCats = {
   "GOT7 V LIVE":["GOT7 V LIVE"],   // GOT7 채널에서 진영이 혼자 또는 둘이 한 V LIVE (노션 7-1 목록, 2026.12.27)
   "V PICK!":["V PICK!"],
   "V COOKIE":["V COOKIE"],
-  "웹예능":["M2 공식","피키캐스트 공식","딩고 뮤직 공식","떰즈 (현 트리플 뷰) 공식","네이버 NOW. 공식","W KOREA 공식"],
+  "웹예능":["M2 공식","피키캐스트 공식","딩고 뮤직 공식","떰즈 (현 트리플 뷰) 공식","네이버 NOW. 공식","W KOREA 공식","1theK Originals"],
   "방송사":["MBCkpop","KBS Kpop","SBSKPOP 공식","tr1JfdQmErs","True CJ Creations 공식","MBC every1 공식","JTBC Entertainment","ALL THE K-POP"],
   "라디오":["fP8UiNlIU7M","M0cmKk0azPA","L2LxHt-kt9w","J3hp45bw7aQ","MCuj2LKJ_uw","ywoObBI4FKk","I6oIisHqoIE","vQRGOkbOwXo","HHy01j73chk","aem9Xwg0qxs","YVKLygHt-LU"],   // 가수 활동(GOT7, JJ Project) 라디오 · 영상 ID로 지정, 새 카드를 넣으면 여기에도 추가
   "디스패치":["Dispatch"],
-  "배우 활동":["JYP ACTORS","V MOVIE"],
   "지상군페스티벌":["!40hgAQrVFQs"]   // 2023 지상군페스티벌 카드 (출처가 팬 채널이라 영상 ID로 지정)
 };
 const recv = {
@@ -43,6 +42,11 @@ const recv = {
     ["!40hgAQrVFQs", "2023.09.25 ~ 2023.10.10", "2023 지상군페스티벌", "군 복무 중 육군 특별공연팀으로 선 계룡 무대 · 육군 공식 연습 영상 2편, 팬 직캠 15편", "TAKEABOW Jinyoung · 팬 업로드", null,
       [["-O5_2Tul2ec", "2023.09.25 · 특별공연팀 연습 현장 · 육군 공식"], ["9loOBGtSXlk", "2023.10.02 · 한미 연합공연 연습 현장 · 육군 공식"], ["MncRw6qMbHU", "2023.10.06 · Super Shy", "out"], ["4QaQK5FtdPs", "2023.10.06 · Fast Forward", "out"], ["8NgDSNAp-08", "2023.10.06 · 에너제틱, 인사", "out"], ["GaFlUJJlVHk", "2023.10.06 · Shoot Out, 하드캐리", "out"], ["40hgAQrVFQs", "2023.10.07 · Super Shy", "out"], ["GAESduzmNns", "2023.10.07 · 너의 바다, In The Stars", "out"], ["ERTpKiQuhYk", "2023.10.07 · 군가 메들리", "out"], ["hJo7fAsp65Q", "2023.10.07 · My Everything", "out"], ["4-5RP6Q7e8c", "2023.10.07 · Fast Forward", "out"], ["y2odRo_nwL8", "2023.10.07 · Shoot Out, 하드캐리", "out"], ["jOHuBfXeSW4", "2023.10.09 · Super Shy", "out"], ["S8V5jcVQzHg", "2023.10.09 · 에너제틱", "out"], ["DGQn9pC_NeU", "2023.10.10 · Fast Forward", "out"], ["V8uTK8ubP-8", "2023.10.10 · 에너제틱", "out"], ["1GWqVXMKliY", "2023.10.10 · 하드캐리", "out"]]],
     ["p6b945Gm18c", "2022.05.23", "Come and get it, GOT7 (네이버 NOW)", "NANANA 완전체 컴백 라이브쇼 · 네이버 NOW 종료로 원본은 볼 수 없음", "네이버 NOW. 공식", [["p6b945Gm18c", "공식 하이라이트"], ["H3hou0wUNk0", "풀버전 1시간 57분 · 영어 자막 · 팬 업로드"]]],
+    ["I9BhIrniLME", "2020.11.30", "갓세븐(GOT7) _ Last Piece | 인터뷰감옥", "7인 완전체 · 12분 38초", "1theK Originals"],
+    ["dOFXRBE-TCk", "2020.04.28", "갓세븐(GOT7) _ NOT BY THE MOON | 끼네스촌 EP.9", "7인 완전체 · 10분 22초", "1theK Originals"],
+    ["d2f_Y-RGAI0", "2020.04.21", "갓세븐(GOT7) _ NOT BY THE MOON | 끼네스촌 EP.8", "7인 완전체 · 7분", "1theK Originals"],
+    ["9WM7xPXelic", "2019.11.06", "GOT7(갓세븐) _ MINI ALBUM [Call My Name] | 원덕후의 언박싱", "앨범 언박싱 · 2분 27초", "1theK Originals"],
+    ["Y-GA5ehlzrU", "2019.07.03", "데뷔부터 보는 갓세븐 for 아가새 | 원덕후의 [갓세븐] 하드털이", "데뷔 초 1theK 영상 합본 · 2시간 19분 45초", "1theK Originals"],
     ["Aof2m8I3tYo", "2019", "GOT7의 레알타이 (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막", "True CJ Creations 공식", [["PLHBtqsLmd4WnGtQEMvNn3xA6h55bhr6NE", "", "pl"]],
       [["Aof2m8I3tYo", "EP.1"], ["amBUXMeHrUk", "EP.2"], ["jV853cYin9s", "EP.3"], ["be-eqCBpvh0", "EP.4"], ["n1xQsFOhDAk", "EP.5"], ["B5PcdPniPOc", "EP.6"], ["572PLlAdLMo", "EP.7"], ["lQjYJNTiXiA", "EP.8"], ["coTYxdRgYys", "EP.9"], ["qhiJWRoHN9A", "EP.10"], ["Qrbn1hU7n5E", "EP.11"], ["lE1z7Nljg9w", "EP.12"], ["sLSHc8qBL1A", "EP.13"]]],
     ["f50ZQWCPIUA", "2016", "GOT2DAY 첫 시즌 · 진영 출연편", "유튜브로 공개된 시즌 · Junior = 진영의 예전 활동명 · 2016년 가을 시즌부터는 V LIVE 방송", "GOT7 공식", [["f50ZQWCPIUA,5N9olzeSK5U,DfokmQHM3x0,cumDlyqt44w,JZBI0Hte9Zo,cIX0VcPvMmM", "", "pl"]],
@@ -112,16 +116,13 @@ const recv = {
     [186213, "2020.04.17", "배우·작품", "🌸Jinyoung's When My Love Blooms🌸 (진영이의 화양연화)", "Dispatch", "16:07"],
     [173403, "2020.02.01", "V PICK!", "[GOT7] MARK & JINYOUNG recommending dinner menu", "V PICK!", "2:25", "https://v-phinf.pstatic.net/20200201_195/158056770133322FgD_PNG/upload_2.png"],
     [172981, "2020.01.30", "진영 라이브", "💚 (마크 & 진영)", "GOT7 V LIVE", "8:58"],
-    [152993, "2019.10.04", "배우·작품", "[Full][Actor&Chatter][JINYOUNG] (배우What수다 부산국제영화제 특집)", "V MOVIE", "70:54", "", "qZ0Bi28GIfM"],
     [149835, "2019.09.15", "진영 라이브", "Hi", "GOT7 V LIVE", "11:18"],
     [149273, "2019.09.11", "V PICK!", "[GOT7] Hey Guys! 여기 내 미래보다 뚜렷한 녕긔탱긔 이목구비가 (Jinyoung talking about his exhibition)", "V PICK!", "1:43", "https://v-phinf.pstatic.net/20190911_13/15681395362409oMPM_PNG/upload_190919_GOT7.png"],
     [149028, "2019.09.10", "진영 라이브", "Hey, Guys", "GOT7 V LIVE", "5:05"],
     [138130, "2019.07.04 ~ 2019.09.09", "GOT2DAY", "GOT2DAY 2019 · 진영 출연편", "GOT7", "총 6편", "images/vlive/138130.jpg", "DGKVGBvD20I,8fNTil2pM7k,pVJbkGJ3ftM,rWJx6X6LFmQ,TfwwZzFhEbk,Zjaw_-O2kCc", "", [],
       [["DGKVGBvD20I", "#02 진영 + 뱀뱀 · 2019.07.04 · 10:58"], ["8fNTil2pM7k", "#05 진영 + 유겸 · 2019.07.15 · 10:47"], ["pVJbkGJ3ftM", "#10 마크 + 진영 · 2019.08.01 · 9:56"], ["rWJx6X6LFmQ", "#13 잭슨 + 진영 · 2019.08.12 · 10:58"], ["TfwwZzFhEbk", "#18 진영 + 영재 · 2019.08.29 · 9:16"], ["Zjaw_-O2kCc", "#21 JB + 진영 · 2019.09.09 · 10:05"]]],
-    [143809, "2019.08.08", "배우·작품", "[Park Jinyoung (GOT7)] The Bangkok Fan Meeting! Into the Waves of Being Cool and Moved", "JYP ACTORS", "4:17", "https://v-phinf.pstatic.net/20190808_294/1565257628698MGuvH_PNG/upload_EBB095ECA784EC9881_ED8CACEBAFB8ED8C85%2BEBB88CEC9DB.png"],
     [142083, "2019.07.29", "V PICK!", "[GOT7] 뽐디 녕디의 라디오 아파트 거기 남는 방 있나요 (JB & JINYOUNG reading fans' stories)", "V PICK!", "4:59", "https://v-phinf.pstatic.net/20190729_96/1564382649933MWpf2_PNG/upload_E1848CE185A6E18486E185A9E186A8%2BE1848BE185A5E186B9.png"],
     [141176, "2019.07.28", "눕방·라이브", "[Full] RADIO APART X JIN YOUNG, JB (RADIO APART X 진영, JB)", "V COOKIE", "83:12", "", "yPdMqs-LUok"],
-    [121800, "2019.04.04", "배우·작품", "[박진영(GOT7)] 멋짐 폭발 <사이코메트리 그녀석> 액션 신 촬영 비하인드!", "JYP ACTORS", "2:12", "https://v-phinf.pstatic.net/20190404_197/1554355834056EICsP_JPEG/upload_EBB095ECA784EC988128GOT729_EBB88CEC9DB4EC95B1.JPG"],
     [120405, "2019.03.26", "매체·스페셜", "[ⓓxV] \"진영이가 봄이다\" (JIN YOUNG : GOT7)", "Dispatch", "2:35"],
     [116384, "2019.03.05", "매체·스페셜", "\"빠질 수 밖에\" (진영 : GOT7)", "Dispatch", "1:51", "https://v-phinf.pstatic.net/20190305_144/15517672441843Nrhe_PNG/upload_0305%2BECA784EC9881%2BEC8DB8EB84AC.png"],
     [92320, "2018.10.04", "V PICK!", "[GOT7] 완챤킹진영에 빠져 정작 내 조국의 박지녕에겐 무지하지 않았나 (Jinyoung's alone V in the car)", "V PICK!", "1:35", "https://v-phinf.pstatic.net/20181004_40/1538644524857btGkQ_PNG/upload_181004_GOT7.png"],

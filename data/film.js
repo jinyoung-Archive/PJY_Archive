@@ -20,7 +20,7 @@ const film = {
     ["G6xNkLVH7rI","2021.09.17 ~ 10.30 · tvN / TVING","유미의 세포들","유바비 역","TVING 공식 클립",[["PLGmQK4hT0kOYh5DiO3hlrEQRuPQZX3r03","공식","pl"],["PLUSkCSIXCvXc","비하인드","pl"],["y2KlGDuVkpA","제작발표회 풀영상"],["uXEC1lTNFDI","시즌1 막방 소감 · BH"],["https://blog.naver.com/bhent/223752401168","촬영 현장 사진 · BH 블로그","url"]]],
     ["Y4Q8RgMICfc","2021.07.03 ~ 08.22 · tvN","악마판사","김가온 / 강이삭 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTOUJRehk6d7V8pnhqrxwcGQ","공식","pl"],["PLcsBCwZ2D8Nc","비하인드","pl"],["yak4B4DJieI","캐릭터 부자 녕긔 · BH"],["xVs2i-XLVAI","진영의 팬 자랑 · BH"],["VYYKdsBdkbc","제작발표회 비하인드 · BH"],["29g_SFYIGj0","포스터 촬영 · BH"],["https://blog.naver.com/bhent/223752400944","매니저가 찍은 사진 · BH 블로그","url"],["https://blog.naver.com/bhent/223752400744","김가온 사진 · BH 블로그","url"],["https://blog.naver.com/bhent/223752400551","비하인드 사진 · BH 블로그","url"]]],
     ["J-vpWQhlpb0","2020.04.25 ~ 06.14 · tvN","화양연화 - 삶이 꽃이 될 때","젊은 한재현 역 · 주연","tvN DRAMA 공식 클립",[["PLdyB3s37qpTMUMupXIOhj6GNbvNTMkp9j","공식","pl"],["PLeuzIsklvjTE","비하인드","pl"],["ArdLNY-fw9g","EP.3 만취 재현"],["Pym5HbYSwvg","EP.14 클립"],["01QuPHCSZ0g","제작발표회 풀영상"]]],
-    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식","pl"],["PLQgQBCQSBkSQ","비하인드","pl"],["bqyb5yrBuBs","제작발표회 풀영상"]]],
+    ["kGE_1K10Mhk","2019.03.11 ~ 04.30 · tvN","사이코메트리 그녀석","이안 역 · 첫 주연","tvN DRAMA 공식 티저",[["PLdyB3s37qpTOflJ3GE-D3svqsI9NuFO_j","공식","pl"],["PLQgQBCQSBkSQ","비하인드","pl"],["bqyb5yrBuBs","제작발표회 풀영상"],["https://vlivearchive.com/video/121800","액션 신 비하인드 · V LIVE","url"],["https://vlivearchive.com/video/143809","방콕 팬미팅 · V LIVE","url"]]],
     ["_YL6DscWQcg","2015.05.29 ~ 07.18 · JTBC","사랑하는 은동아","17세 지은호(박현수) 역 · 주연 아역","JTBC Drama 공식 클립",[["PLE3NigFnPB-U","비하인드","pl"],["J_ksSO0wkHA","1회 · 오빠가 뿔났다"]]]
   ],
   "영화":[
@@ -84,6 +84,7 @@ const film = {
     ["!L9N4zQ0zDNM","2025.02.12 · 유튜브","나래식 EP.21","노정의와 함께 · 마녀 뒤풀이","나래식"],
     ["mzLqulK64tg","2021.07.13 · tvN DRAMA","티벤터뷰 · 악마판사","지성 · 김민정 · 박규영과 함께","tvN DRAMA"],
     ["aRVY5JvehLw","2020.04.03 · tvN DRAMA","티벤터뷰 · 화양연화","전소니와 함께","tvN DRAMA",[["f5kZRAezuis","2편 · 극강의 티키타카"]]],
+    ["qZ0Bi28GIfM","2019.10.04 · V LIVE","배우What수다 · 부산국제영화제 특집","진영 단독 · 전체 영상 1시간 11분","PJY archive",[["https://vlivearchive.com/video/152993","V LIVE 보관 영상","url"]]],
     ["_7f5GWd8S-o","2018.03.24 · 유튜브","딩고 · 행복한 사진관","진영 단독 · 팬들의 고민 상담","딩고 스튜디오"],
     ["FRyCqqOv6Zw","2017.10.23 · 유튜브","딩고 · 꽃인턴","잭슨과 함께 · ‘사랑둥이 vs 잘생쁨’ · 쿠키 영상","딩고 스튜디오"],
     ["s24Qeea8FbE","2017.08.11 · 유튜브","딩고 팝핀 · 꽃인턴의 럭키박스","진영의 여행템","딩고 팝핀"],
@@ -102,7 +103,7 @@ const film = {
   "오디오북":[
     ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","팬 업로드",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","","pl"],["QFT7nXT-QM0","소개"],["TvZchUENmgI","비하인드"],["BckdCLoP3PM","NG 모음"]]],
     ["pRmN-KyMwBk","2018.09 ~ 2019.04 · 유튜브","책 읽어주는 남자","npio 낭독 시리즈 · 7편 · 대표 영상은 〈나의 라임 오렌지 나무〉","npio",[["vVfMOKpui6E","하쿠와 치히로"],["PHDKrqMrxXE","스물아홉 생일, 1년 후 죽기로 결심했다"],["ylyZ9tI0H9w","혼자 있는 시간의 힘"],["0Pk19bJX8rQ","인간실격"],["9VHvImxqwLo","온"],["9yBWf7WAov0","불로의 인형 · 구독자 3만 기념"],["WWNObhLCbe0","나에게 고맙다 · 2016.12 · 팬 업로드"]]],
-    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","팬 업로드",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","","pl"],["kmAfRNpoGEY","녹음 비하인드"]]]
+    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","팬 업로드",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","","pl"],["kmAfRNpoGEY","녹음 비하인드"],["https://vlivearchive.com/video/87192","오디오북 창작자 인터뷰 · V LIVE","url"]]]
   ],
   "광고 · 홍보":[
     // 공식 영상이나 인스타그램이 아직 없는 광고는 "web:사진이름|기사 주소" (사진이 없으면 사진이름을 비움) · 아우디는 공식 영상이 올라오면 바꾸기
