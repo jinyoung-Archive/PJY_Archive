@@ -188,7 +188,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ivt .h + p{font-size:12.5px;color:var(--sub)}
 .ivt .ivsrc{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
 .mini:hover{border-color:var(--pink2);color:var(--deep)}
-.slinks{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+.slinks{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .mini .dsi{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 .igi{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
 .mini .yti{width:15px;height:11px;vertical-align:-1px;margin-right:4px}
@@ -233,7 +233,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .player .dsp a i{display:none}
 .albums{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .al{background:var(--card);border-radius:16px;padding:20px;box-shadow:var(--shadow);display:flex;gap:18px;align-items:flex-start}
-.al .cv{flex:none;width:170px;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(201,112,141,.18)}
+.al .cvw{flex:none;width:170px}
+.al .cv{display:block;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;box-shadow:0 4px 14px rgba(201,112,141,.18)}
 .al .cv img{width:100%;height:100%;object-fit:cover;display:block}
 .al .ab{flex:1;min-width:0;display:flex;flex-direction:column;align-self:stretch}
 .al .tp{display:flex;justify-content:space-between;font-size:12px;color:var(--deep);font-weight:600}
@@ -447,7 +448,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
   .yts.ig{grid-template-columns:repeat(2,1fr)}
   .yts.ig .yi .t{width:100%}
   .al{padding:14px;gap:14px}
-  .al .cv{width:104px}
+  .al .cvw{width:104px}
+  .al .slinks .mini{font-size:11px;padding:5px 6px}
   .al .an{font-size:18px}
   .etc ul{grid-template-columns:1fr}
   .ar .dt{min-width:66px}
@@ -667,16 +669,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=d104512e"></script>
-<script src="data/film.js?v=001dd028"></script>
+<script src="data/music.js?v=cf5371eb"></script>
+<script src="data/film.js?v=698fd4ea"></script>
 <script src="data/interview.js?v=0ad7efb5"></script>
 <script src="data/official.js?v=032f9350"></script>
 <script src="data/concerts.js?v=5d4b826e"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
 <script src="data/picks.js?v=96894dd4"></script>
-<script src="data/recv.js?v=84c63ac5"></script>
-<script src="data/en.js?v=2ff86368"></script>
+<script src="data/recv.js?v=12f1c895"></script>
+<script src="data/en.js?v=f0e61f4b"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -710,8 +712,7 @@ const queue = [
   ["RGoBuLUtr5Y","DIVE (Japanese ver.)","싱글 · 2021"],
   ["287DDtierH8","이렇게 (Hold Me)","탑매니지먼트 OST · 2018"],
   ["4-blAZ6y-dA","My Youth","GOT7 솔로곡 · 2018"],
-  ["Cs18QgTZlUU","그날 (The Day)","JJ Project 솔로곡 · 2017"],
-  ["cQCIbDx5Iyg","B급 인생","드림하이 2 OST · 2012"]
+  ["Cs18QgTZlUU","그날 (The Day)","JJ Project 솔로곡 · 2017"]
 ];
 /* 재생 순서(order)·셔플·반복 — YouTube IFrame API로 제어, API가 안 뜨면 주소 방식으로 대체 */
 let order = queue.map((_,i)=>i), shuffled = false, loopOn = false, ytp = null, ytReady = false;
@@ -764,7 +765,14 @@ const DSI={
   am:'<svg class="dsi" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="amg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FA5A73"/><stop offset="1" stop-color="#FA2D48"/></linearGradient></defs><rect width="24" height="24" rx="5.5" fill="url(#amg)"/><path fill="#fff" d="M16.6 5.2v9.9a2.2 2.2 0 1 1-1.4-2.1V8.3l-5.6 1.2v7.3a2.2 2.2 0 1 1-1.4-2.1V7.4z"/></svg>'};
 $('#albums').innerHTML = albums.map(a=>`
   <div class="al">
+    <div class="cvw">
     ${a.art?`<a class="cv" href="${MEL(a.mel)}" target="_blank" rel="noopener"><img src="${a.art}" alt="${a.t} 앨범아트" loading="lazy" referrerpolicy="no-referrer"></a>`:''}
+    <div class="slinks">${a.mel?`<a class="mini" href="${MEL(a.mel)}" target="_blank" rel="noopener">${DSI.mel}멜론 ↗</a>`:''}
+      ${a.sp?`<a class="mini" href="https://open.spotify.com/album/${a.sp}" target="_blank" rel="noopener">${DSI.sp}스포티파이 ↗</a>`:''}
+      ${a.am?`<a class="mini" href="https://music.apple.com/kr/album/${a.am}" target="_blank" rel="noopener">${DSI.am}애플뮤직 ↗</a>`:''}
+      ${(a.extra||[]).map(e=>`<a class="mini" href="${e[1]}" target="_blank" rel="noopener">${e[1].includes('melon.com')?DSI.mel:LI(e[1])}${e[0]} ↗</a>`).join('')}
+    </div>
+    </div>
     <div class="ab">
     <div class="tp"><span>${a.type}</span><span>${a.d}</span></div>
     <div class="an">${a.t}</div>
@@ -772,12 +780,7 @@ $('#albums').innerHTML = albums.map(a=>`
     <ol>${a.tr.map(s=>`<li class="${a.title.some(x=>s.startsWith(x))?'t':''}">${s}</li>`).join('')}</ol>
     <div class="btns">
       ${a.v.map(v=>`<button class="mini" onclick="openM('${v[0]}','${JQ(a.t)} · ${JQ(v[1])}')">${YTI}${v[1]}</button>`).join('')}
-      ${a.pl?plBtns([a.pl,'활동 영상'],a.t):''}
-      <div class="slinks">${a.mel?`<a class="mini" href="${MEL(a.mel)}" target="_blank" rel="noopener">${DSI.mel}멜론 ↗</a>`:''}
-      ${a.sp?`<a class="mini" href="https://open.spotify.com/album/${a.sp}" target="_blank" rel="noopener">${DSI.sp}스포티파이 ↗</a>`:''}
-      ${a.am?`<a class="mini" href="https://music.apple.com/kr/album/${a.am}" target="_blank" rel="noopener">${DSI.am}애플뮤직 ↗</a>`:''}
-      ${(a.extra||[]).map(e=>`<a class="mini" href="${e[1]}" target="_blank" rel="noopener">${e[1].includes('melon.com')?DSI.mel:LI(e[1])}${e[0]} ↗</a>`).join('')}
-      </div>
+      ${a.pl?`<span class="plp"><a class="pltx" href="https://www.youtube.com/playlist?list=${a.pl[0]}" target="_blank" rel="noopener">${a.pl[1].replace(/&/g,'&amp;')} ↗</a></span>`:''}
     </div>
     </div>
   </div>`).join('');
@@ -811,7 +814,7 @@ function renderW(){
 }
 function renderL(){
   $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
-  $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], ltab==='음방 직캠'?epList({2:l[2],6:l[5]},true):l[5]?`<div class="btns">${l[5].map(b=>b[2]==='pl'?plBtns(b,l[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(l[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')).join('');
+  $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], ltab==='음방 직캠'?epList({2:l[2],6:l[5]},true):(l[5]?`<div class="btns">${l[5].map(b=>b[2]==='pl'?plBtns(b,l[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(l[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(l,true))).join('');
 }
 
 /* ---------- FILM ---------- */

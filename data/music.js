@@ -4,7 +4,7 @@
 const albums = [
   {t:"Said & Done", sp:"1TnfxlOrAmE8d2ThZxYNnm", am:"6766741783", type:"2nd Mini Album", d:"2026.05.13", mel:13388831, art:"https://cdnimg.melon.co.kr/cm2/album/images/133/88/831/13388831_20260512184549_500.jpg", title:["EVERLOVE"],
    tr:["And Now","EVERLOVE","열일곱 (with 원필 (DAY6))","Different Tracks","나는 괜찮을까요","외사랑 (feat. 최유리)"],
-   v:[["rIiGnn_8A4k","EVERLOVE MV"],["IEUqBYNe7Tk","PERFORMANCE"],["paUnBcbgGcA","PET CAM"]], pl:"PLHEJ3or568DCI2i9hjhj5rC20MN2fakdp"},
+   v:[["rIiGnn_8A4k","EVERLOVE MV"],["IEUqBYNe7Tk","PERFORMANCE"],["paUnBcbgGcA","PET CAM"],["JXxZrDlHDcc","나는 괜찮을까요 SPECIAL CLIP"]], pl:["PLHEJ3or568DCI2i9hjhj5rC20MN2fakdp","Said&Done 재생목록"]},
   {t:"Christmas Fever", sp:"5J2XvmVymUphtXV8lJwhcs", am:"1858172060", type:"Digital Single", d:"2025.12.10", mel:12429443, art:"https://cdnimg.melon.co.kr/cm2/album/images/124/29/443/12429443_20251209164438_500.jpg", title:["Christmas Fever"],
    tr:["Christmas Fever"], v:[["z6mRky6QTCQ","SONG CLIP"]]},
   {t:"Chapter 0: WITH", sp:"30vQSjAJPOlFj0otYyvYki", am:"1664995963", type:"1st Mini Album", d:"2023.01.18", mel:11151380, art:"https://cdnimg.melon.co.kr/cm2/album/images/111/51/380/11151380_20230117172811_500.jpg", title:["Cotton Candy","편지"],
@@ -98,7 +98,7 @@ const credits = [
   ["JJ Project", "2012.07.18", "나나나 (Ver. MM Choice)", "MBC뮤직 'MM Choice' Part.2", "랩 메이킹 참여", "JB,진영,San E", "김형석"]
 ];
 
-// [영상ID, 연도, 제목, 설명, 출처]
+// [영상ID, 연도, 제목, 설명, 출처, 버튼(선택), 접는 영상 목록(선택)] · 음방 직캠은 여섯째 칸이 접는 영상 목록
 const lives = {
   "라이브":[
     ["9oAcTfB8pZQ","2026.12.13 · 서울","외사랑 (with 최유리)","최유리 콘서트 2026 〈머무름〉 ENCORE · 게스트","최유리 Choi Yu Ree"],
@@ -107,10 +107,9 @@ const lives = {
     ["RWH_gbXN3iw","2026.10.30 · KBS2","열일곱 (with 원필)","더 시즌즈-성시경의 고막남친","KBS Kpop"],
     ["Z8BJr3MEqXQ","2026.05.28","외사랑 (with 최유리) 선공개","들어봐! 유리의 숲 2","들어봐! 유리의 숲"],
     ["vhIczTpSM9E","2026.05.26","열일곱 (with 원필) 선공개 라이브","뮤직레시피","1theK Live"],
-    ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","","pl"],["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
+    ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","","pl"]],[["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
     ["Zv7DIcQPJEI","2023.01.20","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"],
-    ["n2-3uA1gb_8","2018.12.21 · GOT7","MIRACLE (가사 ASMR)","진영이 가사를 읽어 주는 ASMR","GOT7 공식"],
-    ["4o7dvziI7Bo","2017.08.04 · JJ Project","내일, 오늘 (가사 ASMR)","진영이 가사를 읽어 주는 ASMR","M2 공식"]
+    ["46eDb-MCeZ4","2021.08.03","DIVE","세로 라이브","BH Entertainment"]
   ],
   "커버":[
     ["Ins4TkjnjHo","2026.12.13 · 서울","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 최유리 콘서트 2026 〈머무름〉 ENCORE · 게스트","최유리 Choi Yu Ree"],
