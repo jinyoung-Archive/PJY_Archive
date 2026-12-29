@@ -157,7 +157,7 @@ const EN_UI = {
   "슈스스 한혜연과 진영, 피오 자기들의 동거 조건":"Han Hye-yeon, Jinyoung and P.O's house rules", "이 구역의 춤 선생은 진영이야!!":"Jinyoung is the dance teacher here!!",
   "혜연X피오X진영이 편집숍에 떴다":"Hye-yeon X P.O X Jinyoung at a select shop", "스케이트 타러 간 혜연X피오X진영":"Hye-yeon X P.O X Jinyoung go skating",
   "극강의 티키타카":"Ultimate banter", "10년지기 티키타카":"Banter between 10-year friends", "레전드 텐션":"Legendary energy",
-  "연속재생":"Play all", "공식":"Official", "활동 영상":"Promotion videos", "시즌1":"Season 1", "시즌2":"Season 2", "시즌2.5":"Season 2.5", "재생목록":"Playlist", "공식 연속재생":"Official · play all", "비하인드 연속재생":"Behind · play all", "광고 영상 연속재생":"Ads · play all", "Said&Done 재생목록":"Said&Done playlist", "나는 괜찮을까요 SPECIAL CLIP":"Will I Be Fine SPECIAL CLIP", "시즌2.5 연속재생":"Play Season 2.5", "소개":"Intro", "NG 모음":"Bloopers", "구독자 3만 기념":"30K subscribers special", "녹음 비하인드":"Recording behind",
+  "연속재생":"Play all", "공식":"Official", "활동 영상":"Promotion videos", "시즌1":"Season 1", "시즌2":"Season 2", "시즌2.5":"Season 2.5", "재생목록":"Playlist", "공식 연속재생":"Official · play all", "비하인드 연속재생":"Behind · play all", "광고 영상 연속재생":"Ads · play all", "Said&Done 재생목록":"Said&Done playlist", "나는 괜찮을까요 SPECIAL CLIP":"Will I Be Fine SPECIAL CLIP", "시즌2.5 연속재생":"Play Season 2.5", "소개":"Intro", "NG 모음":"Bloopers", "구독자 3만 기념":"30K subscribers special", "녹음 비하인드":"Recording behind", "낭독":"Reading",
   "모델 공개 (11.30)":"Model reveal (11.30)", "GUESS WHO? 실루엣 (11.29)":"GUESS WHO? Silhouette (11.29)", "여행코스 대공개":"Travel course reveal",
   "애프터눈 티":"Afternoon tea", "QR 결제":"QR payment", "촬영 비하인드":"Shoot behind",
   "3개 브랜드 통합본":"3-brand compilation", "전시 홍보영상":"Exhibition promo video", "홍보대사 발탁 기사":"Ambassador appointment article",

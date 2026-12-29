@@ -101,9 +101,9 @@ const film = {
     ["b2mQCo6a9J8","2022.03.31 · SBS 파워FM","김영철의 파워FM","‘야차’ 박해수와 함께 · 보이는 라디오 FULL","SBS Radio 에라오"]
   ],
   "오디오북":[
-    ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","팬 업로드",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","","pl"],["QFT7nXT-QM0","소개"],["TvZchUENmgI","비하인드"],["BckdCLoP3PM","NG 모음"]]],
-    ["pRmN-KyMwBk","2018.09 ~ 2019.04 · 유튜브","책 읽어주는 남자","npio 낭독 시리즈 · 7편 · 대표 영상은 〈나의 라임 오렌지 나무〉","npio",[["vVfMOKpui6E","하쿠와 치히로"],["PHDKrqMrxXE","스물아홉 생일, 1년 후 죽기로 결심했다"],["ylyZ9tI0H9w","혼자 있는 시간의 힘"],["0Pk19bJX8rQ","인간실격"],["9VHvImxqwLo","온"],["9yBWf7WAov0","불로의 인형 · 구독자 3만 기념"],["WWNObhLCbe0","나에게 고맙다 · 2016.12 · 팬 업로드"]]],
-    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","팬 업로드",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","","pl"],["kmAfRNpoGEY","녹음 비하인드"],["https://vlivearchive.com/video/87192","오디오북 창작자 인터뷰 · V LIVE","url"]]]
+    ["QL8qIadJkqQ","2019.01.31 · V LIVE+","피노키오","카를로 콜로디 · 낭독","팬 업로드",[["PLVMnRyAVXv10NBJzqEz6KhJ03vwRo3sdt","","pl","link"]],[["QFT7nXT-QM0","소개","out"],["QL8qIadJkqQ","낭독","out"],["TvZchUENmgI","비하인드","out"],["BckdCLoP3PM","NG 모음","out"]]],
+    ["pRmN-KyMwBk","2018.09 ~ 2019.04 · 유튜브","책 읽어주는 남자","npio 낭독 시리즈 · 7편 · 대표 영상은 〈나의 라임 오렌지 나무〉","npio",null,[["pRmN-KyMwBk","나의 라임 오렌지 나무"],["vVfMOKpui6E","하쿠와 치히로"],["PHDKrqMrxXE","스물아홉 생일, 1년 후 죽기로 결심했다"],["ylyZ9tI0H9w","혼자 있는 시간의 힘"],["0Pk19bJX8rQ","인간실격"],["9VHvImxqwLo","온"],["9yBWf7WAov0","불로의 인형 · 구독자 3만 기념"],["WWNObhLCbe0","나에게 고맙다 · 2016.12 · 팬 업로드"]]],
+    ["R2Gy_SmI3_U","2018.08.28 · V LIVE+","진영이 읽어주는 어린왕자","앙투안 드 생텍쥐페리 · 소개 · 낭독 9편","팬 업로드",[["PLVMnRyAVXv10RTyOEPd_rfyCwovKFb0TM","","pl","link"],["https://vlivearchive.com/video/87192","오디오북 창작자 인터뷰 · V LIVE","url"]],[["R2Gy_SmI3_U","소개","out"],["B8Wa8ASiswg","낭독 1장","out"],["2SpKKEztkyI","낭독 5장","out"],["BG7IrWPV0FU","낭독 7장","out"],["QQ1kP26QUIs","낭독 10장","out"],["ULrEQHnEn54","낭독 14장","out"],["OqMcz-ow1Cs","낭독 17장","out"],["WscMujs0Mvg","낭독 21장","out"],["-ofCvJpqVuI","낭독 24장","out"],["6k5xaEo1pVQ","낭독 27장","out"],["kmAfRNpoGEY","녹음 비하인드","out"]]]
   ],
   "광고 · 홍보":[
     // 공식 영상이나 인스타그램이 아직 없는 광고는 "web:사진이름|기사 주소" (사진이 없으면 사진이름을 비움) · 아우디는 공식 영상이 올라오면 바꾸기
