@@ -136,6 +136,7 @@ const lives = {
     ["Lho0YdTRqwc","2025.06.06","City Of Stars (with 이재인 · 정용화)","원곡: Ryan Gosling & Emma Stone · 정용화의 엘피룸 EP.08","정용화의 엘피룸 LP Room"],
     ["2rNXtFeIevY@1059","2022.04.07 · MBC 라디오","서른 즈음에","원곡: 김광석 · GOT7 영재의 친한친구 · 2026.12.25에 올라온 모음 영상의 17분 39초부터","아이돌 라디오 유니버스"],
     ["0IMwrLxImmo","2021.03.25 · 인스타 라이브","At My Worst 외 3곡 (기타 커버)","At My Worst (Pink Sweat$)<br>comethru (Jeremy Zucker)<br>Shallow (Lady Gaga & Bradley Cooper)<br>Best Part (Daniel Caesar & H.E.R.)","rcsj9909"],
+    ["bialsd8fY5Y","2018.12.28 · KBS2","이쁘다니까 (with 민혁 · 재현 · 민현)","원곡: 에디킴 · KBS 가요대축제 스페셜 무대 · 몬스타엑스, NCT 127, 워너원 멤버와 함께","KBS Kpop"],
     ["6Xg8w_XzysM","2018.12.02 · MBC","연애","복면가왕 '할리우드 토끼' 2라운드","MBCentertainment"],
     ["rVUlHPx3ta4","2018.11.25 · MBC","널 사랑하지 않아","복면가왕 '할리우드 토끼' 1라운드","MBCentertainment"],
     ["dkP1O3HqVPc","2017.03.24 · 채널A","I Love You","원곡: 포지션 · 싱데렐라 19회 개인기","play 채널A"],

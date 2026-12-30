@@ -51,7 +51,8 @@ const film = {
     ["it6PFlTKUZU","2021.05.21 · MBC","나 혼자 산다 397회","준호 편 출연","MBC 공식",[["gS8RSQOPHA4","준호에게 스윗한 잔소리"],["eD8d9JaZzaM","준호의 애착 동생 진영","up","2026.10.30"],["EUIkh4LZNn4","준호와 배우 토크","up","2026.11.07"],["VkOmToxJA_E","준호와의 케미 모음 · MBC WORLD","up","2026.11.09"]]],
     ["gvLQc-TkgWI","2020.12.05 · KBS2","퀴즈 위의 아이돌 20회","GOT7 게스트 출연 · 잭슨, 유겸, 뱀뱀과 함께 · 전체 영상 48분 (영어 자막)","KBS WORLD TV"],
     ["u2QGnZKlOB0","2020.12.03 · MBC every1","주간아.zip 진영 모음","주간아이돌 갓세븐 출연분 중 진영 장면 모음","ALL THE K-POP"],
-    ["kxGNW9XLkxQ","2020.09.15 · 시상식","서울드라마어워즈 2020","김수로 · 박지민과 함께 MC","서울드라마어워즈 공식"],
+    ["kxGNW9XLkxQ","2020.09.15 · 시상식","서울드라마어워즈 2020","김수로 · 박지민과 함께 MC","서울드라마어워즈 공식",[["Dt2DsQARBBg","자율주행 셔틀 타고 MC 등장"],["AO5AeQDxHg0","시상식 1부 전체 · 49분"],["qDUvmfYRo0U","총정리 · 6분"]]],
+    ["ykhdQS8rV7Y","2019.12.27 · KBS2","2019 KBS 가요대축제","신동엽 · 아이린과 함께 MC · 대표 영상은 MC 오프닝","KBS WORLD TV",[["wwAlXrOarvc","MC 무대 소개"],["90CwRFS_DVM","유겸에게 “수고했어”"],["5abe2zOJDSo","엔딩 요정"],["https://www.youtube.com/watch?v=LLFN5AucaNw","엔딩 진영 직캠 · 팬 업로드","url"]]],
     ["KmIE9TaHyIw","2019.11.17 · SBS","런닝맨 477회","게스트 출연","런닝맨 - 스브스 공식 채널",[["nAkPso2t0l8","삼행시 & 신곡 댄스"],["MfWo-9o950o","런닝맨 박진영 모음.zip","up","2026.10.10"],["n39HwYP_xlM","런닝맨 박진영 모음집","up","2026.11.21"]]],
     ["H4aedqOUGg4","2019.07.06 · 07.13 · tvN","놀라운 토요일 호구들의 감빵생활 17·18회","게스트 출연","tvN Joy",[["Wc_GPFB93DY","내 이름은 진영, 난 빅맥을 좋아하지 · 선공개"],["V7GZQsWyW-w","진영의 ‘피라미드’ 설명 · 디글"],["QVkDA73ev-s","버럭 도연에 겁먹은 진영 (18회)"],["yBrPlHEDdOI","허당 단짝 JB & 진영 (18회)"],["Pi1Cd4pa79I","한보름과 맞붙은 진영 · 디글","up","2026.10.24"],["G9KcapMLNLk","발끈한 도연에게 눌린 진영 · 디글","up","2026.11.06"],["82FmGTWO2xs","진영 모음 · 디글 클래식","up","2026.11.25"]]],
     ["IJeSi3seuvA","2019.06.05 · MBC","라디오스타","스페셜 MC","MBC 공식"],
@@ -59,7 +60,7 @@ const film = {
     ["-FrlTa2lsMA","2018.03.10 · JTBC","아는 형님 118회","GOT7 게스트 출연","JTBC Voyage",[["JGx2Jmr7ALo","김유정 X 박진영 모음 · 김유정 편 포함","up","2026.10.20"],["n68yUTstrVM","‘100일의 거짓말’ 배우 1시간 모아보기","up","2026.10.22"],["vqW0R3McFXU","GOT7 진영 X EXO 디오 모음 · EXO 편 포함","up","2026.11.10"]]],
     ["khUsz7tL4XE","2018.02.23 ~ 03.23 · MBC","발칙한 동거 빈방있음 30~33회","한혜연 · 피오와 동거 · 30회 Awkward first meeting","MBCentertainment",[["PLRnHaRAGQUoU","","pl"]],[["1b4F1IfnY8I","30회 · 슈스스 한혜연과 진영, 피오 자기들의 동거 조건 · 선공개"],["khUsz7tL4XE","30회 · Awkward first meeting"],["phBxMMULoAQ","30회 · Can not you sleep a lot?"],["2Mo7EzVvlM0","30회 · Let’s learn to skate together"],["zWLd-xEP7fk","30회 · I’ll show you my room"],["iyseq9V3Qnw","31회 · 이 구역의 춤 선생은 진영이야!! · 선공개"],["xNuc1JfQ9dw","31회 · Let’s play with my sister"],["geQLs_qSKBA","31회 · You are so handsome!"],["jpqXIO1PFbQ","31회 · Learn to dance to me!"],["ybC2rtcVmAw","31회 · Take a picture before you eat!"],["J4jBsl4XSOs","32회 · 혜연X피오X진영이 편집숍에 떴다 · 선공개"],["MYGU4C3B_ZE","32회 · You are so cute!"],["QfFiHkmcmqg","32회 · Can we go to the movies?"],["2B1nvemgoE4","33회 · 스케이트 타러 간 혜연X피오X진영 · 선공개"],["mI0z6L4_uno","33회 · I’ll prepare breakfast"],["jElASgM4u4U","33회 · You are good at cooking!"],["q5YJBAT-JtM","33회 · Why are you surprised me!"],["aMlVMUfL1Ek","박진영 모음.zip · 30~33회 · 약 70분 · 2026.12.04"]]],
     ["UAeCBXoVpLU","2017.11.04 · 11.18 · SBS","마스터키 4·6회","출연","SBS 옛날 예능 - 빽능"],
-    ["CsNcCgv6u3E","2017.04.23 · MBC","섹션TV 연예통신 바디톡","단독 야외 인터뷰 · 대표 영상은 2편 배드민턴 인터뷰","MBCentertainment",[["uSat-lnXouc","1편 · 자전거 인터뷰"]]],
+    ["uSat-lnXouc","2017.04.23 · MBC","섹션TV 연예통신 바디톡","단독 야외 인터뷰 · 대표 영상은 1편 자전거 인터뷰","MBCentertainment",[["CsNcCgv6u3E","2편 · 배드민턴 인터뷰"]]],
     ["dkP1O3HqVPc","2017.03.24 · 채널A","싱데렐라 19회","GOT7 게스트 출연 · 진영 개인기 (포지션 ‘I Love You’)","play 채널A"],
     ["fWYOOVJ52zg","2017.02.05 ~ 2018.02.04 · SBS","인기가요","고정 MC · 지수(BLACKPINK), 도영(NCT)과 함께 · 대표 영상은 첫 방송 MC 스페셜 무대","SBSKPOP 공식",[["https://www.youtube.com/watch?v=T3Xmx5kjpMo","새 MC 첫 만남 · 2017.02.03","url"],["https://www.youtube.com/watch?v=-FxlBW9ODRw","겨울아이 · 2017.02.19","url"]]],
     ["WD28sphi5sA","2015.03.19 ~ 2016.03.03 · Mnet","엠카운트다운","고정 MC · 뱀뱀(GOT7)과 함께 · 대표 영상은 2015.03.19 첫 방송","팬 업로드",[["y2EvewRrUIg","2015.04.02 진행 · 팬 업로드"],["FYZFzPwWJow","2016.03.03 마지막 방송 · 팬 업로드"]]]
@@ -151,5 +152,5 @@ const etc = {
     ["2013.04.03 ~ 06.06","남자가 사랑할 때","똘이","UwR-mXD_06Q","20%",`${EV('UwR-mXD_06Q','남자가 사랑할 때','메이킹')}`],
     ["2012.01.30 ~ 03.20","드림하이 2","정의봉 (데뷔작)","xonUt0oTbos","42%",`${EV('xonUt0oTbos','드림하이 2','클립 · 웨이브')}${EV('cQCIbDx5Iyg','드림하이 2','B급 인생 · OST 뮤직비디오')}`]
   ],
-  "방송 예능, MC":["2023 <span>건군 75주년·한미동맹 70주년 기념음악회</span> MC (09.22)",`2019 <span>KBS 가요대축제</span> MC (12.27) ${EV('rdMxkjHZnKw','KBS 가요대축제','MC 모음 · 팬 업로드')}`,`2017 <span>책과 사람</span> SBS 독서 캠페인 (04.11) ${EV('jRpMK6cptl8','책과 사람','약간의 거리를 둔다 · 팬 업로드')}`,`2017 <span>너의 목소리가 보여 4</span> 4회 선공개 · 립싱크 (03.23) ${EV('uuBOhinEEQQ','너의 목소리가 보여 4','4회 선공개 · Mnet TV')}`,"2016 <span>너의 목소리가 보여 3</span> 박진영 편 (06.30)","2015 <span>능력자들</span> (12.11)","2014 <span>밥상의 신</span> (01.31)"]
+  "방송 예능, MC":["2023 <span>건군 75주년·한미동맹 70주년 기념음악회</span> MC (09.22)",`2017 <span>너의 목소리가 보여 4</span> 4회 선공개 · 립싱크 (03.23) ${EV('uuBOhinEEQQ','너의 목소리가 보여 4','4회 선공개 · Mnet TV')}`]
 };

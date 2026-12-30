@@ -563,7 +563,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- FILM -->
 <section id="film">
-  <div class="sh"><span class="no">03</span><h2>필모그래피</h2><p>공식 채널에 공개된 예고편과 클립입니다. 영화는 리뷰 영상도 함께 걸었습니다.</p></div>
+  <div class="sh"><span class="no">03</span><h2>필모그래피</h2><p>드라마, 영화 외 주요 방송 활동과 유튜브 영상 등을 모았습니다.</p></div>
   <div class="ytnote yt"></div>
   <div class="ftabs" id="ftabs"></div>
   <div class="grid" id="fgrid"></div>
@@ -625,7 +625,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- RECOMMENDED VIDEOS -->
 <section id="recv">
-  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>GOT7 시절 진영이 나온 콘텐츠와 V LIVE 방송을 채널별로 모았습니다. 팬분들이 운영하는 채널도 소개합니다.</p></div>
+  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>GOT7 시절 진영이 나온 콘텐츠와 V LIVE 방송을 채널별로 모았습니다.</p></div>
   <div class="tabs" id="rtabs"></div>
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
@@ -677,16 +677,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=97824256"></script>
-<script src="data/film.js?v=bafff652"></script>
+<script src="data/music.js?v=19f50edd"></script>
+<script src="data/film.js?v=f8869acb"></script>
 <script src="data/interview.js?v=8b905485"></script>
 <script src="data/official.js?v=3670a76c"></script>
 <script src="data/concerts.js?v=6e787195"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=25f739a8"></script>
-<script src="data/picks.js?v=08bfbe7b"></script>
-<script src="data/recv.js?v=7d20edd5"></script>
-<script src="data/en.js?v=a1876008"></script>
+<script src="data/picks.js?v=d80e9056"></script>
+<script src="data/recv.js?v=e90aa7eb"></script>
+<script src="data/en.js?v=784defd1"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -1106,7 +1106,8 @@ let rtab = "영상 모음", rcat = '전체', rlim = 12;
 const vlCard = v => `<div class="vc" onclick="${(v[7]||'').includes(',')?`openM('${v[7]}','${JQ(v[3])} · 연속재생','ids')`:v[8]==='편집본'?`openM('${v[7]}',this.querySelector('.nm').textContent)`:`window.open('https://vlivearchive.com/video/${v[0]}','_blank','noopener')`}">
     <div class="th nov vl"><span>V LIVE</span><img src="${v[6]||`https://thumbs.vlivearchive.com/${v[0]}.jpg`}" alt="" loading="lazy" onload="if(this.naturalHeight>this.naturalWidth)this.style.objectPosition='50% 39%'" onerror="this.onerror=()=>this.remove();this.src='images/vlive/${v[0]}.${/\.png$/i.test(v[6])?'png':'jpg'}'"><span class="pbadge">${v[5]}</span></div>
     <div class="bd"><span class="src">${v[4]} · ${(v[7]||'').includes(',')?'유튜브 연속재생':v[8]==='편집본'?'유튜브 편집본 · 팬 업로드':'vlivearchive에서 보기 ↗'}</span><span class="yr">${v[1]}</span><span class="nm">${esc(v[3])}</span><span class="rl">V LIVE</span>${(v[7]&&v[8]!=='편집본')||(v[9]||[]).length?`<div class="btns">${v[7].includes(',')?plBtns([v[7],'','pl'],v[3]):v[7]&&v[8]!=='편집본'?`<button class="mini" onclick="event.stopPropagation();openM('${v[7]}',this.closest('.bd').querySelector('.nm').textContent)">${YTI}유튜브 영상${v[8]?' · 팬 업로드':''}</button>`:''}${(v[9]||[]).map(b=>`<a class="mini" href="https://vlivearchive.com/video/${b[0]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${esc(b[1])} ↗</a>`).join('')}</div>`:''}${epList([,,v[3],,,,v[10]],true)}</div></div>`;
-const RTABS = ['영상 모음','추천 팬계정'];
+// '추천 팬계정' 탭은 잠시 숨김 (2026.12.30, 목록 정리 중) — 다시 열 때: RTABS에 '추천 팬계정'을 넣고, 위 설명 문구 끝에 "팬분들이 운영하는 채널도 소개합니다."를 되살리기. 목록은 data/recv.js에 그대로 있음
+const RTABS = ['영상 모음'];
 // 영상 모음 = recv 의 "GOT7 콘텐츠" + "V LIVE" 를 합친 것 · 소분류는 출처(채널) 기준(recvCats, data/recv.js)
 const rAll = [...recv['GOT7 콘텐츠'].map(v=>({v,ch:v[4]})), ...recv['V LIVE'].map(v=>({v,vl:1,ch:v[4]}))];
 rAll.forEach(x=>{ const K = Object.keys(recvCats); x.c = K.find(k=>recvCats[k].includes(x.v[0])) || K.find(k=>recvCats[k].includes(x.ch)); });
