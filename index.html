@@ -242,16 +242,18 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .al .tt{font-size:13px;color:var(--sub)}
 .al ol{margin:12px 0 0 18px;font-size:13.5px;color:var(--ink)}
 .al ol li.t{font-weight:700;color:var(--deep)}
-.al .btns{margin-top:auto;padding-top:14px}
+.al .btns{margin-top:0;padding-top:14px}
 .gmode{margin-top:0}
 .galb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .ga{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px;transition:.2s;min-width:0}
 .ga img{flex:none;width:46px;height:46px;border-radius:6px;object-fit:cover;background:#eee}
 .ga .gx{flex:1}
 .ga .gi{flex:none;display:flex;gap:4px}
-.ga .gi a{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;transition:.2s}
-.ga .gi a:hover{transform:scale(1.12)}
+.ga .gi a,.ga .gi button{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;transition:.2s}
+.ga .gi button{padding:0;border:0;background:none;cursor:pointer}
+.ga .gi a:hover,.ga .gi button:hover{transform:scale(1.12)}
 .ga .gi svg{width:22px;height:22px;display:block;margin:0}
+.ga .gi svg.yti{width:22px;height:16px}
 .gx{display:flex;flex-direction:column;min-width:0;line-height:1.35}
 .gx b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gx small{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -644,7 +646,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 </main>
 
-<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 29<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
+<footer>개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.<br>모든 영상과 기사의 권리는 각 원저작자에게 있습니다.<br>최종업뎃 2026. 12. 30<div class="fx"><a href="https://x.com/PJY_Archive0922" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>@PJY_Archive0922</a></div></footer>
 
 <div class="modal" id="modal"><div class="mbox">
   <div class="mbar"><span id="mt"></span><a id="ml" target="_blank" rel="noopener">유튜브에서 보기</a><button onclick="closeM()" aria-label="닫기">✕</button></div>
@@ -673,16 +675,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=cf5371eb"></script>
-<script src="data/film.js?v=f06569eb"></script>
-<script src="data/interview.js?v=0ad7efb5"></script>
-<script src="data/official.js?v=032f9350"></script>
+<script src="data/music.js?v=97824256"></script>
+<script src="data/film.js?v=9fe2875e"></script>
+<script src="data/interview.js?v=81fc1657"></script>
+<script src="data/official.js?v=3670a76c"></script>
 <script src="data/concerts.js?v=6e787195"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
-<script src="data/picks.js?v=96894dd4"></script>
+<script src="data/picks.js?v=34b95c8d"></script>
 <script src="data/recv.js?v=ed9aca03"></script>
-<script src="data/en.js?v=34c579a4"></script>
+<script src="data/en.js?v=5f7b788a"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -801,7 +803,7 @@ function renderG(){
   if (W) renderW();
   if (G) {
     $('#gcats').innerHTML = ['전체','GOT7 한국','GOT7 일본','JJ Project'].map(c=>`<button class="${c===gcat?'on':''}" onclick="gcat='${c}';renderG()">${c} ${c==='전체'?galbums.length:galbums.filter(a=>a[0]===c).length}</button>`).join('');
-    $('#galb').innerHTML = galbums.filter(a=>gcat==='전체'||a[0]===gcat).map(a=>{const m=a[6].startsWith('m:'), L=m?MEL(a[6].slice(2)):a[6];return `<div class="ga"><img src="${a[5]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="gx"><b>${a[2]}</b><small>${a[1]} · ${a[3]}${gcat==='전체'?' · '+a[0]:''}</small><small>타이틀 · ${a[4]}</small></span><span class="gi">${m?`<a href="${L}" target="_blank" rel="noopener" title="멜론에서 보기">${DSI.mel}</a>`:''}${(m?a[8]:L)?`<a href="${m?a[8]:L}" target="_blank" rel="noopener" title="애플뮤직에서 보기">${DSI.am.replace('url(#amg)','#FA3B57')}</a>`:''}${a[7]?`<a href="https://music.youtube.com/playlist?list=${a[7]}" target="_blank" rel="noopener" title="유튜브 뮤직에서 듣기">${YTM}</a>`:''}</span></div>`}).join('');
+    $('#galb').innerHTML = galbums.filter(a=>gcat==='전체'||a[0]===gcat).map(a=>{const m=a[6].startsWith('m:'), L=m?MEL(a[6].slice(2)):a[6];return `<div class="ga"><img src="${a[5]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="gx"><b>${a[2]}</b><small>${a[1]} · ${a[3]}${gcat==='전체'?' · '+a[0]:''}</small><small>타이틀 · ${a[4]}</small></span><span class="gi">${m?`<a href="${L}" target="_blank" rel="noopener" title="멜론에서 보기">${DSI.mel}</a>`:''}${(m?a[8]:L)?`<a href="${m?a[8]:L}" target="_blank" rel="noopener" title="애플뮤직에서 보기">${DSI.am.replace('url(#amg)','#FA3B57')}</a>`:''}${a[7]?`<a href="https://music.youtube.com/playlist?list=${a[7]}" target="_blank" rel="noopener" title="유튜브 뮤직에서 듣기">${YTM}</a>`:''}${a[0]==='GOT7 일본'&&gmv[a[1]]?`<button onclick="openM('${gmv[a[1]][0]}','GOT7 · ${JQ(gmv[a[1]][1])}')" title="뮤직비디오 보기" aria-label="${esc(a[2])} 뮤직비디오 보기">${YTI}</button>`:''}</span></div>`}).join('');
   }
   renderL();
 }
@@ -866,8 +868,8 @@ const isum = urls => { for (const u of urls) for (const k in ISUM) if (u.include
 const sumBox = h => h ? `<details class="arsum" onclick="event.stopPropagation()"><summary>인터뷰 요약</summary>${h}</details>` : '';
 mags.sort((a,b)=>b[1].slice(0,7).localeCompare(a[1].slice(0,7))); // 최신순
 // 인터뷰 전문 토글: 아카이브 폴더 안 '인터뷰\파일.txt'를 열어서 보여줌 (빈 줄 = 문단, Q로 시작하는 줄 = 질문)
-const ivOf = f => { for (const r of [...mags,...arts]) for (const x of r) if (x && x.f===f) return x; }; // 전문 파일 이름으로 찾기 (매거진·언론 인터뷰 공용)
-const ivBtn = iv => iv ? `<button class="mini ivb" onclick="event.stopPropagation();togIV(this,'${iv.f}')">📖 인터뷰 전문</button>` : '';
+const ivOf = f => { for (const r of [...mags,...arts]) for (const x of r) if (x && x.f===f) return x; }; // 전문 파일 이름으로 찾기 (매거진·언론 인터뷰 공용) · wait:1이면 아직 txt가 없어 버튼을 숨김
+const ivBtn = iv => iv && !iv.wait ? `<button class="mini ivb" onclick="event.stopPropagation();togIV(this,'${iv.f}')">📖 인터뷰 전문</button>` : '';
 const ivBox = iv => iv ? `<div class="ivt" hidden onclick="event.stopPropagation()"></div>` : '';
 const esc = t => t.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 async function togIV(btn,f){

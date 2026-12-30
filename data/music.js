@@ -57,6 +57,21 @@ const galbums = [
   ["JJ Project", "2012.05.20", "Bounce", "싱글", "Bounce", "https://cdnimg.melon.co.kr/cm/album/images/021/24/582/2124582_500.jpg", "m:2124582", "OLAK5uy_nPthAxNVKRW_YSd5-OkM6LSUNe06QJGJA", "https://music.apple.com/kr/album/837072525"]
 ];
 
+// GOT7 일본 음반 공식 뮤직비디오 (GOT7 Japan Official) — 발매일: [영상ID, 팝업에 보일 이름] · 음반 줄에 유튜브 아이콘으로 나옴
+// 2016.02.03 モリ↑ガッテヨ는 공식 영상이 없어 비움 (2026.12.30)
+const gmv = {
+  "2019.12.18":["WZ7eorpk9Sw","Sing for U Memorial ver. MV"],
+  "2019.07.31":["e9HhcwKH2L0","LOVE LOOP MV"],
+  "2019.01.30":["WcDz0Z-bN8M","I WON'T LET YOU GO MV"],
+  "2018.06.20":["c4oSQ_RfniY","THE New Era MV"],
+  "2017.11.15":["lAl84FNXxs0","TURN UP MV"],
+  "2017.05.24":["ADUNlpdQUc0","MY SWAGGER MV"],
+  "2016.11.16":["TILcG-D0KgI","Hey Yah MV"],
+  "2015.09.23":["QnttrgiMYHg","LAUGH LAUGH LAUGH MV (Short Ver.)"],
+  "2015.06.10":["RF8xDuagWbY","LOVE TRAIN MV (Short Ver.)"],
+  "2014.10.22":["qJK-SR7JGc4","AROUND THE WORLD MV"]
+};
+
 // 진영 작사 · 작곡 참여곡 — 한국음악저작권협회(KOMCA) 등록 36곡과 대조함 (2026.12.22) · 새 곡이 나오면 맨 위에 추가
 // [구분, 발매일, 곡명, 음반, 메모, 작사(쉼표로 구분), 작곡(쉼표로 구분)] — 진영은 "진영", 작사가 GOT7 단체 이름이면 "GOT7"
 const credits = [
