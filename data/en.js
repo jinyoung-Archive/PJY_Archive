@@ -93,7 +93,7 @@ const EN_UI = {
   " 이나라 (JTBC 웹드라마 · 주연)":"as Lee Na-ra (JTBC web drama · lead)", "이나라 (JTBC 웹드라마 · 주연)":"as Lee Na-ra (JTBC web drama · lead)",
   "아역 허준재 / 김담령":"as young Heo Joon-jae / Kim Dam-ryeong", "주니어 (본인 역 · 웹드라마)":"as Junior (himself · web drama)",
   // 화보 & 인터뷰
-  "매거진 화보 & 인터뷰":"Magazine Photoshoots & Interviews", "화보 & 인터뷰 영상 유튜브 재생목록":"Photoshoot & interview videos YouTube playlist", "언론 인터뷰":"Press Interviews", "인터뷰":"Interview", "화보":"Photoshoot",
+  "매거진 화보 & 인터뷰":"Magazine Photoshoots & Interviews", "화보 & 인터뷰 영상 유튜브 재생목록":"Photoshoot & interview videos YouTube playlist", "인터뷰":"Interview", "화보":"Photoshoot",
   "인터뷰 요약":"Interview summary (Korean)", "인터뷰 전문":"Full interview", "BH 비하인드":"BH Behind",
   "기사 내용을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of the article. Read the full text at the source.",
   "GQ Australia 기사 속 진영 발언을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of Jinyoung's remarks in GQ Australia. Read the full text at the source.",

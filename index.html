@@ -191,7 +191,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .slinks{display:flex;flex-direction:column;gap:6px;margin-top:12px}
 .mini .dsi{width:14px;height:14px;vertical-align:-2px;margin-right:4px}
 .igi{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
-.mini .yti{width:15px;height:11px;vertical-align:-1px;margin-right:4px}
+.mini .yti,.ar small .yti{width:15px;height:11px;vertical-align:-1px;margin-right:4px}
 .etc{margin-top:22px;background:var(--card);border-radius:16px;padding:18px 20px;border:1px dashed var(--line)}
 .etc b{font-size:14px}
 .etc ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px 20px;margin-top:10px}
@@ -315,7 +315,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .yi:hover{border-color:var(--deep);transform:translateY(-1px)}
 .yi .t{position:relative;flex:none;width:112px;aspect-ratio:16/9;border-radius:8px;background:#eee center/cover}
 .yi .play{width:24px;height:24px;left:6px;bottom:6px}
-.yi .play::before,.ai .av .play::before{border-left-width:8px;border-top-width:5px;border-bottom-width:5px;margin-left:2px}
+.yi .play::before,.ai .av .play::before,.arth .play::before{border-left-width:8px;border-top-width:5px;border-bottom-width:5px;margin-left:2px}
 .yi .tx{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:13.5px;line-height:1.4}
 .yi .tx b{font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .yi .tx small{font-size:11.5px;color:var(--sub)}
@@ -388,7 +388,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ai .avw .plp a.pltx{font-size:11.5px;padding:2px 0}
 .ai .av{width:132px;border:0;padding:0;background:none;cursor:pointer;text-align:left;font:inherit}
 .ai .av .th{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;background:#eee center/cover}
-.ai .av .play{width:24px;height:24px;left:6px;bottom:6px}
+.ai .av .play,.ar .arth .play{width:24px;height:24px;left:6px;bottom:6px}
 .ai .av .lb{display:block;margin-top:4px;font-size:11.5px;line-height:1.35;color:var(--sub)}
 .ai .av:hover .lb{color:var(--deep)}
 .ai .c b{font-size:15px}
@@ -577,7 +577,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="ytnote yt"></div>
   <div class="bhlinks"><a href="https://www.youtube.com/playlist?list=PLDT2qWYlyy8k" target="_blank" rel="noopener">화보 & 인터뷰 영상 유튜브 재생목록 ↗</a></div>
   <div class="grid" id="mags"></div>
-  <h3 class="sub">언론 인터뷰</h3>
+  <h3 class="sub">인터뷰</h3>
   <div class="ycats" id="acats"></div>
   <div class="arts" id="iarts"></div>
   <div class="morebar"><button class="more" id="amore" onclick="alim+=10;renderArts()">더보기</button><button class="more" id="aall" onclick="alim=9999;renderArts()">모두 펼치기</button><button class="more" id="aless" onclick="alim=10;renderArts();$('#iarts').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
@@ -679,14 +679,14 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=97824256"></script>
 <script src="data/film.js?v=9fe2875e"></script>
-<script src="data/interview.js?v=8dc58b6b"></script>
+<script src="data/interview.js?v=2a91219e"></script>
 <script src="data/official.js?v=3670a76c"></script>
 <script src="data/concerts.js?v=6e787195"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=25f739a8"></script>
 <script src="data/picks.js?v=a0209b62"></script>
 <script src="data/recv.js?v=ed9aca03"></script>
-<script src="data/en.js?v=5f7b788a"></script>
+<script src="data/en.js?v=9e23756c"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -899,16 +899,17 @@ async function togIV(btn,f){
   box.hidden = false; card.classList.add('ivopen'); btn.textContent='📖 접기';
   card.scrollIntoView({behavior:'smooth', block:'start'});
 }
+// 큰 카드에는 인터뷰 전문 버튼을 넣지 않음 (전문은 아래 인터뷰 목록에서)
 $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
   // v가 'img:주소'면 영상 대신 화보 사진을 썸네일로 쓰고, 누르면 첫 번째 기사 링크로 이동
   if (v && v.startsWith('img:')) {
-    const im = v.slice(4), go = links[0] && links[0][1]; // 원문 링크가 없으면 사진을 눌렀을 때 인터뷰 전문을 펼침
+    const im = v.slice(4), go = links[0] && links[0][1];
     const lk2 = links.map(l=>l[1].startsWith('yt:')
       ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${JQ(mag)} · ${JQ(l[0])}')">${YTI}${l[0]}</button>`
       : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(l[1])}${l[0]} ↗</a>`).join('');
-    return `<div class="vc" onclick="${go?`window.open('${go}','_blank','noopener')`:`this.querySelector('.ivb').click()`}">
+    return `<div class="vc${go?'':' nolink'}" onclick="${go?`window.open('${go}','_blank','noopener')`:''}">
     <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    <div class="btns">${lk2}${ivBtn(iv)}</div>${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}${ivBox(iv)}</div></div>`;
+    ${lk2?`<div class="btns">${lk2}</div>`:''}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}</div></div>`;
   }
   const lk = links.map(l=>l[1].startsWith('yt:')
     ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${JQ(mag)} · ${JQ(l[0])}')">${YTI}${l[0]}</button>`
@@ -918,23 +919,30 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
     : `<div class="th nov"><span>${mag}</span></div>`;
   return `<div class="vc${v?'':' nolink'}" ${v?`onclick="openM('${v}','${JQ(mag)} · ${JQ(ttl)}')"`:''}>
     ${thumb}<div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    ${lk||iv?`<div class="btns">${lk}${ivBtn(iv)}</div>`:''}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}${ivBox(iv)}</div></div>`;
+    ${lk?`<div class="btns">${lk}</div>`:''}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}</div></div>`;
 }).join('');
 
 // th: 썸네일 칸을 붙일 때 사진이 없으면 보일 이름
 // 기사 주소가 비어 있고 {f,src}(인터뷰 전문)가 있으면 링크 대신 '인터뷰 전문' 버튼을 붙임
-const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), X=a.slice(5).filter(x=>typeof x==='string'), isI=x=>/^(https?:|images\/)/.test(x), im=X.find(isI), sm=X.find(x=>x&&!isI(x)), go=a[4];
-  const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="this.querySelector('.ivb').click()"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:a[3]}</small>${iv?`<span class="btns">${ivBtn(iv)}</span>`:''}</span></${go?'a':'div'}>`;
+const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), X=a.slice(5).filter(x=>typeof x==='string'), isI=x=>/^(https?:|images\/)/.test(x), im=X.find(isI), sm=X.find(x=>x&&!isI(x)), yt=/^yt:/.test(a[4])?a[4].slice(3):'', go=yt?'':a[4]; // 주소가 'yt:영상ID'면 팝업 재생
+  const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="${yt?`openM('${yt}','${JQ(a[3])} · ${JQ(a[2])}')`:`this.querySelector('.ivb').click()`}"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${yt?'<span class="play"></span>':''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:yt?YTI+a[3]:a[3]}</small>${iv?`<span class="btns">${ivBtn(iv)}</span>`:''}</span></${go?'a':'div'}>`;
   // 요약 HTML이 있거나 ISUM에 요약이 있으면 '인터뷰 요약' 펼치기 칸을 붙임
   const h = sm || isum([go,iv?iv.f:''].filter(Boolean));
   return h||iv ? `<div class="arw">${l}${h?`<details class="arsum"><summary>인터뷰 요약</summary>${h}</details>`:''}${ivBox(iv)}</div>` : l; };
-arts.sort((x,y)=>y[0].localeCompare(x[0]));
+// 매거진 화보 인터뷰를 언론 인터뷰와 같은 줄로 바꿈: 인터뷰 기사가 있으면 기사로, 없으면 전문, 그것도 없으면 영상 팝업
+const magArt = ([mag,dt,ttl,v,links,iv]) => {
+  const L = links.filter(l=>/^http/.test(l[1])&&!/blog\.naver|instagram/.test(l[1])), A = L.find(l=>/인터뷰/.test(l[0]))||L[0], T = links.find(l=>/^yt:/.test(l[1])&&/터뷰/.test(l[0]));
+  return [dt, /화보/.test(ttl+links.map(l=>l[0]))?'화보':'인터뷰', ttl, mag, A?A[1]:iv?'':T?T[1]:'yt:'+v,
+    v.startsWith('img:')?v.slice(4):`https://i.ytimg.com/vi/${v}/mqdefault.jpg`, isum([...links.map(l=>l[1]),iv?iv.f:'']), iv]; };
+// 인터뷰 목록 = 매거진 + 언론, 날짜순 (날짜 없는 월호는 그 달의 맨 뒤)
+const ivDay = d => d.match(/^\d{4}\.\d{2}(\.\d{2})?/)[0];
+const ivs = [...mags.filter(m=>!m[6]).map(magArt), ...arts].sort((x,y)=>ivDay(y[0]).localeCompare(ivDay(x[0])));
 // 연도별 소분류: 2023년부터는 한 해씩, 기사가 적은 예전 해는 묶음 · 새 기사는 날짜로 자동 분류됨
 const AYR = d => { const y=+d.slice(0,4); return y>2022 ? String(y) : y>2020 ? '2021~2022' : y>2018 ? '2019~2020' : '2012~2018'; };
 let alim=10, acat='전체';
 function renderArts(){
-  $('#acats').innerHTML = ['전체',...new Set(arts.map(a=>AYR(a[0])))].map(c=>`<button class="${c===acat?'on':''}" onclick="acat='${c}';alim=10;renderArts()">${c}<i>${c==='전체'?arts.length:arts.filter(a=>AYR(a[0])===c).length}</i></button>`).join('');
-  const L = arts.filter(a=>acat==='전체'||AYR(a[0])===acat);
+  $('#acats').innerHTML = ['전체',...new Set(ivs.map(a=>AYR(a[0])))].map(c=>`<button class="${c===acat?'on':''}" onclick="acat='${c}';alim=10;renderArts()">${c}<i>${c==='전체'?ivs.length:ivs.filter(a=>AYR(a[0])===c).length}</i></button>`).join('');
+  const L = ivs.filter(a=>acat==='전체'||AYR(a[0])===acat);
   $('#iarts').innerHTML = L.slice(0,alim).map(a=>artHTML(a,a[3])).join('');
   $('#aall').style.display = $('#amore').style.display = L.length>alim ? '' : 'none';
   $('#aless').style.display = alim>10 ? '' : 'none';

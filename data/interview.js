@@ -131,15 +131,16 @@ const ISUM = {
 };
 
 // [매거진, 날짜, 제목, 영상ID(없으면 null), [[버튼 이름, 링크], ...], 인터뷰 전문(선택) {f:"인터뷰 폴더의 txt 파일 이름", src:"출처"}]
+// 매거진은 큰 카드와 아래 인터뷰 목록 두 곳에 나옴 · 인터뷰 없이 화보·촬영 영상만 있으면 끝에 ,null,"메이킹"을 붙여 인터뷰 목록에서 뺌
 const mags = [
-  ["W KOREA","2022.06월호","GOT7 화보 & 멤버별 인터뷰","img:https://www.wkorea.com/wp_data/w/2022/05/style_6288abad586c3.jpg",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2022/05/23/got7-%EA%B0%93%EC%84%B8%EB%B8%90%EC%9D%98-%EB%91%90%EB%B2%88%EC%A7%B8-%EC%B1%95%ED%84%B0/"]]],
-  ["THE STAR","2017.08월호","JJ Project 화보 촬영 메이킹","zQ0h1mj2UmA",[]],
+  ["W KOREA","2022.06월호","GOT7 화보 & 멤버별 인터뷰","5Fn_y9zY28c",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2022/05/23/got7-%EA%B0%93%EC%84%B8%EB%B8%90%EC%9D%98-%EB%91%90%EB%B2%88%EC%A7%B8-%EC%B1%95%ED%84%B0/"]]],
+  ["THE STAR","2017.08월호","JJ Project 화보 촬영 메이킹","zQ0h1mj2UmA",[],null,"메이킹"],
   ["ALLURE KOREA","2017.02월호","진영이라는 피조물 · 화보 & 인터뷰","img:https://www.allurekorea.com/wp_data/allure/2017/02/style_58870ecd9edbf.jpg",[["화보 인터뷰 · ALLURE","https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/"]]],
-  ["HARPER'S BAZAAR","2016.10월호","LUCKY 7 BOYS · GOT7 화보 & 멤버별 인터뷰","img:https://www.harpersbazaar.co.kr/resources_old/online/org_thumnail_image/bzr_mag_1610_celeb_04_000.jpg",[["화보 인터뷰 · BAZAAR","https://www.harpersbazaar.co.kr/article/37253"],["릴레이 인터뷰 PART 2 · 진영 (영상)","yt:UkO-OcG_E7I"]]],
+  ["HARPER'S BAZAAR","2016.10월호","LUCKY 7 BOYS · GOT7 화보 & 멤버별 인터뷰","UkO-OcG_E7I",[["화보 인터뷰 · BAZAAR","https://www.harpersbazaar.co.kr/article/37253"]]],
   ["SURE","2016.08월호","FOREVER YOUNG · 주니어 & 영재 화보 인터뷰","img:https://file.osen.co.kr/article/2016/08/11/201608111739776219_57ac3bf120141.jpg",[["화보 기사 · OSEN","https://www.osen.co.kr/article/G1110473790"]],{f:"SURE_2016.08.txt",src:"SURE 2016년 8월호 · 「FOREVER YOUNG」"}],
   ["GRAZIA","2014.12월호","누나들이 기다렸어, GOT7 · 화보 & 멤버별 인터뷰","pY5ElbTvu8s",[["화보 기사 · 웨이백 보관본","http://web.archive.org/web/20180330111714/http://www.smlounge.co.kr/grazia/article/17569"]],{f:"GRAZIA_2014.12.txt",src:"GRAZIA 2014년 12월호(통권 44호) · 「누나들이 기다렸어, GOT7」 · 2014.12.04 · 사진 김태은"}],
   ["NYLON","2014.12월호","Boys to Men · 화보 & 멤버별 인터뷰","IHWbdcMXhek",[],{f:"NYLON_2014.12.txt",src:"NYLON 2014년 12월호 · 「Boys to Men」 · 에디터 원영은"}],
-  ["DAZED KOREA","2012.08","JJ Project 화보 촬영 스케치","QAHXuru-0L8",[]],
+  ["DAZED KOREA","2012.08","JJ Project 화보 촬영 스케치","QAHXuru-0L8",[],null,"메이킹"],
   ["DAZED KOREA","2026.12월호","Tiffany & Co. 커버 · HI CONFUSED 올해의 진영","lXu_fKJfiOk",
     [["Tiffany 화보 · DAZED","https://dazedkorea.com/2026/11/27/%ec%9a%b0%eb%a6%ac%ec%9d%98-%ec%a7%84%ec%98%81/"],["BH 비하인드",BHB("224498728344")]],
     {f:"DAZED_2026.12.txt", src:"DAZED KOREA 2026년 12월호 · 「우리의 진영」 · 인쇄본"}],
@@ -151,12 +152,12 @@ const mags = [
     {f:"ELLE_2026.11.txt", src:"ELLE KOREA 2026년 11월호 · 「김유정·박진영의 100점 비주얼 합은 거짓말 아닙니다」 · 에디터 전혜진 · 2026.10.31"}],
   ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"],["화보 영상 · 촬영 감독","https://www.instagram.com/p/Dg2J5JHM9gu/"]]],
   ["WWD KOREA","2026.06월호","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["BH 비하인드",BHB("224310559315")]]],
-  ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]]],
+  ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]],null,"메이킹"],
   ["ARENA HOMME+","2026.03월호","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]],
     {f:"ARENA_2026.03.txt", src:"ARENA HOMME+ 2026년 3월호 · 「Shine Together」 · 에디터 김지수 · 2026.03.04"}],
   ["ELLE KOREA","2025.08월호","박보영과 ‘미지의 서울’ 화보 · 미호 커플 셀피","UsygaPF5x_w",[["화보 기사 · ELLE","https://www.elle.co.kr/article/1884825"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1885094"],["BH 비하인드",BHB("223950078136")]],
     {f:"ELLE_2025.07.txt", src:"ELLE KOREA · 「박보영과 박진영, ‘미지의 서울’ 커플을 만났다」 · 피처 에디터 정소진 · 2025.07.24"}],
-  ["GQ KOREA","2025.08.29","플로렌스에서 펼쳐진 진영의 꿈 · 브루넬로 쿠치넬리 화보","img:https://www.gqkorea.co.kr/wp_data/gq/2025/08/style_68b11ce12ac8f-1920x1080.jpg",[["화보 기사 · GQ","https://www.gqkorea.co.kr/?p=336581"],["피렌체 화보 출장 브이로그 · BH","yt:qkW8NUkl1b8"]]],
+  ["GQ KOREA","2025.08.29","플로렌스에서 펼쳐진 진영의 꿈 · 브루넬로 쿠치넬리 화보","img:https://www.gqkorea.co.kr/wp_data/gq/2025/08/style_68b11ce12ac8f-1920x1080.jpg",[["화보 기사 · GQ","https://www.gqkorea.co.kr/?p=336581"],["화보 영상 · GQ","https://www.instagram.com/reel/DODcO6fEWyF/"],["피렌체 화보 출장 브이로그 · BH","yt:qkW8NUkl1b8"]],null,"메이킹"],
   ["ARENA HOMME+","2025.04","지치고 힘들 때 꺼내볼 진영의 카운슬링","hOOzCk6IdGk",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=58104"]]],
   ["THE STAR","2025.01","전역 후 첫 화보 · 쇼미유어백 & 핫터뷰","M_24hW_gi4A",[["핫터뷰","yt:OZx7H9rtasQ"]]],
   ["MARIE CLAIRE","2022.11","진영이 직접 정정하는 프로필 팩트체크","K0CGqyP3DuY",[]],
@@ -171,15 +172,15 @@ const mags = [
   ["DAZED KOREA","2022.08월호","‘유미의 세포들2’ 화보 영상 · 인사 영상","8dpHl5Cs9Ew",[["인사 영상","yt:v_315EXB1HI"],["화보 인터뷰 · DAZED","https://dazedkorea.com/2022/07/21/%ec%a7%84%ec%98%81%ec%9d%b4-%ea%b3%b5%ec%83%81%ed%95%98%eb%8a%94-%ea%b0%80%ec%b9%98%ea%b4%80%ec%9d%80-%ec%9e%90%ea%b7%b9%ec%a0%81%ec%9d%b4%ec%a7%80-%ec%95%8a%ea%b3%a0-%eb%8b%ac%eb%a6%ac-%eb%ac%b4/"]]],
   ["ARENA HOMME+","2022.08월호","진영은 어떤 소모임 세포를 가지고 있을까?","wDoUpBYBivI",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=51494"]]],
   ["CINE21","2022.08 · 제1369호","#21아이덴티티 · ‘유미의 세포들2’","fhduNH7Q4D4",[["인터뷰 기사 · CINE21","https://cine21.com/news/view/?mag_id=100737"]]],
-  ["GQ KOREA","2022.07.21","진영과 베르사체의 만남 · 베르사체 화보","uDTtUodu1H0",[["화보 기사 · GQ","https://www.gqkorea.co.kr/2022/07/21/%EC%A7%84%EC%98%81%EA%B3%BC-%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%B2%B4%EC%9D%98-%EB%A7%8C%EB%82%A8"]]],
+  ["GQ KOREA","2022.07.21","진영과 베르사체의 만남 · 베르사체 화보","uDTtUodu1H0",[["화보 기사 · GQ","https://www.gqkorea.co.kr/2022/07/21/%EC%A7%84%EC%98%81%EA%B3%BC-%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%B2%B4%EC%9D%98-%EB%A7%8C%EB%82%A8"]],null,"메이킹"],
   ["ELLE KOREA","2022.07월호","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"]]],
   ["MARIE CLAIRE","2022.06","밸런스 게임","Jtwx8qNsvQA",[["화보 인터뷰 · MARIE CLAIRE","https://www.marieclairekorea.com/celebrity/2022/05/park-jin-young/"]]],
-  ["SINGLES","2022.04","모스키노와 함께한 진영의 스윗한 하루","HsQeIZoYAnw",[]],
+  ["SINGLES","2022.04","모스키노와 함께한 진영의 스윗한 하루","HsQeIZoYAnw",[],null,"메이킹"],
   ["SINGLES","2021.12","‘유미의 세포들’ 비하인드 · 싱터뷰","XEPzz2cnOdI",[]],
   ["W KOREA","2021.04","극한의 밸런스 게임","5FqEbuL2XaQ",[["화보 인터뷰 · W KOREA (2021.03)","https://www.wkorea.com/2021/03/28/%EB%81%9D%EC%9D%98-%EC%8B%9C%EC%9E%91-%EC%A7%84%EC%98%81/"]]],
   ["W KOREA","2020.02","#W짤터뷰","zUlqqhu91Wk",[]],
   ["ALLURE KOREA","2019.02","‘사이코메트리 그녀석’ 화보 영상","S6e1TEXvO5g",[["화보 인터뷰 · ALLURE","https://www.allurekorea.com/2019/02/21/flash/"]]],
-  ["GRAZIA","2018.07","화보 메이킹 필름","Z-xeDuNJkn4",[]]
+  ["GRAZIA","2018.07","화보 메이킹 필름","Z-xeDuNJkn4",[],null,"메이킹"]
 ];
 
 // 매거진 화보가 아닌 언론 인터뷰 기사
