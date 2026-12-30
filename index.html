@@ -309,6 +309,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ycats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .ycats button{border:1px solid var(--line);background:var(--card);color:var(--sub);border-radius:99px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}
 .ycats button.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.ycats button i{font-style:normal;font-size:11px;opacity:.65;margin-left:5px}
 .yts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .yi{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;transition:.2s}
 .yi:hover{border-color:var(--deep);transform:translateY(-1px)}
@@ -577,6 +578,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="bhlinks"><a href="https://www.youtube.com/playlist?list=PLDT2qWYlyy8k" target="_blank" rel="noopener">화보 & 인터뷰 영상 유튜브 재생목록 ↗</a></div>
   <div class="grid" id="mags"></div>
   <h3 class="sub">언론 인터뷰</h3>
+  <div class="ycats" id="acats"></div>
   <div class="arts" id="iarts"></div>
   <div class="morebar"><button class="more" id="amore" onclick="alim+=10;renderArts()">더보기</button><button class="more" id="aall" onclick="alim=9999;renderArts()">모두 펼치기</button><button class="more" id="aless" onclick="alim=10;renderArts();$('#iarts').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
 </section>
@@ -677,11 +679,11 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=97824256"></script>
 <script src="data/film.js?v=9fe2875e"></script>
-<script src="data/interview.js?v=13109ac6"></script>
+<script src="data/interview.js?v=8dc58b6b"></script>
 <script src="data/official.js?v=3670a76c"></script>
 <script src="data/concerts.js?v=6e787195"></script>
 <script src="data/awards.js?v=b30ba300"></script>
-<script src="data/profile.js?v=8e18cced"></script>
+<script src="data/profile.js?v=25f739a8"></script>
 <script src="data/picks.js?v=a0209b62"></script>
 <script src="data/recv.js?v=ed9aca03"></script>
 <script src="data/en.js?v=5f7b788a"></script>
@@ -927,12 +929,16 @@ const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), X=a.slice(5).filter(x=>t
   const h = sm || isum([go,iv?iv.f:''].filter(Boolean));
   return h||iv ? `<div class="arw">${l}${h?`<details class="arsum"><summary>인터뷰 요약</summary>${h}</details>`:''}${ivBox(iv)}</div>` : l; };
 arts.sort((x,y)=>y[0].localeCompare(x[0]));
-let alim=10;
+// 연도별 소분류: 2023년부터는 한 해씩, 기사가 적은 예전 해는 묶음 · 새 기사는 날짜로 자동 분류됨
+const AYR = d => { const y=+d.slice(0,4); return y>2022 ? String(y) : y>2020 ? '2021~2022' : y>2018 ? '2019~2020' : '2012~2018'; };
+let alim=10, acat='전체';
 function renderArts(){
-  $('#iarts').innerHTML = arts.slice(0,alim).map(a=>artHTML(a,a[3])).join('');
-  $('#aall').style.display = $('#amore').style.display = arts.length>alim ? '' : 'none';
+  $('#acats').innerHTML = ['전체',...new Set(arts.map(a=>AYR(a[0])))].map(c=>`<button class="${c===acat?'on':''}" onclick="acat='${c}';alim=10;renderArts()">${c}<i>${c==='전체'?arts.length:arts.filter(a=>AYR(a[0])===c).length}</i></button>`).join('');
+  const L = arts.filter(a=>acat==='전체'||AYR(a[0])===acat);
+  $('#iarts').innerHTML = L.slice(0,alim).map(a=>artHTML(a,a[3])).join('');
+  $('#aall').style.display = $('#amore').style.display = L.length>alim ? '' : 'none';
   $('#aless').style.display = alim>10 ? '' : 'none';
-  $('#amore').textContent = `더보기 (${Math.min(alim,arts.length)} / ${arts.length})`;
+  $('#amore').textContent = `더보기 (${Math.min(alim,L.length)} / ${L.length})`;
 }
 renderArts();
 

@@ -227,7 +227,7 @@ const arts = [
   ["2022.12.02", "인터뷰", "박진영 \"갓세븐으로 시작한 나, 본캐=가수…까마득한 JYP 열심히 쫓아가는 중\"[인터뷰②]", "텐아시아", "https://www.tenasia.co.kr/article/2022120209154", "https://img.tenasia.co.kr/photo/202212/BF.32008150.1.jpg"],
   ["2022.12.02", "인터뷰", "박진영 \"입대 앞둔 나, 싱숭생숭…갈 때 되면 눈물 한 방울 흘릴 듯\"[인터뷰③]", "텐아시아", "https://www.tenasia.co.kr/article/2022120212834", "https://img.tenasia.co.kr/photo/202212/BF.32008371.1.jpg"],
   ["2022.12.02", "인터뷰", "박진영 \"군 입대? 싱숭생숭...연기도 포기 안 해\" [인터뷰 종합]", "엑스포츠뉴스", "https://www.xportsnews.com/article/1661320", "https://image.xportsnews.com/contents/images/upload/article/2022/1202/1669956629545591.jpg"],
-  ["2019.05.26", "인터뷰", "[DA:인터뷰] ‘연기돌’ 박진영의 #‘그녀석’ #이준호 #소확행 그리고 #GOT7", "스포츠동아", "https://sports.donga.com/ent/article/all/20190524/95686665/2"],
+  ["2019.05.26", "인터뷰", "[DA:인터뷰] ‘연기돌’ 박진영의 #‘그녀석’ #이준호 #소확행 그리고 #GOT7", "스포츠동아", "https://sports.donga.com/ent/article/all/20190524/95686665/2", "https://dimg.donga.com/wps/SPORTS/IMAGE/2019/05/24/95686728.2.jpg"],
   ["2019.05.25", "인터뷰", "박진영 “신예은과 키스신 부끄러워, GOT7 멤버 반응은..” [MK★인터뷰①]", "MK스포츠", "https://www.mksports.co.kr/news/entertain/8829315", "https://wimg.mk.co.kr/meet/neds/2019/05/image_readtop_2019_348686_15587388033762452.jpg"],
   ["2019.05.25", "인터뷰", "‘사이코메트리 그녀석’ 박진영 “연기돌 선배 이준호 존경한다” [MK★인터뷰②]", "MK스포츠", "https://www.mksports.co.kr/news/entertain/8829314", "https://wimg.mk.co.kr/meet/neds/2019/05/image_readmed_2019_348685_15587388023762456.jpg"],
   ["2019.05.11", "인터뷰", "'그녀석' 박진영 \"밝은 캐릭터 위해 '슬램덩크'도 사서 봤죠\" [엑's 인터뷰①]", "엑스포츠뉴스", "https://www.xportsnews.com/article/1111508", "https://image.xportsnews.com/contents/images/upload/article/2019/0511/1557534543749074.jpg"],
