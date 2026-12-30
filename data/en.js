@@ -94,7 +94,7 @@ const EN_UI = {
   "아역 허준재 / 김담령":"as young Heo Joon-jae / Kim Dam-ryeong", "주니어 (본인 역 · 웹드라마)":"as Junior (himself · web drama)",
   // 화보 & 인터뷰
   "PARTY TIME GOT7 · 창간 3주년 화보 메이킹":"PARTY TIME GOT7 · 3rd anniversary photoshoot making", "개인 화보 메이킹 · 스타뉴스":"Solo shoot making · STARNEWS", "갓세븐이라는 남자들 · GOT7 화보 & 인터뷰":"The men called GOT7 · photoshoot & interview", "매거진 화보 & 인터뷰":"Magazine Photoshoots & Interviews", "화보 & 인터뷰 영상 유튜브 재생목록":"Photoshoot & interview videos YouTube playlist", "인터뷰":"Interview", "화보":"Photoshoot",
-  "인터뷰 요약":"Interview summary (Korean)", "인터뷰 전문":"Full interview", "BH 비하인드":"BH Behind", "셀프캠 인사":"Selfie greeting",
+  "인터뷰 요약":"Interview summary (Korean)", "인터뷰 전문":"Full interview", "BH 비하인드":"BH Behind", "셀프캠 인사":"Selfie greeting", "현장 인터뷰":"On-site interview", "얼루어":"Allure",
   "기사 내용을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of the article. Read the full text at the source.",
   "GQ Australia 기사 속 진영 발언을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of Jinyoung's remarks in GQ Australia. Read the full text at the source.",
   // 공식 채널
@@ -239,7 +239,7 @@ const EN_UI = {
   "건군 75주년·한미동맹 70주년 기념음악회":"Concert for the Armed Forces' 75th and the Korea-US alliance's 70th anniversaries",
   "잠적 박진영 편":"Off The Grid: Park Jinyoung", "디스커버리 채널 코리아":"Discovery Channel Korea", "어린 시절을 보낸 진해 우도와 부산으로 떠난 2박 3일":"A 3-day trip to Udo in Jinhae and Busan, where he grew up", "2부작":"2 episodes", "1부 선공개":"Ep.1 preview", "2부 선공개":"Ep.2 preview", "네이버TV":"NAVER TV", "티저 모음":"Teasers", "1부 라면과 부산 야경":"Ep.1 ramen & Busan night view",
   "KBS 가요대축제":"KBS Song Festival", "SBS 인기가요":"SBS Inkigayo", "엠카운트다운 MC":"M Countdown MC", "2015.03.19 첫 방송":"2015.03.19 first show", "2015.04.02 진행":"2015.04.02 hosting", "2016.03.03 마지막 방송":"2016.03.03 final show",
-  "섹션TV 연예통신":"Section TV", "바디톡 (04.23)":"Body Talk (04.23)",
+  "섹션TV 연예통신":"Section TV", "티저 메이킹":"Teaser making", "진영 편":"Jinyoung episode", "5분":"5 min", "THE STAR 공식":"THE STAR Official", "더슷하 다이어리":"The Star Diary", "사진과 글로 정리한 진영의 데뷔 전부터 배우 활동까지":"Jinyoung's story in photos and captions, from pre-debut to acting", "퀴즈 위의 아이돌 20회":"Idol on Quiz Ep. 20", "잭슨, 유겸, 뱀뱀과 함께":"with Jackson, Yugyeom and BamBam", "전체 영상 48분 (영어 자막)":"full episode, 48 min (English subtitles)", "섹션TV 연예통신 바디톡":"Section TV: Body Talk", "단독 야외 인터뷰":"Solo outdoor interview", "대표 영상은 2편 배드민턴 인터뷰":"Main video: Part 2, badminton interview", "1편":"Part 1", "자전거 인터뷰":"Bicycle interview",
   "너의 목소리가 보여 3":"I Can See Your Voice 3","너의 목소리가 보여 4":"I Can See Your Voice 4","4회 선공개 · 립싱크":"Episode 4 preview · lip-sync","4회 선공개 · Mnet TV":"Episode 4 preview · Mnet TV","새 MC 첫 만남 · 2017.02.03":"New MCs first meeting · 2017.02.03","MC 스페셜 무대 · 2017.02.05":"MC special stage · 2017.02.05","겨울아이 · 2017.02.19":"Winter Child · 2017.02.19","인기가요 MC":"Inkigayo MC", "박진영 편 (06.30)":"Park Jinyoung episode (06.30)",
   "엠카운트다운":"M Countdown", "능력자들":"The Masters",
   "밥상의 신":"God of the Table", "데식이들 · 원필 x PARK JINYOUNG":"Desikideul · Wonpil x PARK JINYOUNG",
