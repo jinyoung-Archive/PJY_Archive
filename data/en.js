@@ -60,14 +60,14 @@ const EN_UI = {
   "개인 팬이 만든 아카이브입니다. 내용의 오류가 있을 수 있습니다. 오류 수정은 X 계정 참고 바랍니다.":"An archive made by a fan. It may contain errors. For corrections, please see the X account.", "모든 영상과 기사의 권리는 각 원저작자에게 있습니다.":"All rights to videos and articles belong to their original creators.",
   "현재 페이지에서 재생해도 원래 채널의 조회수로 집계되고, 광고 수익도 원작자에게 돌아갑니다.":"Plays here still count as views on the original channel, and ad revenue goes to the creators.",
   // 프로필
-  "박진영":"Park Jinyoung", "가수 겸 배우 박진영의 작품과 기록을 채워가는 중입니다.":"Filling in the works and records of singer and actor Park Jinyoung.",
+  "박진영":"Park Jinyoung", "가수 겸 배우 박진영의 작품과 기록을 채워가는 중입니다.":"The works and records of singer and actor Park Jinyoung.",
   "생일":"Birthday", "출생":"Born", "별명":"Nickname", "공식 캐릭터":"Official characters", "연기 데뷔":"Acting debut",
   "가수 데뷔":"Singing debut", "소속사":"Agency", "군 복무":"Military service",
   "경상남도 진해시 용원동 (현 창원시)":"Yongwon-dong, Jinhae, South Gyeongsang (now Changwon)",
   "2012. 1. 30 〈드림하이 2〉":"2012. 1. 30 〈Dream High 2〉", "JYP엔터테인먼트 (2009 ~ 2021. 1. 19)":"JYP Entertainment (2009 ~ 2021. 1. 19)", "BH엔터테인먼트 (2021. 1. 28 ~)":"BH Entertainment (2021. 1. 28 ~)",
-  "2023. 5. 8 입대 ~ 2024. 11. 7 육군 만기 전역":"Enlisted 2023. 5. 8 ~ discharged from the Army 2024. 11. 7",
-  "시그니처 표정":"Signature face", "팬 호칭":"Fan names", "(아이갓세븐),":"(iGOT7),", "(진영이는 꿋꿋이 녕순이라고 부름)":"(Jinyoung firmly sticks to 녕순이)", "(잠시 ENFJ였던 적 있음)":"(was briefly ENFJ)", "(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)":"(A nickname he likes for being the ONLY 1 rather than NO.1)",
-  "개인 채널":"Personal", "BH엔터 공식":"BH Official", "BH엔터테인먼트":"BH Entertainment",
+  "2023. 5. 8 입대 ~ 2024. 11. 7 육군 만기 전역":"Enlisted 2023. 5. 8 ~ Discharged from the army 2024. 11. 7",
+  "시그니처 표정":"Signature expression", "팬 호칭":"Fan names", "(아이갓세븐),":"(I GOT7),", "(진영이는 꿋꿋이 녕순이라고 부름)":"(Jinyoung prefers 녕순이)", "(잠시 ENFJ였던 적 있음)":"(was briefly ENFJ)", "(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)":"(A nickname he likes for being the ONLY 1 rather than NO.1)",
+  "개인 채널":"Social media and other platforms", "BH엔터 공식":"BH Official", "BH엔터테인먼트":"BH Entertainment",
   "BH 인스타그램":"BH Instagram", "BH 유튜브":"BH YouTube", "BH 네이버 블로그":"BH Naver Blog", "사진":"Photo",
   // 음악
   "진영 플레이리스트":"Jinyoung Playlist", "전체재생":"Play all", "셔플":"Shuffle", "반복":"Repeat",
