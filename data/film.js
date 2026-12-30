@@ -63,7 +63,7 @@ const film = {
     ["uSat-lnXouc","2017.04.23 · MBC","섹션TV 연예통신 바디톡","단독 야외 인터뷰 · 대표 영상은 1편 자전거 인터뷰","MBCentertainment",[["CsNcCgv6u3E","2편 · 배드민턴 인터뷰"]]],
     ["dkP1O3HqVPc","2017.03.24 · 채널A","싱데렐라 19회","GOT7 게스트 출연 · 진영 개인기 (포지션 ‘I Love You’)","play 채널A"],
     ["fWYOOVJ52zg","2017.02.05 ~ 2018.02.04 · SBS","인기가요","고정 MC · 지수(BLACKPINK), 도영(NCT)과 함께 · 대표 영상은 첫 방송 MC 스페셜 무대","SBSKPOP 공식",[["https://www.youtube.com/watch?v=T3Xmx5kjpMo","새 MC 첫 만남 · 2017.02.03","url"],["https://www.youtube.com/watch?v=-FxlBW9ODRw","겨울아이 · 2017.02.19","url"]]],
-    ["WD28sphi5sA","2015.03.19 ~ 2016.03.03 · Mnet","엠카운트다운","고정 MC · 뱀뱀(GOT7)과 함께 · 대표 영상은 2015.03.19 첫 방송","팬 업로드",[["y2EvewRrUIg","2015.04.02 진행 · 팬 업로드"],["FYZFzPwWJow","2016.03.03 마지막 방송 · 팬 업로드"]]]
+    ["TY78zkTcztU","2015.03.19 ~ 2016.03.03 · Mnet","엠카운트다운","고정 MC · 뱀뱀(GOT7)과 함께 · 대표 영상은 새 MC 티저","Mnet K-POP 공식",[["NethsF23jWk","인턴 MC 오디션 · 2015.03.17"],["a9ACK4rIyrg","인턴 MC 각오 · 2015.03.30"],["g4FQTd8Dwck","리액션캠 2탄 · 2015.05.26"],["x7CRs9aKylU","백스테이지 애교 미션 · 2015.06.01"],["ULsl5q5f_mU","MC 4인방 라인업 소개 · 2015.10.21"],["F5FZmO9ydNc","주니어 & 뱀뱀 라인업 소개 · 2016.02.23"],["https://www.youtube.com/watch?v=WD28sphi5sA","2015.03.19 첫 방송 · 팬 업로드","url"],["https://www.youtube.com/watch?v=y2EvewRrUIg","2015.04.02 진행 · 팬 업로드","url"],["https://www.youtube.com/watch?v=FYZFzPwWJow","2016.03.03 마지막 방송 · 팬 업로드","url"]]]
   ],
   "유튜브":[
     ["mFHeXIbxhIM","2026.11.24 · 유튜브","데식이들 · 원필 x PARK JINYOUNG","[CODE#] IN SEOUL 콘서트 비하인드 · 원필(DAY6)","DAY6"],
