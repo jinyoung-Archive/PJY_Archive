@@ -50,6 +50,7 @@ const PSRC = [
   [/〈얼루어〉(?: 인터뷰)? \(2017\.01\)/, "https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/"],
   [/V LIVE 눕방 라이브 \(2016\.11\.04\)/, "https://www.youtube.com/watch?v=bR32rRtzu1U"],
   [/〈하퍼스 바자〉 2016\.10/, "https://www.harpersbazaar.co.kr/article/37253"],
+  [/〈스포츠동아〉 인터뷰 \(2019\.05\)/, "https://sports.donga.com/ent/article/all/20190524/95686665/2"],
   [/엑스포츠뉴스 인터뷰 \(2019\.05\)/, "https://www.xportsnews.com/article/1111508"],
   [/〈GQ〉 인터뷰 \(2016\.04\)/, "https://www.gqkorea.co.kr/2016/04/25/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a3%bc%eb%8b%88%ec%96%b4/"]
 ];
@@ -424,6 +425,7 @@ const picks = {
     ["마음의 법칙", "폴커 키츠, 마누엘 투쉬", "심리", "https://www.arenakorea.com/news/articleView.html?idxno=58104", "", "〈아레나 옴므 플러스〉 인터뷰 (2025.03) — 연기 멘토 민준호 대표 추천 · 읽으려고 사둔 책"],
     ["꾸뻬씨의 행복여행", "프랑수아 롤로르", "소설", "", "", ""],
     ["브람스를 좋아하세요", "프랑수아즈 사강", "소설", "", "", ""],
+    ["철학은 어떻게 삶의 무기가 되는가", "야마구치 슈", "인문", "https://sports.donga.com/ent/article/all/20190524/95686665/2", "", "〈스포츠동아〉 인터뷰 (2019.05) — 드라마를 끝내고 새로 산 책"],
     ["초역 니체의 말", "프리드리히 니체", "인문", "", "", ""],
     ["스물아홉 생일, 1년 후 죽기로 결심했다", "하야마 아마리", "소설", "https://www.youtube.com/watch?v=PHDKrqMrxXE", "", "책 읽어주는 남자 낭독 (2018.10)"],
     ["앵무새 죽이기", "하퍼 리", "소설", "", "", ""],

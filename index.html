@@ -677,12 +677,12 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=97824256"></script>
 <script src="data/film.js?v=9fe2875e"></script>
-<script src="data/interview.js?v=81fc1657"></script>
+<script src="data/interview.js?v=13109ac6"></script>
 <script src="data/official.js?v=3670a76c"></script>
 <script src="data/concerts.js?v=6e787195"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=8e18cced"></script>
-<script src="data/picks.js?v=34b95c8d"></script>
+<script src="data/picks.js?v=a0209b62"></script>
 <script src="data/recv.js?v=ed9aca03"></script>
 <script src="data/en.js?v=5f7b788a"></script>
 <script>
@@ -887,7 +887,7 @@ async function togIV(btn,f){
         const tt = /^#/.test(all[0]);
         const ph = pa.match(/^!\[(.*?)\]\((images\/[\w\/.-]+)\)$/); // ![설명](images/…) 한 줄 = 사진
         if (ph) return `<p class="ph"><img src="${ph[2]}" alt="${esc(ph[1])}" loading="lazy"></p>`;
-        const cls = j===0 && hd ? 'tt' : j===1 && tt && !hd ? 'lead' : hd ? 'h' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : '';
+        const cls = j===0 && hd ? 'tt' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : j===1 && tt && !hd ? 'lead' : hd ? 'h' : '';
         return `<p${cls?` class="${cls}"`:''}>${esc(pa).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;
       }).join('')
         + `<p class="ivsrc">출처 · ${esc(iv.src)}<br>* 본 글의 저작권은 해당 잡지사와 기자에게 있으며, 이 사이트는 검색엔진 수집이 차단되어 있습니다.</p>`;
