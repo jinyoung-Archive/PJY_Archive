@@ -112,6 +112,7 @@ const film = {
     // 공식 영상이나 인스타그램이 아직 없는 광고는 "web:사진이름|기사 주소" (사진이 없으면 사진이름을 비움) · 아우디는 공식 영상이 올라오면 바꾸기
     ["web:|https://www.fnnews.com/news/202612100852590044","2026.12","아우디 코리아","브랜드 홍보대사","홍보대사 발탁 기사 · 파이낸셜뉴스"],
     ["ig:Dguh0tjz9hF","2026.12","매일두유 고단백","“우리, 매일 볼까?” 광고 영상 (릴스)","매일유업 공식",[["mAZokIqrw8Q","포토 메이킹 필름 (12.21)"],["DhNSIxsCaDZ","포토 메이킹 필름 (12.21)","ig"],["DgY5-9-mhfh","모델 공개 (11.30)","ig"],["DgWgf8Ai8Ek","GUESS WHO? 실루엣 (11.29)","ig"],["https://www.mt.co.kr/living/2026/12/01/2026120109293399302","모델 발탁 기사","url"]]],
+    ["web:lindberg-202611|https://www.cosmopolitan.co.kr/article/1912571","2026.11","린드버그 LINDBERG","코스모폴리탄 11월호 커버 협업 화보","COSMOPOLITAN",[["https://www.cosmopolitan.co.kr/article/1911501","커버 기사 · COSMOPOLITAN","url"]]],
     ["zPsW4UHFp_M","2026.07","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식",[["https://blog.naver.com/bhent/224339240816","촬영 비하인드 · BH 블로그","url"]]],
     ["d8Dq7tNTsTQ","2026.06","네이버페이 Npay 마카오 편","진영이 알려주는 마카오 즐기는 방법 · WALK, EAT, TAP (쇼츠)","네이버페이 Npay 공식",[["eYseT5gKX1M","여행코스 대공개"],["-IS2VthmVPs","애프터눈 티 · QR 결제"]]],
     ["uTY5tnLydKI","2026.04","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식",[["https://blog.naver.com/bhent/224270794015","VOGUE X TEMPUR 비하인드 · BH 블로그","url"]]],
