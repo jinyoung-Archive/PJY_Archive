@@ -874,14 +874,21 @@ const ivOf = f => { for (const r of [...mags,...arts]) for (const x of r) if (x 
 const ivBtn = iv => iv && !iv.wait ? `<button class="mini ivb" onclick="event.preventDefault();event.stopPropagation();togIV(this,'${iv.f}')">📖 인터뷰 전문</button>` : '';
 const ivBox = iv => iv ? `<div class="ivt" hidden onclick="event.stopPropagation()"></div>` : '';
 const esc = t => t.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// 전문은 data/iv/이름.js(버전표시.py가 인터뷰\*.txt로 자동 생성)에서 읽음 → PC에서 파일을 바로 열어도 보임 · 아직 js가 없으면 txt를 직접 읽음
+const IVT = {};
+const ivText = async f => {
+  if (!IVT[f]) await new Promise(ok=>{ const s=document.createElement('script'); s.src='data/iv/'+encodeURIComponent(f.replace(/\.txt$/,''))+'.js'; s.onload=s.onerror=ok; document.head.append(s); });
+  if (IVT[f]) return IVT[f];
+  const r = await fetch('인터뷰/' + encodeURIComponent(f)); if(!r.ok) throw 0;
+  return r.text();
+};
 async function togIV(btn,f){
   const card = btn.closest('.vc,.arw'), box = card.querySelector('.ivt'), iv = ivOf(f);
   if (!box.hidden){ box.hidden = true; card.classList.remove('ivopen'); btn.textContent='📖 인터뷰 전문'; return; }
   if (!box.dataset.ok){
     box.innerHTML = '<p>불러오는 중…</p>';
     try{
-      const r = await fetch('인터뷰/' + encodeURIComponent(iv.f)); if(!r.ok) throw 0;
-      const t = (await r.text()).replace(/\r/g,'').trim();
+      const t = (await ivText(iv.f)).replace(/\r/g,'').trim();
       // 마크다운도 읽음: **굵게**, # 제목, 줄 끝 \ , \~ \_ 같은 기호 정리
       box.innerHTML = t.replace(/&#x20;/g,'').replace(/\\\n/g,'\n').replace(/\\([~_*#\\-])/g,'$1').split(/\n\s*\n/).map((pa,j,all)=>{
         // 맨 첫 줄이 # 제목이면 잡지 타이틀, 바로 다음 문단은 서브타이틀(리드)
