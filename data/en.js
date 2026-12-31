@@ -40,7 +40,7 @@ const EN_AWARDS = {
 
 const EN_UI = {
   // 메뉴 · 섹션 제목
-  "프로필":"Profile", "디스코그래피":"Discography", "공연":"Concerts", "필모그래피":"Filmography",
+  "프로필":"Profile", "디스코그래피":"Discography", "공연":"Concerts", "필모그래피":"Filmography", "필모그래피+":"Filmography+",
   "화보 & 인터뷰":"Photoshoots & Interviews", "공식 채널":"Official Channels", "수상 내역":"Awards",
   "취향":"Taste", "진영웹진":"Jinyoung Webzine", "추천 영상":"Recommended Videos", "GOT7의 레알타이 (XtvN)":"GOT7's Real Thai (XtvN)", "태국 여행 리얼리티 · 전 13회 · 태국어 자막":"Thailand travel reality show · 13 episodes · Thai subtitles", "True CJ Creations 공식":"True CJ Creations (official)", "GOT7 공식 유튜브 채널 (현재)":"GOT7 official YouTube channel (current)", "GOT7 JYP 시절 유튜브 채널":"GOT7 YouTube channel (JYP era)", "진영 GOT2DAY 연속재생":"Jinyoung GOT2DAY · play all", "진영 GOT2DAY 18편 연속재생":"Play all 18 Jinyoung GOT2DAY episodes", "유튜브 연속재생":"YouTube play all", "V LIVE 유튜브 재생목록":"V LIVE YouTube playlist", "딩고뮤직 GOT7 편":"Dingo Music × GOT7", "킬링보이스":"Killing Voice", "라이브":"Live", "인터뷰":"Interview", "댄스 8편":"Dance · 8 videos", "딩고 뮤직 공식":"Dingo Music official", "AURA 촬영현장 비하인드":"AURA behind the scenes", "AURA 블라인드 안무":"AURA blindfolded choreography", "Lullaby 잭팟라이브":"Lullaby Jackpot Live", "100초 댄스":"100-second dance", "YOU ARE 밴라이브":"YOU ARE Van Live", "채팅 인터뷰":"Chat interview", "Never Ever 쿠킹라이브":"Never Ever Cooking Live", "BH ParkJinYoung 재생목록 (아카이브)":"BH ParkJinYoung playlist (archive)", "GOT2DAY · 진영 출연편 모음":"GOT2DAY · Jinyoung episodes", "진영이 나온 회차만 18편":"18 episodes featuring Jinyoung", "프사모음":"Profile Pictures",
   // 섹션 소개
@@ -289,7 +289,7 @@ const EN_UI = {
   "진영이 읽어주는 어린왕자":"The Little Prince, read by Jinyoung", "앙투안 드 생텍쥐페리":"Antoine de Saint-Exupéry", "낭독 9편":"9 readings",
   "매일두유 고단백":"Maeil Soymilk High Protein", "포토 메이킹 필름 (12.21)":"Photo shoot making film (12.21)", "포토 메이킹 필름 · 인스타 (12.21)":"Photo shoot making film · Instagram (12.21)", "매일 쌓는 단백의 내공 · 광고 영상 FULL (12.31)":"Protein built up every day · full commercial (12.31)", "광고 영상 FULL (12.31)":"Full commercial (12.31)", "광고 영상 15초 (12.31)":"15-second commercial (12.31)", "“우리, 매일 볼까?” (12.09)":"“Shall we see each other every day?” (12.09)",
   "매일유업 공식":"Maeil Dairies official", "디오프러스 DEOPROCE":"DEOPROCE",
-  "브랜드 영상 Full ver.":"Brand film full ver.", "DEOPROCE 공식":"DEOPROCE official",
+  "브랜드 영상 Full ver.":"Brand film full ver.", "연말 인사 영상 (12.30)":"Year-end greeting video (12.30)", "핑크 홀리데이 크리스마스 화보 (12.15)":"Pink Holiday Christmas photo (12.15)", "진영 인사 영상 (07.22)":"Greeting from Jinyoung (07.22)", "서울 옥외광고 (07.16)":"Outdoor ads in Seoul (07.16)", "브랜드 영상 (07.04)":"Brand film (07.04)", "모델 공개 (06.30)":"Model reveal (06.30)", "GUESS WHO? 티저 (06.12)":"GUESS WHO? Teaser (06.12)", "DEOPROCE 공식":"DEOPROCE official",
   "네이버페이 Npay 마카오 편":"Naver Pay · Macau", "진영이 알려주는 마카오 즐기는 방법 · WALK, EAT, TAP (쇼츠)":"Jinyoung's guide to enjoying Macau · WALK, EAT, TAP (Shorts)",
   "네이버페이 Npay 공식":"Naver Pay official", "템퍼 TEMPUR":"TEMPUR",
   "TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식":"TEMPUR X Jinyoung · True rest on a city night of light and shadow", "템퍼 공식":"TEMPUR official",
