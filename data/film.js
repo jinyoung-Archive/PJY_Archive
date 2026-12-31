@@ -115,7 +115,7 @@ const film = {
     ["web:lindberg-202611|https://www.cosmopolitan.co.kr/article/1912571","2026.11","린드버그 LINDBERG","코스모폴리탄 11월호 커버 협업 화보","COSMOPOLITAN",[["https://www.cosmopolitan.co.kr/article/1911501","커버 기사 · COSMOPOLITAN","url"]]],
     ["zPsW4UHFp_M","2026.07","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식",[["https://blog.naver.com/bhent/224339240816","촬영 비하인드 · BH 블로그","url"]]],
     ["d8Dq7tNTsTQ","2026.06","네이버페이 Npay 마카오 편","진영이 알려주는 마카오 즐기는 방법 · WALK, EAT, TAP (쇼츠)","네이버페이 Npay 공식",[["eYseT5gKX1M","여행코스 대공개"],["-IS2VthmVPs","애프터눈 티 · QR 결제"]]],
-    ["uTY5tnLydKI","2026.04","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식",[["https://blog.naver.com/bhent/224270794015","VOGUE X TEMPUR 비하인드 · BH 블로그","url"]]],
+    ["uTY5tnLydKI","2026.04","템퍼 TEMPUR","TEMPUR X 진영 · 빛과 그림자가 뒤섞인 도시의 밤, 진정한 휴식","템퍼 공식",[["https://www.vogue.co.kr/2026/04/21/slow-burn-midnight/","화보 기사 · VOGUE","url"],["https://blog.naver.com/bhent/224270794015","VOGUE X TEMPUR 비하인드 · BH 블로그","url"]]],
     ["7drd9Ofl160","2025.10","덴티스테 미니무비 'Happy New Breath'","주연","덴티스테코리아 공식",[["PLWJwon-3xdKO1CAaIKKQ4jzGrZUIur1k4","","pl"],["DWf6ysvlr0U","티저"],["7y7jDDV0GqE","촬영 비하인드 · BH"],["https://blog.naver.com/bhent/224055508816","촬영 비하인드 · BH 블로그","url"],["https://www.youtube.com/watch?v=M-f3NxgAfSc","밋앤그릿 · 2025.10.31 · 팬 업로드","url"]]],
     ["ig:DJ-7zVNPCKe","2025.05","몰튼 브라운","W KOREA 뷰티 디지털 커버","W KOREA 공식",[["DJ_F__LvxRl","화보 (05.23)","ig"],["DKMQ5V_vzT9","화보 영상 (05.28)","ig"],["w59GTJACqjs","화보 비하인드 · BH"],["DK52XPXPZ5f","화보 비하인드 · BH","ig"]]],
     ["OKymGACmuzU","2022.10","나르시소 로드리게즈","진영이 추천하는 향수 · 하퍼스 바자 제작비 지원 영상","Harper's BAZAAR Korea 공식"],

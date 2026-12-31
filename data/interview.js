@@ -162,7 +162,7 @@ const mags = [
   ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若 · 루이 비통","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"],["화보 영상 · 촬영 감독","https://www.instagram.com/p/Dg2J5JHM9gu/"]]],
   ["WWD KOREA","2026.06월호","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["셀프캠 인사 · WWD","https://www.instagram.com/reel/DYcRQGPSyE8/"],["BH 비하인드",BHB("224310559315")]]],
   ["COSMOPOLITAN","2026.06월호","마카오 화보 · 네이버페이와 함께한 여행기","hwel_ojFElE",[["화보 기사 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1903158"]],null,"메이킹"],
-  ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["BH 비하인드",BHB("224270794015")]],null,"메이킹"],
+  ["VOGUE KOREA","2026.04","VOGUE X TEMPUR 화보","uTY5tnLydKI",[["화보 기사 · VOGUE","https://www.vogue.co.kr/2026/04/21/slow-burn-midnight/"],["BH 비하인드",BHB("224270794015")]],null,"메이킹"],
   ["ARENA HOMME+","2026.03월호","김민주와 ‘샤이닝’ 화보 & 케미 인터뷰","kS12jKzRGW4",[["화보 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71080"],["인터뷰 기사 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=71133"],["BH 비하인드",BHB("224212650840")]],
     {f:"ARENA_2026.03.txt", src:"ARENA HOMME+ 2026년 3월호 · 「Shine Together」 · 에디터 김지수 · 2026.03.04"}],
   ["ELLE KOREA","2025.08월호","박보영과 ‘미지의 서울’ 화보 · 미호 커플 셀피","UsygaPF5x_w",[["화보 기사 · ELLE","https://www.elle.co.kr/article/1884825"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1885094"],["BH 비하인드",BHB("223950078136")]],
