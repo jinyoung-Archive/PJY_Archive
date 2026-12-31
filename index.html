@@ -180,7 +180,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ivt{margin-top:12px;padding:16px 18px;background:var(--bg);border-radius:12px;font-size:14.5px;line-height:1.85;max-height:75vh;overflow:auto;cursor:text;word-break:keep-all}
 .ivt p{margin:0 0 .95em}
 .ivt .ph img{display:block;width:100%;max-width:420px;border-radius:10px}
-.ivt .q{font-weight:700;color:var(--deep);margin-top:1.4em}
+.ivt .q{font-weight:700;margin-top:1.4em}
+.ivt .ivend{display:block;margin:14px auto 0}
 .ivt .tt{font-family:"Paperlogy";font-weight:800;font-size:21px;line-height:1.4;color:var(--ink);margin:4px 0 .5em}
 .ivt .tt b{font-weight:inherit}
 .ivt .lead{font-size:14px;line-height:1.75;color:var(--sub);padding-bottom:1.1em;border-bottom:1px solid var(--line);margin-bottom:.6em}
@@ -248,14 +249,14 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ga{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px;transition:.2s;min-width:0}
 .ga img{flex:none;width:46px;height:46px;border-radius:6px;object-fit:cover;background:#eee}
 .ga .gx{flex:1}
-.ga .gi{flex:none;display:flex;gap:4px}
+.ga .gi{flex:none;display:flex;gap:1px}
 .ga .gi a,.ga .gi button{width:26px;height:26px;display:grid;place-items:center;border-radius:50%;transition:.2s}
 .ga .gi button{padding:0;border:0;background:none;cursor:pointer}
 .ga .gi a:hover,.ga .gi button:hover{transform:scale(1.12)}
 .ga .gi svg{width:22px;height:22px;display:block;margin:0}
 .ga .gi svg.yti{width:22px;height:16px}
 .gx{display:flex;flex-direction:column;min-width:0;line-height:1.35}
-.gx b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gx b{font-size:13.5px;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .gx small{font-size:11.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* articles */
@@ -489,7 +490,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <a class="m" href="#film">필모그래피+</a>
   <a class="m" href="#interview">화보 & 인터뷰</a>
   <a class="m" href="#bh">공식 채널</a>
-  <a class="m" href="#awards">수상</a>
+  <a class="m" href="#awards">수상 및 시상</a>
   <a class="m" href="#recv">추천 영상</a>
   <a class="m" href="#picks">취향</a>
   <a class="m" href="#pfps">프사</a></div>
@@ -585,7 +586,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- BH CHANNEL -->
 <section id="bh">
-  <div class="sh"><span class="no">05</span><h2>공식 채널</h2><p>진영 공식 유튜브 채널과 BH엔터테인먼트 공식 유튜브·인스타그램·네이버 블로그, GOT7 공식 유튜브, 이전 소속사 JYP ACTORS 인스타그램에 올라온 콘텐츠를 모았습니다. 유튜브는 여기서 바로 재생되고, 인스타그램과 블로그는 원본으로 이동합니다.</p></div>
+  <div class="sh"><span class="no">05</span><h2>공식 채널</h2><p>진영 개인 채널과, 소속사 공식 채널 및 SNS에서 진영 관련 콘텐츠만 모았습니다.</p></div>
   <div class="tabs" id="bhtabs"></div>
   <div id="bhyt-wrap">
     <div class="bhlinks" id="ytlinks"></div>
@@ -618,7 +619,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- AWARDS -->
 <section id="awards">
-  <div class="sh"><span class="no">06</span><h2>수상 내역</h2><p>배우 박진영의 수상과 주요 후보, 시상자로 선 무대를 모았습니다.</p></div>
+  <div class="sh"><span class="no">06</span><h2>수상 및 시상</h2><p>배우 박진영의 수상과 주요 후보, 시상자로 선 무대를 모았습니다.</p></div>
   <div class="tabs" id="atabs"></div>
   <div class="aw" id="aw"></div>
 </section>
@@ -630,11 +631,11 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
   <div class="grid" id="rgrid"></div>
-  <div class="morebar"><button class="more" id="rmore" onclick="rlim+=12;renderR()">더보기</button><button class="more" id="rall" onclick="rlim=9999;renderR()">모두 펼치기</button><button class="more" id="rless" onclick="rlim=12;renderR();$('#rtabs').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
+  <div class="morebar"><button class="more" id="rmore" onclick="rlim+=12;renderR()">더보기</button><button class="more" id="rall" onclick="rlim=9999;renderR()">모두 펼치기</button><button class="more" id="rless" onclick="rlim=12;renderR();$('#recv').scrollIntoView({behavior:'smooth'})">접기 ▲</button></div>
 </section>
 
 <section id="picks">
-  <div class="sh"><span class="no">08</span><h2>취향</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤습니다.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했습니다.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, blog.naver.com/minjeong1018<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었습니다. 진심으로 감사드립니다.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 반영하겠습니다. 함께 만들어가면 좋겠습니다.</p></div>
+  <div class="sh"><span class="no">08</span><h2>취향</h2><p>진영이 추천하거나 언급한 영화·드라마와 음악, 책을 모아 취향을 채워봤습니다.</p><p class="cred" style="margin-top:14px">영화, 책 목록은 여러 팬분들의 기록을 참고했습니다.<br>X @_puchi_b, X @jy0922_mxm, X @coded4d9dc, peachpage.net<br>진영의 취향을 오랫동안 꼼꼼히 기록해 주신 덕분에 이 목록을 채울 수 있었습니다. 진심으로 감사드립니다.</p><p class="cred" style="margin-top:6px">최초 출처를 최대한 조사해 보았으나 빈곳이 많습니다. 알려주시면 최대한 반영하겠습니다. 함께 만들어가면 좋겠습니다.</p></div>
   <div class="tabs" id="ptabs"></div>
   <div class="ptwrap" id="picklist"></div>
   <div class="morebar"><button class="more" id="pmore" onclick="plim+=20;renderP()">더보기</button><button class="more" id="pall" onclick="plim=9999;renderP()">모두 펼치기</button><button class="more" id="pless" onclick="plim=20;renderP();$('#picklist').scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button></div>
@@ -677,16 +678,16 @@ const IG = (c,l) => EL(`https://www.instagram.com/p/${c}/`,l);
 const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
-<script src="data/music.js?v=19f50edd"></script>
-<script src="data/film.js?v=d580d988"></script>
-<script src="data/interview.js?v=f6b0cbef"></script>
+<script src="data/music.js?v=20dcc735"></script>
+<script src="data/film.js?v=0fef8938"></script>
+<script src="data/interview.js?v=ec1baf38"></script>
 <script src="data/official.js?v=3670a76c"></script>
-<script src="data/concerts.js?v=6e787195"></script>
+<script src="data/concerts.js?v=f4459987"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=25f739a8"></script>
-<script src="data/picks.js?v=46e85d46"></script>
-<script src="data/recv.js?v=e90aa7eb"></script>
-<script src="data/en.js?v=469da238"></script>
+<script src="data/picks.js?v=1fdf5c6d"></script>
+<script src="data/recv.js?v=68ba29bc"></script>
+<script src="data/en.js?v=170efb3d"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -805,15 +806,15 @@ function renderG(){
   if (W) renderW();
   if (G) {
     $('#gcats').innerHTML = ['전체','GOT7 한국','GOT7 일본','JJ Project'].map(c=>`<button class="${c===gcat?'on':''}" onclick="gcat='${c}';renderG()">${c} ${c==='전체'?galbums.length:galbums.filter(a=>a[0]===c).length}</button>`).join('');
-    $('#galb').innerHTML = galbums.filter(a=>gcat==='전체'||a[0]===gcat).map(a=>{const m=a[6].startsWith('m:'), L=m?MEL(a[6].slice(2)):a[6];return `<div class="ga"><img src="${a[5]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="gx"><b>${a[2]}</b><small>${a[1]} · ${a[3]}${gcat==='전체'?' · '+a[0]:''}</small><small>타이틀 · ${a[4]}</small></span><span class="gi">${m?`<a href="${L}" target="_blank" rel="noopener" title="멜론에서 보기">${DSI.mel}</a>`:''}${(m?a[8]:L)?`<a href="${m?a[8]:L}" target="_blank" rel="noopener" title="애플뮤직에서 보기">${DSI.am.replace('url(#amg)','#FA3B57')}</a>`:''}${a[7]?`<a href="https://music.youtube.com/playlist?list=${a[7]}" target="_blank" rel="noopener" title="유튜브 뮤직에서 듣기">${YTM}</a>`:''}${a[0]==='GOT7 일본'&&gmv[a[1]]?`<button onclick="openM('${gmv[a[1]][0]}','GOT7 · ${JQ(gmv[a[1]][1])}')" title="뮤직비디오 보기" aria-label="${esc(a[2])} 뮤직비디오 보기">${YTI}</button>`:''}</span></div>`}).join('');
+    $('#galb').innerHTML = galbums.filter(a=>gcat==='전체'||a[0]===gcat).map(a=>{const m=a[6].startsWith('m:'), L=m?MEL(a[6].slice(2)):a[6];return `<div class="ga"><img src="${a[5]}" alt="" loading="lazy" referrerpolicy="no-referrer"><span class="gx"><b>${a[2]}</b><small>${a[1]} · ${a[3]}${gcat==='전체'?' · '+a[0]:''}</small><small>타이틀 · ${a[4]}</small></span><span class="gi">${m?`<a href="${L}" target="_blank" rel="noopener" title="멜론에서 보기">${DSI.mel}</a>`:''}${(m?a[8]:L)?`<a href="${m?a[8]:L}" target="_blank" rel="noopener" title="애플뮤직에서 보기">${DSI.am.replace('url(#amg)','#FA3B57')}</a>`:''}${a[7]?`<a href="https://music.youtube.com/playlist?list=${a[7]}" target="_blank" rel="noopener" title="유튜브 뮤직에서 듣기">${YTM}</a>`:''}${a[7]?`<button onclick="openM('${a[7]}','${a[0]==='JJ Project'?'JJ Project':'GOT7'} · ${JQ(a[2])}','pl')" title="유튜브에서 앨범 듣기" aria-label="${esc(a[2])} 유튜브에서 앨범 듣기">${YTI}</button>`:''}${a[0]==='GOT7 일본'&&gmv[a[1]]?`<button onclick="openM('${gmv[a[1]][0]}','GOT7 · ${JQ(gmv[a[1]][1])}')" title="뮤직비디오 보기" aria-label="${esc(a[2])} 뮤직비디오 보기">${YTI}</button>`:''}</span></div>`}).join('');
   }
   renderL();
 }
-// 작사 · 작곡 참여곡 목록 — 솔로곡은 제목을 누르면 재생 (진영 플레이리스트에 있는 곡)
+// 작사 · 작곡 참여곡 목록 — 제목을 누르면 재생 (솔로곡은 진영 플레이리스트, 그 밖의 곡은 data/music.js의 crv)
 function renderW(){
   const has = (c,i) => c[i].split(',').some(n=>n==='진영'||(i===5&&n==='GOT7'));
   const nm = t => t.split(',').map(n=>n==='진영'?'<b>진영</b>':`<span>${n}</span>`).join(', ');
-  const vid = c => { if (c[0]!=='박진영 솔로' && c[4]!=='진영 솔로곡') return ''; const k=c[2].split(' (')[0]; return (queue.find(q=>q[1].split(' (')[0]===k)||[''])[0]; };
+  const vid = c => { if (crv[c[2]]) return crv[c[2]]; if (c[0]!=='박진영 솔로' && c[4]!=='진영 솔로곡') return ''; const k=c[2].split(' (')[0]; return (queue.find(q=>q[1].split(' (')[0]===k)||[''])[0]; };
   $('#crsum').innerHTML = `<b>작사 ${credits.filter(c=>has(c,5)).length}곡</b><b>작곡 ${credits.filter(c=>has(c,6)).length}곡</b><a href="https://www.komca.or.kr/srch2/srch_01_popup_mem_right.jsp?S_MB_CD=10008452" target="_blank" rel="noopener">한국음악저작권협회 등록 기준 ↗</a>`;
   $('#crcats').innerHTML = ['전체','박진영 솔로','GOT7 한국','GOT7 일본','JJ Project'].map(c=>`<button class="${c===gcat?'on':''}" onclick="gcat='${c}';renderW()">${c} ${c==='전체'?credits.length:credits.filter(a=>a[0]===c).length}</button>`).join('');
   $('#crlist').innerHTML = `<table class="ptbl crt"><thead><tr><th class="no">No.</th><th>곡명</th><th class="rol">참여</th><th class="cr">작사</th><th class="cr">작곡</th><th class="yr">발매일</th></tr></thead><tbody>${
@@ -822,7 +823,7 @@ function renderW(){
 }
 function renderL(){
   $('#ltabs').innerHTML = Object.keys(lives).map(k=>`<button class="tab ${k===ltab?'on':''}" onclick="ltab='${k}';renderL()">${k}</button>`).join('');
-  $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], ltab==='음방 직캠'?epList({2:l[2],6:l[5]},true):(l[5]?`<div class="btns">${l[5].map(b=>b[2]==='pl'?plBtns(b,l[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(l[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(l,true))).join('');
+  $('#lives').innerHTML = lives[ltab].map(l=>card(l[0],l[1],l[2],l[3],l[4], ltab==='음방 직캠'?(l[5].length>1?`<div class="btns">${plBtns([l[5].map(x=>x[0]).join(','),'','pl'],l[2])}</div>`:'')+epList({2:l[2],6:l[5]},true):(l[5]?`<div class="btns">${l[5].map(b=>b[2]==='pl'?plBtns(b,l[2]):`<button class="mini" onclick="event.stopPropagation();openM('${b[0]}','${JQ(l[2])} · ${JQ(b[1])}')">${YTI}${b[1]}</button>`).join('')}</div>`:'')+epList(l,true))).join('');
 }
 
 /* ---------- FILM ---------- */
@@ -896,10 +897,11 @@ async function togIV(btn,f){
         const tt = /^#/.test(all[0]);
         const ph = pa.match(/^!\[(.*?)\]\((images\/[\w\/.-]+)\)$/); // ![설명](images/…) 한 줄 = 사진
         if (ph) return `<p class="ph"><img src="${ph[2]}" alt="${esc(ph[1])}" loading="lazy"></p>`;
-        const cls = j===0 && hd ? 'tt' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : j===1 && tt && !hd ? 'lead' : hd ? 'h' : '';
+        const cls = j===0 && hd ? 'tt' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : j===1 && tt && !hd ? 'lead' : hd ? (/credit/i.test(pa) ? 'h' : 'q') : ''; // 소제목은 질문과 같은 굵은 글씨, CREDIT만 작은 글씨
         return `<p${cls?` class="${cls}"`:''}>${esc(pa).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;
       }).join('')
-        + `<p class="ivsrc">출처 · ${esc(iv.src)}<br>* 본 글의 저작권은 해당 잡지사와 기자에게 있으며, 이 사이트는 검색엔진 수집이 차단되어 있습니다.</p>`;
+        + `<p class="ivsrc">출처 · ${esc(iv.src)}<br>* 본 글의 저작권은 해당 잡지사와 기자에게 있으며, 이 사이트는 검색엔진 수집이 차단되어 있습니다.</p>`
+        + `<button class="mini ivend" onclick="event.stopPropagation();const c=this.closest('.vc,.arw');c.querySelector('.ivb').click();c.scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button>`;
       box.dataset.ok = 1;
     }catch(e){ box.innerHTML = '<p>전문 파일을 찾지 못했습니다.</p>'; }
   }
@@ -940,7 +942,7 @@ const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), X=a.slice(5).filter(x=>t
 const magArt = ([mag,dt,ttl,v,links,iv]) => {
   const L = links.filter(l=>/^http/.test(l[1])&&!/blog\.naver|instagram/.test(l[1])), A = L.find(l=>/인터뷰/.test(l[0]))||L[0], T = links.find(l=>/^yt:/.test(l[1])&&/터뷰/.test(l[0]));
   return [dt, /화보/.test(ttl+links.map(l=>l[0]))?'화보':'인터뷰', ttl, mag, A?A[1]:iv?'':T?T[1]:'yt:'+v,
-    v.startsWith('img:')?v.slice(4):`https://i.ytimg.com/vi/${v}/mqdefault.jpg`, isum([...links.map(l=>l[1]),iv?iv.f:'']), iv]; };
+    MAGPIC[v]||(v.startsWith('img:')?v.slice(4):`https://i.ytimg.com/vi/${v}/mqdefault.jpg`), isum([...links.map(l=>l[1]),iv?iv.f:'']), iv]; };
 // 인터뷰 목록 = 매거진 + 언론, 날짜순 (날짜 없는 월호는 그 달의 맨 뒤)
 const ivDay = d => d.match(/^\d{4}\.\d{2}(\.\d{2})?/)[0];
 const ivs = [...mags.filter(m=>!m[6]).map(magArt), ...arts].sort((x,y)=>ivDay(y[0]).localeCompare(ivDay(x[0])));
@@ -1089,7 +1091,9 @@ function renderP(){
   $('#ptabs').innerHTML = Object.keys(picks).map(k=>`<button class="tab ${k===ptab?'on':''}" onclick="ptab='${k}';plim=20;renderP()">${k} <small>${picks[k].length}</small></button>`).join('');
   const MV = ptab==='영화 · 드라마', S = psort[ptab], C = PCOLS[ptab];
   let L = picks[ptab];
+  const tier = x => PDATE(x[5])!=null ? 0 : x[5] ? 1 : 2; // 언급한 곳 정렬: 날짜 있음 → 출처만 있음 → 비어 있음
   if (S) L = L.map((x,i)=>[x,i]).sort((a,b)=>{
+    if (S.k==='s' && tier(a[0])!==tier(b[0])) return tier(a[0])-tier(b[0]);
     const A = pkey(a[0],S.k), B = pkey(b[0],S.k);
     if (A==null || B==null) return A==null && B==null ? a[1]-b[1] : (A==null ? 1 : -1);
     const num = v => typeof v==='number' || /^\d{4}$/.test(v);
@@ -1133,6 +1137,7 @@ function renderR(){
     $('#rless').style.display = rlim>12 ? '' : 'none';
     $('#rmore').textContent = `더보기 (${Math.min(rlim,L.length)} / ${L.length})`;
   }
+  $('#rtabs').style.display = RTABS.length>1 ? '' : 'none'; // 탭이 하나뿐이면 탭 버튼을 숨김
   $('#rtabs').innerHTML = RTABS.map(k=>`<button class="tab ${k===rtab?'on':''}" onclick="rtab='${k}';rcat='전체';rlim=12;renderR()">${k} <small>${rCount(k)}</small></button>`).join('');
   const g7 = !fan && (rcat==='전체'||rcat==='GOT7 JYP'), vl = !fan && L.some(x=>x.vl && x.v[8]!=='편집본');
   $('#rlinks').innerHTML = (g7 ? `<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 (현재) ↗</a><a href="https://www.youtube.com/@GOT7" target="_blank" rel="noopener">GOT7 JYP 시절 유튜브 채널 ↗</a>` : '')
@@ -1180,7 +1185,7 @@ const SUBNAV = {
   bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','GOT7 유튜브','JYP 인스타'],
   awards: ['전체','수상','후보','시상'],
   picks: Object.keys(picks),
-  recv: RTABS,
+  recv: RTABS.length>1 ? RTABS : [],
   pfps: [...document.querySelectorAll('#pfps h3.sub')].map(h=>h.firstChild.textContent)
 };
 function goSub(s, i){
@@ -1271,7 +1276,7 @@ addEventListener('scroll',()=>{
 
 /* 5) 같은 한국어인데 위치에 따라 번역이 달라야 할 때 — [CSS 선택자, {한국어: 영어}] */
 const EN_CONTEXT = [
-  ['nav a.m', {"공연":"Concerts", "화보 & 인터뷰":"Photos & Interviews", "수상":"Awards", "취향":"Taste", "추천 영상":"Videos", "프사":"Profile Pics"}]
+  ['nav a.m', {"공연":"Concerts", "화보 & 인터뷰":"Photos & Interviews", "수상 및 시상":"Awards", "취향":"Taste", "추천 영상":"Videos", "프사":"Profile Pics"}]
 ];
 
 /* 6) 숫자·날짜가 섞인 문구 — [정규식, 바꿀 문자열 또는 함수(못 바꾸면 null)] */

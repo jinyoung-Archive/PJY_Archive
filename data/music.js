@@ -72,6 +72,31 @@ const gmv = {
   "2014.10.22":["qJK-SR7JGc4","AROUND THE WORLD MV"]
 };
 
+// 작사 · 작곡 참여곡의 공식 유튜브 영상 {곡명: 영상 ID} — 솔로곡은 위쪽 플레이리스트에서 자동으로 연결 · 공식 영상이 없는 곡은 아이콘 없음
+const crv = {
+  "her":"GQUVZ6ndo7c",
+  "우리가 할 수 있는 말은. (Yours Truly,)":"CzT0MueF27I",
+  "Don't Care About Me":"EyckZ6i5KKc",
+  "앙코르 (Encore)":"tAe0yUEzAaI",
+  "WAVE":"60GIm_0NvBw",
+  "LOVE YOU BETTER":"jectDf2wrEo",
+  "RUN AWAY":"W7x6tkay2OA",
+  "끝 (The End)":"HwX2HySvv6Y",
+  "Higher":"BJ-bQ5fI0ag",
+  "King":"-LVkxR_pp1s",
+  "I Am Me":"EV3IOH6Xr_w",
+  "고마워 (Thank You)":"30hPWz7wK9c",
+  "Firework":"qsSPTaev6PE",
+  "Coming Home":"ucfBW2sRwgE",
+  "내일, 오늘 (Tomorrow, Today)":"of0ZWoUkHHg",
+  "On&On":"ypZlV9Ee14E",
+  "Don't Wanna Know":"JK61_zM_utw",
+  "Paradise":"5KTZN4v7Yfc",
+  "Mayday":"XDb6w3jBayM",
+  "못하겠어 (Can't)":"uFj-VYBiTP4",
+  "이.별 (To Star)":"4ct_NaWyM8U"
+};
+
 // 진영 작사 · 작곡 참여곡 — 한국음악저작권협회(KOMCA) 등록 36곡과 대조함 (2026.12.22) · 새 곡이 나오면 맨 위에 추가
 // [구분, 발매일, 곡명, 음반, 메모, 작사(쉼표로 구분), 작곡(쉼표로 구분)] — 진영은 "진영", 작사가 GOT7 단체 이름이면 "GOT7"
 const credits = [

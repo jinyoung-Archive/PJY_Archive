@@ -141,10 +141,36 @@ const ISUM = {
   "cine21.com/news/view/?mag_id=100737": "<ul><li><b>〈화양연화〉</b> — 두 주인공의 감정을 따라가다 보니 어느새 영화가 끝나 있었다.</li><li><b>〈타이타닉〉</b> — 자신과 나이가 비슷한 영화인데, 몇 번을 다시 봐도 재미있다.</li><li><b>〈센과 치히로의 행방불명〉</b> — 어린 시절의 마음이 아직 이 영화 곁에 남아 있다.</li><li><b>〈너는 여기에 없었다〉</b> — 기괴한 배경음악이 끝까지 긴장하게 만들었다.</li><li><b>〈캔디〉</b> — 덜 알려진 작품이지만 히스 레저의 연기가 깊이 남았다.</li></ul><p class='asrc'>진영이 고른 영화 다섯 편을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.</p>",
 };
 
+// 인터뷰 목록에서 매거진 인터뷰에 보일 사진 = 기사 첫 사진 {대표 영상ID: 사진 주소} · 없으면 유튜브 썸네일 (큰 카드는 유튜브 썸네일 그대로)
+const MAGPIC = {
+  "5Fn_y9zY28c":"https://img.wkorea.com/w/2022/05/style_6288a4cb3c438-539x700.jpg",
+  "6FbjOjOAOkM":"https://img.allurekorea.com/allure/2017/01/style_588814ec0ddca-782x1024.jpg",
+  "UkO-OcG_E7I":"https://www.harpersbazaar.co.kr/resources_old/online/org_thumnail_image/bzr_mag_1610_celeb_04_000.jpg",
+  "lXu_fKJfiOk":"https://dazedkorea.com/wp-content/uploads/2026/11/%EC%9B%8C%ED%84%B0%EB%A7%88%ED%81%AC-%EC%84%B8%EB%A1%9C8-7-819x1024.jpg",
+  "q8NztXND1sk":"https://www.cosmopolitan.co.kr/resources/online/online_image/2026/10/18/4c131007-0db4-4a97-b258-8893a1a46b11.jpeg",
+  "a598jt5Iv_8":"https://www.elle.co.kr/resources/online/online_image/2026/10/22/468d56aa-e0c4-4d02-90d4-1d4ba32ef36a.jpg",
+  "kS12jKzRGW4":"https://cdn.arenakorea.com/news/photo/202603/71133_406722_055.jpg",
+  "UsygaPF5x_w":"https://www.elle.co.kr/resources/online/online_image/2025/07/22/3dfdac3e-3ac6-4fb2-8571-62641338b331.jpg",
+  "hOOzCk6IdGk":"https://cdn.arenakorea.com/news/photo/202503/20250327_2_58104.jpg",
+  "vKgl9F6-SGo":"https://img.gqkorea.co.kr/gq/2021/06/style_60d166ea2f8c5-800x1079.jpg",
+  "kM2xa8X2EoM":"https://img.wkorea.com/w/2026/09/style_6aacb0eeb5ae6-scaled-1280x720.jpg?x=1930&y=1086",
+  "GBpgBitR6co":"https://mennoblesse.com/wp-content/uploads/2025/04/03-851x1024.jpg",
+  "ecVqZDpFNLE":"https://img.wkorea.com/w/2025/02/style_67b6955a48124-1280x720.jpg?x=3000&y=1884",
+  "8dpHl5Cs9Ew":"https://dazedkorea.com/wp-content/uploads/2026/03/339154-785x1024.jpg",
+  "wDoUpBYBivI":"https://cdn.arenakorea.com/news/photo/202207/20220723_2_51494.jpg",
+  "fhduNH7Q4D4":"https://image.cine21.com/resize/cine21/still/2022/0812/14_31_23__62f5e5ab6a516%5BS1000,1000%5D.jpg",
+  "NIrSveTYapE":"https://www.elle.co.kr/resources_old/online/org_online_image/el/7beac47c-8c03-49d7-a804-43b7a36fa15e.jpg",
+  "Jtwx8qNsvQA":"https://img.marieclairekorea.com/2022/05/mck_629ad8e775a8d-scaled.jpg",
+  "XEPzz2cnOdI":"https://tbc.imgdl.xcache.kinxcdn.com/cdn001/20211117/147430149_2112%20SW_01_4.jpg",
+  "5FqEbuL2XaQ":"https://img.wkorea.com/w/2021/03/style_605c8ad1e5c0a-539x700.jpg",
+  "S6e1TEXvO5g":"https://img.allurekorea.com/allure/2019/02/style_5c6bb791801c3.jpg"
+};
+
 // [매거진, 날짜, 제목, 영상ID(없으면 null), [[버튼 이름, 링크], ...], 인터뷰 전문(선택) {f:"인터뷰 폴더의 txt 파일 이름", src:"출처"}]
 // 매거진은 큰 카드와 아래 인터뷰 목록 두 곳에 나옴 · 인터뷰 없이 화보·촬영 영상만 있으면 끝에 ,null,"메이킹"을 붙여 인터뷰 목록에서 뺌
 const mags = [
   ["W KOREA","2022.06월호","GOT7 화보 & 멤버별 인터뷰","5Fn_y9zY28c",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2022/05/23/got7-%EA%B0%93%EC%84%B8%EB%B8%90%EC%9D%98-%EB%91%90%EB%B2%88%EC%A7%B8-%EC%B1%95%ED%84%B0/"]]],
+  ["FWD THAILAND","2017.12.14","진영 인터뷰 · 춤을 시작한 때와 열정 이야기 · 〈Real People, Real Passion〉 시즌 4","jusbJYCAVl4",[["진영 티저 (12.03)","yt:4Ixy8B9qvKw"]]],
   ["THE STAR","2017.08월호","JJ Project 화보 촬영 메이킹","zQ0h1mj2UmA",[],null,"메이킹"],
   ["ALLURE KOREA","2017.02월호","진영이라는 피조물 · 화보 & 인터뷰","6FbjOjOAOkM",[["화보 인터뷰 · ALLURE","https://www.allurekorea.com/2017/01/27/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a7%84%ec%98%81-%ed%99%94%eb%b3%b4-%ec%9d%b8%ed%84%b0%eb%b7%b0/"]]],
   ["HARPER'S BAZAAR","2016.10월호","LUCKY 7 BOYS · GOT7 화보 & 멤버별 인터뷰","UkO-OcG_E7I",[["화보 인터뷰 · BAZAAR","https://www.harpersbazaar.co.kr/article/37253"]]],
