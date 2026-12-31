@@ -98,7 +98,7 @@ const EN_UI = {
   "기사 내용을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of the article. Read the full text at the source.",
   "GQ Australia 기사 속 진영 발언을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of Jinyoung's remarks in GQ Australia. Read the full text at the source.",
   // 공식 채널
-  "진영 유튜브":"Jinyoung YouTube", "BH 인스타":"BH Instagram", "BH 블로그":"BH Blog", "JYP 인스타":"JYP Instagram",
+  "진영 유튜브":"Jinyoung YouTube", "BH 인스타":"BH Instagram", "BH 블로그":"BH Blog", "JYPACTORS 인스타":"JYPACTORS Instagram",
   "전체":"All", "비하인드":"Behind", "쇼츠":"Shorts", "VLOG·기타":"VLOG·Etc", "음악":"Music", "음악·공연":"Music·Stage",
   "작품":"Works", "소식":"News", "영상":"Video",
   "박진영 PJY 유튜브 채널":"Park Jinyoung PJY YouTube channel", "BH 유튜브 채널":"BH YouTube channel",
