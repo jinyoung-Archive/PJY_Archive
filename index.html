@@ -180,7 +180,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .ivt{margin-top:12px;padding:16px 18px;background:var(--bg);border-radius:12px;font-size:14.5px;line-height:1.85;max-height:75vh;overflow:auto;cursor:text;word-break:keep-all}
 .ivt p{margin:0 0 .95em}
 .ivt .ph img{display:block;width:100%;max-width:420px;border-radius:10px}
-.ivt .q{font-weight:700;margin-top:1.4em}
+.ivt .q{color:#5b6fa8;margin:1.4em 0 0} /* 질문: 답변과 같은 크기·굵기, 색만 다르게 · 답변과 붙여서 */
+.ivt .q b{font-weight:inherit}
 .ivt .ivend{display:block;margin:14px auto 0}
 .ivt .tt{font-family:"Paperlogy";font-weight:800;font-size:21px;line-height:1.4;color:var(--ink);margin:4px 0 .5em}
 .ivt .tt b{font-weight:inherit}
@@ -354,6 +355,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .arsum li{margin-bottom:4px}
 .arsum .aq{margin-top:8px;font-weight:600}
 .arsum .aq span{font-weight:400;color:var(--sub);font-size:12px}
+.arsum .arend{display:block;margin:12px auto 4px}
 .arsum .asrc{margin-top:6px;font-size:11.5px;color:var(--sub)}
 .ai .c .arsum{margin-top:10px;padding:8px 0 0;color:var(--ink)}
 .pfg{margin-bottom:28px}
@@ -626,7 +628,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
 
 <!-- RECOMMENDED VIDEOS -->
 <section id="recv">
-  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>GOT7 시절 진영이 나온 콘텐츠와 V LIVE 방송을 채널별로 모았습니다.</p></div>
+  <div class="sh"><span class="no">07</span><h2>추천 영상</h2><p>GOT7 시절 진영이 나온 콘텐츠와 V LIVE 방송을 채널별로 모았습니다. 팬 업로드 영상과 팬캠 영상도 링크로 넣었습니다. 공유 감사합니다.</p></div>
   <div class="tabs" id="rtabs"></div>
   <div class="bhlinks" id="rlinks"></div>
   <div class="ycats" id="rcats"></div>
@@ -687,7 +689,7 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 <script src="data/profile.js?v=25f739a8"></script>
 <script src="data/picks.js?v=1fdf5c6d"></script>
 <script src="data/recv.js?v=68ba29bc"></script>
-<script src="data/en.js?v=b4dbc161"></script>
+<script src="data/en.js?v=af33d370"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -868,7 +870,9 @@ renderG();
 
 /* ---------- INTERVIEW ---------- */
 const isum = urls => { for (const u of urls) for (const k in ISUM) if (u.includes(k)) return ISUM[k]; return ''; };
-const sumBox = h => h ? `<details class="arsum" onclick="event.stopPropagation()"><summary>인터뷰 요약</summary>${h}</details>` : '';
+// 요약 글 아래 접기 버튼 — 요약을 닫고 그 카드 자리로 돌아감
+const SUMEND = `<button class="mini arend" onclick="event.stopPropagation();const c=this.closest('.vc,.arw');this.closest('details').open=false;c.scrollIntoView({behavior:'smooth',block:'center'})">접기 ▲</button>`;
+const sumBox = h => h ? `<details class="arsum" onclick="event.stopPropagation()"><summary>인터뷰 요약</summary>${h}${SUMEND}</details>` : '';
 mags.sort((a,b)=>b[1].slice(0,7).localeCompare(a[1].slice(0,7))); // 최신순
 // 인터뷰 전문 토글: 아카이브 폴더 안 '인터뷰\파일.txt'를 열어서 보여줌 (빈 줄 = 문단, Q로 시작하는 줄 = 질문)
 const ivOf = f => { for (const r of [...mags,...arts]) for (const x of r) if (x && x.f===f) return x; }; // 전문 파일 이름으로 찾기 (매거진·언론 인터뷰 공용) · wait:1이면 아직 txt가 없어 버튼을 숨김
@@ -897,7 +901,7 @@ async function togIV(btn,f){
         const tt = /^#/.test(all[0]);
         const ph = pa.match(/^!\[(.*?)\]\((images\/[\w\/.-]+)\)$/); // ![설명](images/…) 한 줄 = 사진
         if (ph) return `<p class="ph"><img src="${ph[2]}" alt="${esc(ph[1])}" loading="lazy"></p>`;
-        const cls = j===0 && hd ? 'tt' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : j===1 && tt && !hd ? 'lead' : hd ? (/credit/i.test(pa) ? 'h' : 'q') : ''; // 소제목은 질문과 같은 굵은 글씨, CREDIT만 작은 글씨
+        const cls = j===0 && hd ? 'tt' : /^(\*\*)?Q[.\s:]/.test(pa) ? 'q' : j===1 && tt && !hd ? 'lead' : hd ? (/credit/i.test(pa) ? 'h' : 'q') : ''; // 소제목은 질문과 같은 색 글씨, CREDIT만 작은 글씨
         return `<p${cls?` class="${cls}"`:''}>${esc(pa).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>')}</p>`;
       }).join('')
         + `<p class="ivsrc">출처 · ${esc(iv.src)}<br>* 본 글의 저작권은 해당 잡지사와 기자에게 있으며, 이 사이트는 검색엔진 수집이 차단되어 있습니다.</p>`
@@ -937,7 +941,7 @@ const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), X=a.slice(5).filter(x=>t
   const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="${yt?`openM('${yt}','${JQ(a[3])} · ${JQ(a[2])}')`:`this.querySelector('.ivb').click()`}"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${yt?'<span class="play"></span>':''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:yt?YTI+a[3]:a[3]}</small>${iv?`<span class="btns">${ivBtn(iv)}</span>`:''}</span></${go?'a':'div'}>`;
   // 요약 HTML이 있거나 ISUM에 요약이 있으면 '인터뷰 요약' 펼치기 칸을 붙임
   const h = sm || isum([go,iv?iv.f:''].filter(Boolean));
-  return h||iv ? `<div class="arw">${l}${h?`<details class="arsum"><summary>인터뷰 요약</summary>${h}</details>`:''}${ivBox(iv)}</div>` : l; };
+  return h||iv ? `<div class="arw">${l}${h?`<details class="arsum"><summary>인터뷰 요약</summary>${h}${SUMEND}</details>`:''}${ivBox(iv)}</div>` : l; };
 // 매거진 화보 인터뷰를 언론 인터뷰와 같은 줄로 바꿈: 인터뷰 기사가 있으면 기사로, 없으면 전문, 그것도 없으면 영상 팝업
 const magArt = ([mag,dt,ttl,v,links,iv]) => {
   const L = links.filter(l=>/^http/.test(l[1])&&!/blog\.naver|instagram/.test(l[1])), A = L.find(l=>/인터뷰/.test(l[0]))||L[0], T = links.find(l=>/^yt:/.test(l[1])&&/터뷰/.test(l[0]));
@@ -1330,7 +1334,7 @@ const EN_PATTERNS = [
 
 /* 7) 번역하지 않을 곳 — 원제목·원문 (글자를 직접 감싸는 요소 기준) */
 const EN_SKIP = '#langBtn, #menuBtn, .yi .tx b, .tt, .crp span, .tt a, .psrc, .og, .msrc a, .qi, .ab ol li, .gx b, #mt, .nick i';
-const enSkip = el => el.matches(EN_SKIP) || (el.closest('details.arsum') && !el.closest('summary') && !el.matches('.asrc'));
+const enSkip = el => el.matches(EN_SKIP) || (el.closest('details.arsum') && !el.closest('summary') && !el.matches('.asrc, .arend'));
 
 /* ---------- 번역 엔진 (보통은 고칠 필요 없음) ---------- */
 const EN_DICT = Object.assign({}, EN_UI, EN_AWARDS, EN_WORKS);
