@@ -178,8 +178,8 @@ const mags = [
   ["ARENA HOMME+","2025.04","지치고 힘들 때 꺼내볼 진영의 카운슬링","hOOzCk6IdGk",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=58104"]]],
   ["THE STAR","2025.01","전역 후 첫 화보 · 쇼미유어백 & 핫터뷰","M_24hW_gi4A",[["핫터뷰","yt:OZx7H9rtasQ"]]],
   ["MARIE CLAIRE","2022.11","진영이 직접 정정하는 프로필 팩트체크","K0CGqyP3DuY",[]],
-  ["GQ KOREA","2021.07","진영 \"바다를 보면 그냥 편안해지는 게 있어요\" · 올백으로 정의구현 · 페이퍼 인터뷰","vKgl9F6-SGo",[["화보 인터뷰 · GQ","https://www.gqkorea.co.kr/2021/06/28/%EC%A7%84%EC%98%81-%EB%B0%94%EB%8B%A4%EB%A5%BC-%EB%B3%B4%EB%A9%B4-%EA%B7%B8%EB%83%A5-%ED%8E%B8%EC%95%88%ED%95%B4%EC%A7%80%EB%8A%94-%EA%B2%8C-%EC%9E%88%EC%96%B4%EC%9A%94/"]]],
-  ["ESQUIRE KOREA","2021.06월호","BOSS X 러셀 애슬레틱 화보 · 댓글 인터뷰","nFB1PYIQok0",[["패션필름","yt:X_y2pacfvT4"]]],
+  ["GQ KOREA","2021.07","진영 \"바다를 보면 그냥 편안해지는 게 있어요\" · 올백으로 정의구현 · 페이퍼 인터뷰","vKgl9F6-SGo",[["화보 인터뷰 · GQ","https://www.gqkorea.co.kr/2021/06/28/%EC%A7%84%EC%98%81-%EB%B0%94%EB%8B%A4%EB%A5%BC-%EB%B3%B4%EB%A9%B4-%EA%B7%B8%EB%83%A5-%ED%8E%B8%EC%95%88%ED%95%B4%EC%A7%80%EB%8A%94-%EA%B2%8C-%EC%9E%88%EC%96%B4%EC%9A%94/"],["BH 비하인드",BHB("223752400884")]]],
+  ["ESQUIRE KOREA","2021.06월호","BOSS X 러셀 애슬레틱 화보 · 댓글 인터뷰","nFB1PYIQok0",[["패션필름","yt:X_y2pacfvT4"],["BH 비하인드",BHB("223752400551")]]],
   // 인터뷰 전문 버튼은 파일이 없어 뺌 (2026.12.28). 인터뷰 폴더에 파일을 넣으면 아래 카드의 마지막 칸으로 되살리기:
   // {f:"W_2026.09.txt", src:"W KOREA Vol.10 · 「정답 없는 세상에서 결국 답에 가까운 것을 찾으려는 마음, 박진영」 · 에디터 이예지 · 인터뷰어 이마루 · 2026.09.19"}
   ["W KOREA","2026.10월호","Vol.10 Best Performances 화보 & 인터뷰 · ‘100일의 거짓말’ · 브루넬로 쿠치넬리","kM2xa8X2EoM",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2026/09/19/%EB%8D%94%EB%B8%94%EC%9C%A0-%EC%BD%94%EB%A6%AC%EC%95%84-vol-10-%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%EB%B0%95%EC%A7%84%EC%98%81"],["화보 비하인드 · W KOREA","https://www.wkorea.com/2026/10/02/%EB%B2%A0%EC%8A%A4%ED%8A%B8-%ED%8D%BC%ED%8F%AC%EB%A8%BC%EC%8A%A4-%ED%99%94%EB%B3%B4-%EB%92%A4%EC%9D%98-%EC%88%9C%EA%B0%84%EB%93%A4"]]],
@@ -191,12 +191,12 @@ const mags = [
   ["CINE21","2022.08 · 제1369호","#21아이덴티티 · ‘유미의 세포들2’","fhduNH7Q4D4",[["인터뷰 기사 · CINE21","https://cine21.com/news/view/?mag_id=100737"]]],
   ["GQ KOREA","2022.07.21","진영과 베르사체의 만남 · 베르사체 프리폴 컬렉션 화보","uDTtUodu1H0",[["화보 기사 · GQ","https://www.gqkorea.co.kr/2022/07/21/%EC%A7%84%EC%98%81%EA%B3%BC-%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%B2%B4%EC%9D%98-%EB%A7%8C%EB%82%A8"],["화보 · GQ","https://www.instagram.com/p/CgOnBSaPb3B/"]],null,"메이킹"],
   ["GQ KOREA", "2022.06.24", "진영 \"제가 살아남는 방식도 바비와 비슷했던 것 같아요\" · 티파니앤코", "img:https://www.gqkorea.co.kr/wp_data/gq/2022/06/style_62b3c7b39099c-e1655949654367.jpg", [["화보 인터뷰 · GQ", "https://www.gqkorea.co.kr/2022/06/24/%ec%a7%84%ec%98%81-%ec%a0%9c%ea%b0%80-%ec%82%b4%ec%95%84%eb%82%a8%eb%8a%94-%eb%b0%a9%ec%8b%9d%eb%8f%84-%eb%b0%94%eb%b9%84%ec%99%80-%eb%b9%84%ec%8a%b7%ed%96%88%eb%8d%98-%ea%b2%83-%ea%b0%99%ec%95%84/"]]],
-  ["ELLE KOREA","2022.07월호","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"]]],
-  ["MARIE CLAIRE","2022.06","밸런스 게임","Jtwx8qNsvQA",[["화보 인터뷰 · MARIE CLAIRE","https://www.marieclairekorea.com/celebrity/2022/05/park-jin-young/"]]],
+  ["ELLE KOREA","2022.07월호","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"],["BH 비하인드",BHB("223752402130")]]],
+  ["MARIE CLAIRE","2022.06","밸런스 게임","Jtwx8qNsvQA",[["화보 인터뷰 · MARIE CLAIRE","https://www.marieclairekorea.com/celebrity/2022/05/park-jin-young/"],["BH 비하인드",BHB("223752402065")]]],
   ["SINGLES","2022.04","모스키노와 함께한 진영의 스윗한 하루 · 토이2 버블검 향수","HsQeIZoYAnw",[],null,"메이킹"],
   ["SINGLES","2021.12월호","‘유미의 세포들’ 비하인드 · 싱터뷰 · 모스키노 토이2 향수","XEPzz2cnOdI",[["화보 인터뷰 · SINGLES","https://m.singleskorea.com/star/2021/11/712670"]]],
   ["W KOREA","2021.04","극한의 밸런스 게임","5FqEbuL2XaQ",[["화보 인터뷰 · W KOREA (2021.03)","https://www.wkorea.com/2021/03/28/%EB%81%9D%EC%9D%98-%EC%8B%9C%EC%9E%91-%EC%A7%84%EC%98%81/"]]],
-  ["W KOREA","2020.02","#W짤터뷰","zUlqqhu91Wk",[]],
+  ["W KOREA","2020.02","갓세븐(GOT7) 진영, 팬들의 사랑을 느낀 #W짤터뷰 ♥ 아가새들 모두 모여라!","zUlqqhu91Wk",[]],
   ["ALLURE KOREA","2019.02","‘사이코메트리 그녀석’ 화보 영상","S6e1TEXvO5g",[["화보 인터뷰 · ALLURE","https://www.allurekorea.com/2019/02/21/flash/"]]],
   ["GRAZIA","2018.07","화보 메이킹 필름","Z-xeDuNJkn4",[],null,"메이킹"]
 ];
