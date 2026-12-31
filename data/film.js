@@ -8,7 +8,7 @@ const OTTS = {"100일의 거짓말":"TN","샤이닝":"N","미지의 서울":"TN"
 
 // ★ 작품을 추가하면 맨 아래 '영문 모드'의 EN_WORKS(작품명) · EN_NAMES(배역)에도 영문을 함께 넣기
 // 광고 카드 사진은 images/ad/아이디.jpg에 저장해 둠 — 광고 영상이 내려가도 사진이 남도록. 새 광고를 넣으면 사진도 저장하고 여기에 아이디 추가 (사용자 요청 2026.12.21)
-const ADTH = new Set(["Dguh0tjz9hF","zPsW4UHFp_M","d8Dq7tNTsTQ","uTY5tnLydKI","7drd9Ofl160","-et5T6tjdqA","pMjscNVj4p0","DK4NytpzxEa","StrZ-IZ4T04","KnKFPmSMcDg","OKymGACmuzU","4KRgB-hsFOc","B8DI9qeHLum","DJ-7zVNPCKe"]);
+const ADTH = new Set(["5cd21Hk-EK8","Dguh0tjz9hF","zPsW4UHFp_M","d8Dq7tNTsTQ","uTY5tnLydKI","7drd9Ofl160","-et5T6tjdqA","pMjscNVj4p0","DK4NytpzxEa","StrZ-IZ4T04","KnKFPmSMcDg","OKymGACmuzU","4KRgB-hsFOc","B8DI9qeHLum","DJ-7zVNPCKe"]);
 // 카드: [영상, 날짜 · 방송사, 제목, 메모, 채널, 버튼들(없으면 null · "pl" 은 재생목록 — [목록, 앞이름(공식·비하인드 등, 없으면 ""), "pl"] 로 적으면 연속재생 팝업 + 재생목록 ↗ 버튼 두 개가 나옴), 영상 목록(선택 · 회차가 많을 때 버튼 대신, 6편부터 접힘)]
 const film = {
   "드라마":[
@@ -111,7 +111,7 @@ const film = {
   "광고 · 홍보":[
     // 공식 영상이나 인스타그램이 아직 없는 광고는 "web:사진이름|기사 주소" (사진이 없으면 사진이름을 비움) · 아우디는 공식 영상이 올라오면 바꾸기
     ["web:|https://www.fnnews.com/news/202612100852590044","2026.12","아우디 코리아","브랜드 홍보대사","홍보대사 발탁 기사 · 파이낸셜뉴스"],
-    ["ig:Dguh0tjz9hF","2026.12","매일두유 고단백","“우리, 매일 볼까?” 광고 영상 (릴스)","매일유업 공식",[["mAZokIqrw8Q","포토 메이킹 필름 (12.21)"],["DhNSIxsCaDZ","포토 메이킹 필름 (12.21)","ig"],["DgY5-9-mhfh","모델 공개 (11.30)","ig"],["DgWgf8Ai8Ek","GUESS WHO? 실루엣 (11.29)","ig"],["https://www.mt.co.kr/living/2026/12/01/2026120109293399302","모델 발탁 기사","url"]]],
+    ["5cd21Hk-EK8","2026.12","매일두유 고단백","매일 쌓는 단백의 내공 · 광고 영상 FULL (12.31)","매일유업 공식",[["DhmK4NeCTHv","광고 영상 FULL (12.31)","ig"],["4L52gglChZA","광고 영상 15초 (12.31)"],["mAZokIqrw8Q","포토 메이킹 필름 (12.21)"],["DhNSIxsCaDZ","포토 메이킹 필름 (12.21)","ig"],["4bn_R2c_AVw","“우리, 매일 볼까?” (12.09)"],["Dguh0tjz9hF","“우리, 매일 볼까?” (12.09)","ig"],["DgY5-9-mhfh","모델 공개 (11.30)","ig"],["DgWgf8Ai8Ek","GUESS WHO? 실루엣 (11.29)","ig"],["https://www.mt.co.kr/living/2026/12/01/2026120109293399302","모델 발탁 기사","url"]]],
     ["web:lindberg-202611|https://www.cosmopolitan.co.kr/article/1912571","2026.11","린드버그 LINDBERG","코스모폴리탄 11월호 커버 협업 화보","COSMOPOLITAN",[["https://www.cosmopolitan.co.kr/article/1911501","커버 기사 · COSMOPOLITAN","url"]]],
     ["zPsW4UHFp_M","2026.07","디오프러스 DEOPROCE","브랜드 영상 Full ver.","DEOPROCE 공식",[["https://blog.naver.com/bhent/224339240816","촬영 비하인드 · BH 블로그","url"]]],
     ["d8Dq7tNTsTQ","2026.06","네이버페이 Npay 마카오 편","진영이 알려주는 마카오 즐기는 방법 · WALK, EAT, TAP (쇼츠)","네이버페이 Npay 공식",[["eYseT5gKX1M","여행코스 대공개"],["-IS2VthmVPs","애프터눈 티 · QR 결제"]]],
