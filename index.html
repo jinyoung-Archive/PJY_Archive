@@ -76,12 +76,15 @@ nav a.m:hover,nav a.m.on{color:var(--deep)}
 .pfp img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:56% 30%;border-radius:22px;border:6px solid #fff;box-sizing:border-box}
 .pfp figcaption{font-size:11px;color:var(--sub);text-align:center;margin-top:6px}
 .chip{display:flex;word-break:keep-all}
+.chip.mid{align-items:center}   /* 영문 제목이 두 줄일 때 내용을 세로 가운데로 */
 .chip b{display:inline-block;flex:none;width:104px;color:var(--deep);font-weight:600}
 html[lang=en] .chip b{width:140px}   /* 영문 제목이 더 길어서 넓게 (가장 긴 것: Official characters) */
+html[lang=en] .chips{gap:7px}   /* 영문은 줄이 자주 넘어가서, 같은 문단 줄간격은 좁게 · 항목 사이는 조금 넓게 */
+html[lang=en] .chip,html[lang=en] .lrow .llb{line-height:1.35}
 .nick{display:flex;flex-direction:column;gap:3px}
 .nick i{font-style:normal;font-weight:700;color:var(--ink);margin-right:7px}
 .nick small{color:var(--sub);font-size:.92em}
-.nick .mini{padding:2px 7px;margin-left:2px;line-height:1.4}
+.nick .mini{padding:2px 7px;margin:-4px 0 -4px 2px;line-height:1.4;vertical-align:middle}   /* 위아래 -4px: 버튼 높이가 줄간격을 벌리지 않게 */
 .nick .mini .yti{margin-right:0}
 .links{display:flex;flex-direction:column;gap:10px}
 .lrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -514,7 +517,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
     <span class="chip"><b>출생</b>경상남도 진해시 용원동 (현 창원시)</span>
     <span class="chip"><b>별명</b><span class="nick"><span><i>녕긔, 녕긔탱긔</i><small>(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크','',48)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('CsNcCgv6u3E','섹션TV 연예통신 2017.04.23 · 좋아하는 별명','',75)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
     <span class="chip"><b>공식 캐릭터</b><span class="nick"><span><i>녕터리 · 녕복이</i></span></span></span>
-    <span class="chip"><b>시그니처 표정</b><span class="nick"><span><i>ㅍㅅㅍ</i></span></span></span>
+    <span class="chip mid"><b>시그니처 표정</b><span class="nick"><span><i>ㅍㅅㅍ</i></span></span></span>
     <span class="chip"><b>MBTI</b><span class="nick"><span><i>ISFJ</i><small>(잠시 ENFJ였던 적 있음)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크','',168)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
     <span class="chip"><b>팬 호칭</b><span class="nick"><span><i>아가새</i><small>(아이갓세븐),</small> <i>녕수니, 녕순이</i><small>(진영이는 꿋꿋이 녕순이라고 부름)</small></span></span></span>
     <span class="chip"><b>연기 데뷔</b>2012. 1. 30 〈드림하이 2〉</span>
@@ -687,13 +690,13 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 <script src="data/music.js?v=a6a0ad0b"></script>
 <script src="data/film.js?v=0fef8938"></script>
 <script src="data/interview.js?v=ec1baf38"></script>
-<script src="data/official.js?v=3670a76c"></script>
+<script src="data/official.js?v=bacff196"></script>
 <script src="data/concerts.js?v=f4459987"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=25f739a8"></script>
-<script src="data/picks.js?v=1fdf5c6d"></script>
+<script src="data/picks.js?v=dac897e2"></script>
 <script src="data/recv.js?v=68ba29bc"></script>
-<script src="data/en.js?v=efd25b95"></script>
+<script src="data/en.js?v=6b80b0bd"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -999,7 +1002,7 @@ function renderBH(){
   $('#bhall').style.display = $('#bhmore').style.display = L.length>bhlim ? '' : 'none';
   $('#bhless').style.display = bhlim>20 ? '' : 'none';
   $('#bhmore').textContent = `더보기 (${Math.min(bhlim,L.length)} / ${L.length})`;
-  $('#bhyt').innerHTML = IG ? L.slice(0,bhlim).map(v=>`<a class="yi" href="https://www.instagram.com/p/${v[0]}/" target="_blank" rel="noopener"><span class="t" style="background-image:url(https://www.instagram.com/p/${v[0]}/media/?size=m)${v[5]?`,url(${TH(v[5])})`:''}"></span><span class="tx"><b>${v[4]}</b><small>${v[1]} · ${v[2]} · ${v[3]} ↗</small></span></a>`).join('') : L.slice(0,bhlim).map(v=>`<a class="yi" href="https://www.youtube.com/${v[2]==='쇼츠'?'shorts/':'watch?v='}${v[0]}" onclick="event.preventDefault();openM('${v[0]}',this.querySelector('b').textContent)"><span class="t" style="background-image:url(${TH(v[0])})"><span class="play"></span></span><span class="tx"><b>${v[3]}</b><small>${v[1]} · ${v[2]}</small></span></a>`).join('');
+  $('#bhyt').innerHTML = IG ? L.slice(0,bhlim).map(v=>`<a class="yi" href="https://www.instagram.com/p/${v[0]}/${v[6]?`?img_index=${v[6]}`:''}" target="_blank" rel="noopener"><span class="t" style="background-image:${/^images\//.test(v[5])?`url(${v[5]})`:`url(https://www.instagram.com/p/${v[0]}/media/?size=m)${v[5]?`,url(${TH(v[5])})`:''}`}"></span><span class="tx"><b>${v[4]}</b><small>${v[1]} · ${v[2]} · ${v[3]} ↗</small></span></a>`).join('') : L.slice(0,bhlim).map(v=>`<a class="yi" href="https://www.youtube.com/${v[2]==='쇼츠'?'shorts/':'watch?v='}${v[0]}" onclick="event.preventDefault();openM('${v[0]}',this.querySelector('b').textContent)"><span class="t" style="background-image:url(${TH(v[0])})"><span class="play"></span></span><span class="tx"><b>${v[3]}</b><small>${v[1]} · ${v[2]}</small></span></a>`).join('');
 }
 renderBH();
 

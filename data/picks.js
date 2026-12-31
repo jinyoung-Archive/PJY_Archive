@@ -5,6 +5,7 @@
 // 넷째 칸 '출처 링크'가 같은 유튜브 영상이면 그 주소(말한 시간 포함)를 씀 · 주소가 ''이면 넷째 칸 링크를 그대로 씀
 // ★ 새 인터뷰·영상에서 추천작을 넣을 때는 여기에 출처도 한 줄 추가하고, 화보 & 인터뷰 탭에도 그 기사가 있는지 확인
 const PSRC = [
+  [/BH 〈A Wishful 2027〉 \(2026\.12\.31\)/, "https://www.instagram.com/p/Dhm3v-TD1RD/?img_index=11"],
   [/〈W KOREA〉 짤터뷰 \(2020\.02\)/, "https://www.youtube.com/watch?v=zUlqqhu91Wk"],
   [/V LIVE 〈책읽는 남자〉 \(2016\.02\)/, ""],
   [/〈코리아헤럴드〉 \(2026\.10\)/, "https://www.koreaherald.com/article/10912893"],
@@ -218,6 +219,7 @@ const picks = {
     ["이유없는 반항", "Rebel Without a Cause", "1955"]
   ],
   "음악":[
+    ["행운을 빌어 줘", "원필 (DAY6)", "2022", "", "", "BH 〈A Wishful 2027〉 (2026.12.31) — 2027년 새해 첫 곡으로 고른 노래"],
     ["웨딩드레스", "태양", "2009", "https://www.arenakorea.com/news/articleView.html?idxno=58104", "", "〈아레나 옴므 플러스〉 2025.03 — 춤에 빠졌던 중학생 시절 좋아한 태양 선배님의 활동곡"],
     ["나만 바라봐", "태양", "2008", "https://www.arenakorea.com/news/articleView.html?idxno=58104", "", "〈아레나 옴므 플러스〉 2025.03 — 춤에 빠졌던 중학생 시절 좋아한 태양 선배님의 활동곡"],
     ["At My Worst", "Pink Sweat$", "2020", "https://www.youtube.com/watch?v=0IMwrLxImmo", "", "인스타 라이브 기타 커버 (2021.03.25)"],

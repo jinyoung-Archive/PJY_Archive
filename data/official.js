@@ -231,6 +231,7 @@ const bh = [
 ];
 
 const bhig = [
+  ["Dhm3v-TD1RD", "2026.12.31", "소식", "영상", "A Wishful 2027 · 진영의 새해 첫 곡 〈행운을 빌어 줘〉 (BH 배우 단체)", "images/ig/Dhm3v-TD1RD.jpg", 11],
   ["DhfIcSaBXra", "2026.12.27", "비하인드", "영상", "최유리 콘서트 2026 머무름 ENCORE 게스트 무대 비하인드"],
   ["Dhaic3lH0o_", "2026.12.26", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN TAIPEI"],
   ["DhK741CGnnk", "2026.12.20", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN TOKYO"],

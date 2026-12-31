@@ -139,7 +139,7 @@ const EN_UI = {
   "편지":"Letter", "편지 MV":"Letter MV", "외사랑":"Unrequited Love", "외사랑 (with 최유리)":"Unrequited Love (with Choi Yu Ree)", "열일곱":"Seventeen", "나는 괜찮을까요":"Will I Be Fine",
   "열일곱 (with 원필)":"Seventeen (with Wonpil)", "열일곱 선공개 라이브":"Seventeen pre-release live", "세로 라이브":"Vertical live", "스페셜 클립":"Special clip", "서른 즈음에":"Around Thirty",
   "나의 라임 오렌지 나무":"My Sweet Orange Tree", "인간실격":"No Longer Human",
-  "원필(DAY6)":"Wonpil (DAY6)", "박경림 TV":"Park Kyung-lim TV",
+  "원필(DAY6)":"Wonpil (DAY6)", "원필 (DAY6)":"Wonpil (DAY6)", "박경림 TV":"Park Kyung-lim TV",
   "EP.3 만취 재현":"EP.3 drunk scene reenactment", "오빠가 뿔났다":"Oppa got angry", "클립":"Clip", "예고":"Preview", "선공개":"Pre-release",
   "화보 인터뷰":"Photoshoot interview", "인터뷰 기사":"Interview article", "린드버그 화보":"LINDBERG photoshoot", "레트로 화보":"Retro photoshoot",
   "핫터뷰":"Hot-terview", "인사 영상":"Greeting video", "패션필름":"Fashion film",
