@@ -47,7 +47,7 @@ const EN_UI = {
   "솔로 음반과 OST, GOT7 · JJ Project 앨범 속 진영 솔로곡, 진영이 작사 · 작곡에 참여한 곡을 모았습니다. 곡을 누르면 바로 재생됩니다.":
     "Solo releases and OSTs, Jinyoung's solo tracks on GOT7 · JJ Project albums, and the songs he co-wrote. Click a song to play it.",
   "단독 콘서트와 팬미팅 일정을 모았습니다. 영상은 공연 비하인드입니다.":"Solo concerts and fan meetings. The videos are concert behind-the-scenes.",
-  "드라마, 영화 외 주요 방송 활동과 유튜브 영상 등을 모았습니다.":"Dramas, films, major TV appearances, YouTube videos and more.",
+  "드라마, 영화 외 광고 및 주요 방송 활동과 유튜브 출연 영상 등을 모았습니다.":"Dramas and films, plus commercials, major TV appearances, YouTube appearances and more.",
   "매거진별로 화보 영상, 인터뷰 기사, BH 촬영 비하인드를 한 카드에 묶었습니다.":"Each card bundles a magazine's photoshoot video, interview article and BH behind-the-scenes.",
   "진영 공식 유튜브 채널과 BH엔터테인먼트 공식 유튜브·인스타그램·네이버 블로그, GOT7 공식 유튜브, 이전 소속사 JYP ACTORS 인스타그램에 올라온 콘텐츠를 모았습니다. 유튜브는 여기서 바로 재생되고, 인스타그램과 블로그는 원본으로 이동합니다.":
     "Content from Jinyoung's official YouTube channel, BH Entertainment's YouTube, Instagram and Naver blog, the official GOT7 YouTube channel, and his former agency JYP ACTORS' Instagram. YouTube videos play right here; Instagram and blog posts open the original.",
