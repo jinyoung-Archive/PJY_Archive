@@ -54,6 +54,8 @@ const PSRC = [
   [/〈스포츠동아〉 인터뷰 \(2019\.05\)/, "https://sports.donga.com/ent/article/all/20190524/95686665/2"],
   [/〈여성자신〉 2015\.06/, "https://jisin.jp/international/knews/1627499/"],
   [/〈W KOREA〉 2015\.10/, "https://www.wkorea.com/2015/10/29/%ea%b0%93%ec%84%b8%eb%b8%90%ec%9d%b4%eb%9d%bc%eb%8a%94-%eb%82%a8%ec%9e%90%eb%93%a4/"],
+  [/〈싱글즈〉 2015\.07/, "https://m.singleskorea.com/star/2016/02/610097"],
+  [/〈싱글즈〉 2014\.08/, "https://m.singleskorea.com/star/2016/02/610338"],
   [/텐아시아 인터뷰 \(2014\.07\)/, "https://www.tenasia.co.kr/article/2014073147634"],
   [/엑스포츠뉴스 인터뷰 \(2019\.05\)/, "https://www.xportsnews.com/article/1111508"],
   [/〈GQ〉 인터뷰 \(2016\.04\)/, "https://www.gqkorea.co.kr/2016/04/25/%ea%b0%93%ec%84%b8%eb%b8%90-%ec%a3%bc%eb%8b%88%ec%96%b4/"]
@@ -152,6 +154,7 @@ const picks = {
     ["숨바꼭질", "", "2013"],
     ["비포 미드나잇", "Before Midnight", "2013", "", "", "〈매거진M〉 〈눈발〉 인터뷰 (2017.03) — 최근 찾아본 ‘비포’ 시리즈"],
     ["비긴 어게인", "Begin Again", "2013"],
+    ["7번방의 선물", "", "2013", "", "", "〈싱글즈〉 2014.08 — 멤버들과 다 같이 보고 펑펑 운 영화"],
     ["달라스 바이어스 클럽", "Dallas Buyers Club", "2013", "https://cine21.com/news/view/?mag_id=86636", "", "〈씨네21〉 〈눈발〉 인터뷰 2017.03 — 해보고 싶은 실화 기반 이야기"],
     ["어메이징 스파이더맨", "The Amazing Spider-Man", "2012", "", "", "〈하이컷〉 Vol.203 (2017.08)"],
     ["마스터", "The Master", "2012", "https://www.youtube.com/watch?v=qZ0Bi28GIfM&t=2175s", "", "V LIVE 〈배우What수다〉 부산국제영화제 특집 (2019.10) — 폴 토마스 앤더슨 감독을 좋아함"],
