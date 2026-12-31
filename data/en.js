@@ -94,7 +94,7 @@ const EN_UI = {
   "아역 허준재 / 김담령":"as young Heo Joon-jae / Kim Dam-ryeong", "주니어 (본인 역 · 웹드라마)":"as Junior (himself · web drama)",
   // 화보 & 인터뷰
   "PARTY TIME GOT7 · 창간 3주년 화보 메이킹":"PARTY TIME GOT7 · 3rd anniversary photoshoot making", "개인 화보 메이킹 · 스타뉴스":"Solo shoot making · STARNEWS", "갓세븐이라는 남자들 · GOT7 화보 & 인터뷰":"The men called GOT7 · photoshoot & interview", "매거진 화보 & 인터뷰":"Magazine Photoshoots & Interviews", "화보 & 인터뷰 영상 유튜브 재생목록":"Photoshoot & interview videos YouTube playlist", "인터뷰":"Interview", "화보":"Photoshoot",
-  "인터뷰 요약":"Interview summary (Korean)", "인터뷰 전문":"Full interview", "BH 비하인드":"BH Behind", "셀프캠 인사":"Selfie greeting", "현장 인터뷰":"On-site interview", "얼루어":"Allure",
+  "인터뷰 요약":"Interview summary (Korean)", "인터뷰 전문":"Full interview", "BH 비하인드":"BH Behind", "BH 비하인드 영상":"BH Behind Video", "tmrw 스페셜 에디션 커버 화보 · The Last Christmas":"tmrw special edition cover shoot · The Last Christmas", "커버 · 진영":"Cover · Jinyoung", "셀프캠 인사":"Selfie greeting", "현장 인터뷰":"On-site interview", "얼루어":"Allure",
   "기사 내용을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of the article. Read the full text at the source.",
   "GQ Australia 기사 속 진영 발언을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.":"A summary of Jinyoung's remarks in GQ Australia. Read the full text at the source.",
   // 공식 채널
@@ -304,7 +304,7 @@ const EN_UI = {
   "메디힐":"Mediheal", "나르시소 로드리게즈":"Narciso Rodriguez",
   "클레이시티":"Claycity", 
   
-  "톰 포드 뷰티":"Tom Ford Beauty", "밋앤그릿":"Meet & greet", "W KOREA 뷰티 디지털 커버":"W KOREA Beauty digital cover", "화보 (05.23)":"Pictorial (05.23)", "화보 영상 (05.28)":"Pictorial film (05.28)", "화보 비하인드":"Photoshoot behind", "진영이 추천하는 향수":"Fragrances recommended by Jinyoung", "하퍼스 바자 제작비 지원 영상":"Harper's BAZAAR sponsored video", "Harper's BAZAAR Korea 공식":"Harper's BAZAAR Korea Official", "클레이시티 KlayCity":"KlayCity", "박해수, 전종서와 함께":"with Park Hae-soo and Jeon Jong-seo", "대표 영상은 EP.3":"main video is EP.3", "원더랩 (광고 대행사)":"WonderLab (ad agency)", "향수 〈로즈 프릭〉 뷰티 필름":"Beauty film for the fragrance Rose Prick", "20th Century Studios Korea 공식":"20th Century Studios Korea Official", "SK텔레콤 〈이상하자〉":"SK Telecom 〈이상하자〉", "‘갓세븐’ 주니어의 이런 느낌 처음이야":"GOT7 Junior's first time feeling like this", "SK telecom 공식":"SK telecom Official",
+  "톰 포드 뷰티":"Tom Ford Beauty", "밋앤그릿":"Meet & greet", "W KOREA 뷰티 디지털 커버":"W KOREA Beauty digital cover", "화보 (05.23)":"Pictorial (05.23)", "화보 영상 (05.28)":"Pictorial film (05.28)", "화보 비하인드":"Photoshoot behind", "진영이 추천하는 향수":"Fragrances recommended by Jinyoung", "하퍼스 바자 제작비 지원 영상":"Harper's BAZAAR sponsored video", "Harper's BAZAAR Korea 공식":"Harper's BAZAAR Korea Official", "클레이시티 KlayCity":"KlayCity", "박해수, 전종서와 함께":"with Park Hae-soo and Jeon Jong-seo", "대표 영상은 EP.3":"main video is EP.3", "원더랩 (광고 대행사)":"WonderLab (ad agency)", "향수 〈로즈 프릭〉 뷰티 필름":"Beauty film for the fragrance Rose Prick", "FWD 생명보험 태국 〈Real People, Real Passion〉 시즌 4":"FWD Life Insurance Thailand 〈Real People, Real Passion〉 Season 4", "춤을 시작한 때와 열정 이야기 (12.14)":"On starting to dance and on passion (12.14)", "FWD Thailand 공식":"FWD Thailand Official", "진영 인터뷰":"Jinyoung interview", "20th Century Studios Korea 공식":"20th Century Studios Korea Official", "SK텔레콤 〈이상하자〉":"SK Telecom 〈이상하자〉", "‘갓세븐’ 주니어의 이런 느낌 처음이야":"GOT7 Junior's first time feeling like this", "SK telecom 공식":"SK telecom Official",
   "SK텔레콤":"SK Telecom",
   // 추천 영상 · 브랜드 행사 (새 항목을 넣으면 여기에 영문도 추가)
   "추천 팬계정":"Recommended Fan Channels", "GOT7 콘텐츠":"GOT7 Content",

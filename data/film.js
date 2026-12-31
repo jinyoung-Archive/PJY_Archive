@@ -8,7 +8,7 @@ const OTTS = {"100일의 거짓말":"TN","샤이닝":"N","미지의 서울":"TN"
 
 // ★ 작품을 추가하면 맨 아래 '영문 모드'의 EN_WORKS(작품명) · EN_NAMES(배역)에도 영문을 함께 넣기
 // 광고 카드 사진은 images/ad/아이디.jpg에 저장해 둠 — 광고 영상이 내려가도 사진이 남도록. 새 광고를 넣으면 사진도 저장하고 여기에 아이디 추가 (사용자 요청 2026.12.21)
-const ADTH = new Set(["5cd21Hk-EK8","Dguh0tjz9hF","zPsW4UHFp_M","d8Dq7tNTsTQ","uTY5tnLydKI","7drd9Ofl160","-et5T6tjdqA","pMjscNVj4p0","DK4NytpzxEa","StrZ-IZ4T04","KnKFPmSMcDg","OKymGACmuzU","4KRgB-hsFOc","B8DI9qeHLum","DJ-7zVNPCKe"]);
+const ADTH = new Set(["5cd21Hk-EK8","Dguh0tjz9hF","zPsW4UHFp_M","d8Dq7tNTsTQ","uTY5tnLydKI","7drd9Ofl160","-et5T6tjdqA","pMjscNVj4p0","DK4NytpzxEa","StrZ-IZ4T04","KnKFPmSMcDg","OKymGACmuzU","4KRgB-hsFOc","B8DI9qeHLum","DJ-7zVNPCKe","jusbJYCAVl4"]);
 // 카드: [영상, 날짜 · 방송사, 제목, 메모, 채널, 버튼들(없으면 null · "pl" 은 재생목록 — [목록, 앞이름(공식·비하인드 등, 없으면 ""), "pl"] 로 적으면 연속재생 팝업 + 재생목록 ↗ 버튼 두 개가 나옴), 영상 목록(선택 · 회차가 많을 때 버튼 대신, 6편부터 접힘)]
 const film = {
   "드라마":[
@@ -125,6 +125,7 @@ const film = {
     ["pMjscNVj4p0","2021.09","MMCA 현대차 시리즈 2021 · 「미지에서 온 소식: 자유의 마을」","문경원 & 전준호 2채널 영상 작품 screen B 주연 · 박정민과 함께 · 국립현대미술관 서울 전시 (2021.09.03~2022.02.20)","팬 업로드",[["Ss1aqrT3pbo","전시 홍보영상 · MMCA"]]],
     ["ig:B8DI9qeHLum","2020.02","톰 포드 뷰티","향수 〈로즈 프릭〉 뷰티 필름","W KOREA 공식",[["B8EPoV6BSes","진영","ig"]]],
     ["StrZ-IZ4T04","2019.01","알리타: 배틀 엔젤","영화 소개 내레이션 · 진영이 들려주는 알리타 이야기","20th Century Studios Korea 공식"],
+    ["jusbJYCAVl4","2017.12","FWD 생명보험 태국 〈Real People, Real Passion〉 시즌 4","진영 인터뷰 · 춤을 시작한 때와 열정 이야기 (12.14)","FWD Thailand 공식"],
     ["KnKFPmSMcDg","2015.06","SK텔레콤 〈이상하자〉","메이킹 필름 · ‘갓세븐’ 주니어의 이런 느낌 처음이야","SK telecom 공식",[["Zx0TRL9XBD4","배우 인터뷰 · 주니어 편"]]]
   ],
   // 브랜드 행사: 브랜드 팝업·스토어 오픈·셀럽 초청 행사 영상 (인스타·BH 비하인드·언론 영상) — 형식은 위 카드와 같음
