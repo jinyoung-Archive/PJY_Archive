@@ -149,7 +149,7 @@ const lives = {
     ["vhIczTpSM9E","2026.05.26","열일곱 (with 원필) 선공개 라이브","뮤직레시피","1theK Live"],
     ["W-YbtyjWSmo","2026.05.15","Said & Done 컴백 라이브 스테이지","전체 영상 + 곡별 스테이지 캠 5","박진영 PJY",[["PLHEJ3or568DDXdfKfoC14pxHv5-l9tSi9","","pl"]],[["Ct7wzEMTfII","EVERLOVE"],["i4jpSYNNEAk","외사랑"],["FE_CnaZ_AxE","열일곱"],["zl0oOp606nk","나는 괜찮을까요"],["PGSYVw-lR3U","Different Tracks"]]],
     ["Zv7DIcQPJEI","2023.01.20","Cotton Candy & 편지 밴드 라이브","it's Live 10mins","it's Live"],
-    ["46eDb-MCeZ4","2021.08.03","DIVE","세로 라이브","BH Entertainment"]
+    ["2WLtAOR5vlE","2021.07.29","DIVE","스페셜 클립","1theK Originals",[["46eDb-MCeZ4","세로 라이브"]]]
   ],
   "커버":[
     ["Ins4TkjnjHo","2026.12.13 · 서울","생각을 멈추다 보면 (with 최유리)","원곡: 최유리 · 최유리 콘서트 2026 〈머무름〉 ENCORE · 게스트","최유리 Choi Yu Ree"],
