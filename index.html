@@ -175,7 +175,8 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .epfold{margin-top:10px}
 .epfold summary{cursor:pointer;font-weight:700;color:var(--deep);font-size:12.5px}
 .epfold .eplist{margin-top:8px}
-.eplist a{word-break:keep-all;color:var(--deep)}
+.eplist a{word-break:keep-all;color:var(--deep);transition:color .15s}
+@media(hover:hover){.eplist a:hover{color:#5b6fa8}}   /* 마우스를 올리면 파란색(인터뷰 전문의 질문 색) · 터치 기기는 제외 */
 .mini{font:600 12px "Pretendard Variable";border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink)}
 .vc.ivopen{grid-column:1/-1;cursor:default}
 .vc.ivopen:hover{transform:none}
@@ -689,14 +690,14 @@ const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=a6a0ad0b"></script>
 <script src="data/film.js?v=5d322310"></script>
-<script src="data/interview.js?v=ec1baf38"></script>
+<script src="data/interview.js?v=f49df244"></script>
 <script src="data/official.js?v=bacff196"></script>
 <script src="data/concerts.js?v=f4459987"></script>
 <script src="data/awards.js?v=b30ba300"></script>
 <script src="data/profile.js?v=25f739a8"></script>
 <script src="data/picks.js?v=dac897e2"></script>
 <script src="data/recv.js?v=68ba29bc"></script>
-<script src="data/en.js?v=c462e0ad"></script>
+<script src="data/en.js?v=80cab9b0"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -944,8 +945,8 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
 
 // th: 썸네일 칸을 붙일 때 사진이 없으면 보일 이름
 // 기사 주소가 비어 있고 {f,src}(인터뷰 전문)가 있으면 링크 대신 '인터뷰 전문' 버튼을 붙임
-const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), X=a.slice(5).filter(x=>typeof x==='string'), isI=x=>/^(https?:|images\/)/.test(x), im=X.find(isI), sm=X.find(x=>x&&!isI(x)), yt=/^yt:/.test(a[4])?a[4].slice(3):'', go=yt?'':a[4]; // 주소가 'yt:영상ID'면 팝업 재생
-  const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="${yt?`openM('${yt}','${JQ(a[3])} · ${JQ(a[2])}')`:`this.querySelector('.ivb').click()`}"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${yt?'<span class="play"></span>':''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:yt?YTI+a[3]:a[3]}</small>${iv?`<span class="btns">${ivBtn(iv)}</span>`:''}</span></${go?'a':'div'}>`;
+const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), vb=a.find(x=>x&&x.yt), X=a.slice(5).filter(x=>typeof x==='string'), isI=x=>/^(https?:|images\/)/.test(x), im=X.find(isI), sm=X.find(x=>x&&!isI(x)), yt=/^yt:/.test(a[4])?a[4].slice(3):'', go=yt?'':a[4]; // 주소가 'yt:영상ID'면 팝업 재생
+  const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="${yt?`openM('${yt}','${JQ(a[3])} · ${JQ(a[2])}')`:`this.querySelector('.ivb').click()`}"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${yt?'<span class="play"></span>':''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:yt?YTI+a[3]:a[3]}</small>${iv||vb?`<span class="btns">${vb?`<button class="mini" onclick="event.preventDefault();event.stopPropagation();openM('${vb.yt}','${JQ(a[3])} · ${JQ(vb.l)}')">${YTI}${vb.l}</button>`:''}${iv?ivBtn(iv):''}</span>`:''}</span></${go?'a':'div'}>`;
   // 요약 HTML이 있거나 ISUM에 요약이 있으면 '인터뷰 요약' 펼치기 칸을 붙임
   const h = sm || isum([go,iv?iv.f:''].filter(Boolean));
   return h||iv ? `<div class="arw">${l}${h?`<details class="arsum"><summary>인터뷰 요약</summary>${h}${SUMEND}</details>`:''}${ivBox(iv)}</div>` : l; };

@@ -229,7 +229,7 @@ const mags = [
 ];
 
 // 매거진 화보가 아닌 언론 인터뷰 기사
-// [날짜, 구분, 제목, 매체, 기사 주소, (요약 HTML), 기사 대표 사진 주소(og:image)] · 사진이 없으면 매체 이름이 적힌 빈자리가 나와요 · 세로로 긴 사진은 주소 끝에 #top을 붙이면 맨 위가 보여요
+// [날짜, 구분, 제목, 매체, 기사 주소, (요약 HTML), 기사 대표 사진 주소(og:image), {yt:"영상ID",l:"버튼 이름"}(선택: 유튜브 팝업 버튼)] · 사진이 없으면 매체 이름이 적힌 빈자리가 나와요 · 세로로 긴 사진은 주소 끝에 #top을 붙이면 맨 위가 보여요
 const arts = [
   ["2026.10.24", "인터뷰", "Jinyoung’s case for reading slowly", "코리아헤럴드", "https://www.koreaherald.com/article/10912893", "https://wimg.heraldcorp.com/news/cms/2026/10/25/news-p.v1.20261022.c7ca8ca7493442a9a0434dbb0dd28b0b_P1.jpg", "<ul><li><b>책을 읽게 된 계기</b> — 연습과 무대가 반복되던 시절 머리가 굳는 것 같았고, 친구들이 소설을 권했다.</li><li><b>첫 책은 로맨스 소설</b> — 책이 어렵게 느껴져 기욤 뮈소의 〈구해줘〉와 〈종이여자〉로 시작해 점점 넓혀 갔다.</li><li><b>읽는 속도</b> — 빨리 읽거나 많이 끝내는 편은 아니고, 자기 속도로 천천히 읽는다.</li><li><b>소리 내어 읽기</b> — 눈으로 읽을 때는 이해가 안 되면 넘어가기도 하는데, 소리 내어 읽으면 다르게 다가온다고 했다.</li><li><b>〈인간실격〉</b> — 여러 번 꼽아 온 책으로, 주인공이 애쓰는 모습에 공감하며 위로를 받는다.</li><li><b>〈소년이 온다〉</b> — 읽을수록 더 아프게 다가오는 책이라고 했다.</li><li><b>〈느림〉</b> — 원래 느긋한 편인데, 천천히 살아도 된다고 말해 주는 것 같아 위로가 된다.</li></ul><div class='asrc'>기사 내용을 요약했습니다. 전문은 원문에서 확인할 수 있습니다.</div>"],
   ["2019.05.03", "인터뷰", "'그녀석' 박진영 \"갓세븐 멤버들이 부른 OST,  처음엔 몰랐다\" (인터뷰)", "엑스포츠뉴스", "https://news.nate.com/view/20190503n23993", "https://thumbnews.nateimg.co.kr/view610///onimg.nate.com/orgImg/xs/2019/05/03/1556862921080991.jpg"],
@@ -338,7 +338,7 @@ const arts = [
   ["2015.07.05", "인터뷰", "'은동아' 갓세븐 주니어 \"주진모 아역, 부끄럽기 싫었다\"", "엑스포츠뉴스", "https://www.xportsnews.com/article/605517", "https://image.xportsnews.com/contents/images/upload/article/2015/0705/1436076377142.jpg"],
   ["2015.06.18", "인터뷰", "GOT7 2ndシングル『LOVE TRAIN』発売記念インタビュー（ソロ篇・Junior）", "여성자신", "https://jisin.jp/international/knews/1627499/"],
   ["2015.06.17", "화보", "갓세븐 주니어 \"'은동아' 연기 걱정, 대본 수백번 봤다\" (싱글즈 7월호)", "엑스포츠뉴스", "https://www.xportsnews.com/article/598995", "https://image.xportsnews.com/contents/images/upload/article/2015/0617/1434513741143.jpg#top"],
-  ["2014.07.31", "인터뷰", "갓세븐, 노래도 춤도 매력도 A+! (인터뷰)", "텐아시아", "https://www.tenasia.co.kr/article/2014073147634"],
+  ["2014.07.31", "인터뷰", "갓세븐, 노래도 춤도 매력도 A+! (인터뷰)", "텐아시아", "https://www.tenasia.co.kr/article/2014073147634", "https://i.ytimg.com/vi/xiS7GPTMIls/mqdefault.jpg", {yt:"xiS7GPTMIls",l:"화보 비하인드 영상"}],
   ["2012.07.12", "인터뷰", "JJ프로젝트, 행복 바이러스 '속 꽉 찬 두 남자'", "SBS 연예뉴스", "https://news.sbs.co.kr/news/endPage.do?news_id=N1001271318", "https://img.sbs.co.kr/newsnet/etv/upload/2012/06/17/30000082707_16v9.jpg"],
   ["2012.05.24", "인터뷰", "JJ프로젝트에게 '박진영의 조언' 물어보니...", "오마이스타", "https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0001735989", "https://ojsfile.ohmynews.com/STD_IMG_FILE/2012/0524/IE001442966_STD.jpg"]
 ];
