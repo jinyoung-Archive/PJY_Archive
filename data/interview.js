@@ -168,6 +168,14 @@ const MAGPIC = {
 
 // [매거진, 날짜, 제목, 영상ID(없으면 null), [[버튼 이름, 링크], ...], 인터뷰 전문(선택) {f:"인터뷰 폴더의 txt 파일 이름", src:"출처"}]
 // 매거진은 큰 카드와 아래 인터뷰 목록 두 곳에 나옴 · 인터뷰 없이 화보·촬영 영상만 있으면 끝에 ,null,"메이킹"을 붙여 인터뷰 목록에서 뺌
+// 화보 카드 아래 접히는 인스타그램 목록 — "매체|날짜": [[게시물 코드, 이름]…] · 게시물이 1~2개면 mags의 버튼으로 넣기
+const MAGIG = {
+  "VOGUE KOREA|2026.04": [["DXd-bxTCTEq", "화보 1 (04.23)"], ["DXd-dzMieVL", "화보 영상 (04.23)"], ["DXd-y9IiZp4", "화보 2 (04.23)"]],
+  "COSMOPOLITAN|2026.06월호": [["DYVqJi2JKvI", "마카오 예고 영상 (05.15)"], ["DY0ju5SFHzj", "마카오 화보 (05.27)"], ["DY6kJ97pt8h", "마카오 즐기는 방법 (05.29)"], ["DZCSkkcJfmz", "애프터눈 티 (06.01)"], ["DZE3aymxw5u", "마카오 여행 소감 (06.02)"], ["DZL1s0Jp8WO", "성격 급한 손님 (06.05)"]],
+  "WWD KOREA|2026.06월호": [["DYhNV3bybgK", "커버 1 (05.19)"], ["DYhNOcNyti3", "커버 2 (05.19)"], ["DYio7vakq7b", "화보 (05.20)"], ["DY56951yXCB", "무빙 커버 (05.29)"], ["DZBpWFOyVAu", "패션 필름 (06.01)"]],
+  "ELLE MEN HK|2026.08월호": [["DcScE3iH-Rl", "화보 1 (08.21)"], ["DcScpc8TkM9", "화보 영상 (08.21)"], ["DcSduN4HzsW", "화보 2 (08.21)"]],
+  "COSMOPOLITAN|2026.11월호": [["DejYAEGoJin", "커버 티저 (10.16)"], ["Dep6XsBvr1v", "커버 1 (10.19)"], ["Dep6eqovcud", "커버 2 (10.19)"], ["Dep6i4XPdpB", "커버 3 (10.19)"], ["Dep7EnMv-oV", "무빙 커버 (10.19)"], ["De0OEEqkzoc", "화보 (10.23)"], ["De8X8QElNgU", "촬영 비하인드 (10.26)"], ["DfBXIY9ozrV", "박진영 VS 박진영 (10.28)"]]
+};
 const mags = [
   ["W KOREA","2022.06월호","GOT7 화보 & 멤버별 인터뷰","5Fn_y9zY28c",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2022/05/23/got7-%EA%B0%93%EC%84%B8%EB%B8%90%EC%9D%98-%EB%91%90%EB%B2%88%EC%A7%B8-%EC%B1%95%ED%84%B0/"]]],
   ["FWD THAILAND","2017.12.14","진영 인터뷰 · 춤을 시작한 때와 열정 이야기 · 〈Real People, Real Passion〉 시즌 4","jusbJYCAVl4",[["진영 티저 (12.03)","yt:4Ixy8B9qvKw"]]],
@@ -184,13 +192,13 @@ const mags = [
   ["SINGLES","2014.08월호","다른 아이들, 갓세븐 · GOT7 화보 & 인터뷰","img:https://tbc.imgdl.xcache.kinxcdn.com/cdn001/20161221/717247887_0969.jpg",[["화보 인터뷰 · SINGLES","https://m.singleskorea.com/star/2016/02/610338"]]],
   ["DAZED KOREA","2012.08","JJ Project 화보 촬영 스케치","QAHXuru-0L8",[],null,"메이킹"],
   ["DAZED KOREA","2026.12월호","Tiffany & Co. 커버 · HI CONFUSED 올해의 진영","lXu_fKJfiOk",
-    [["Tiffany 화보 · DAZED","https://dazedkorea.com/2026/11/27/%ec%9a%b0%eb%a6%ac%ec%9d%98-%ec%a7%84%ec%98%81/"],["BH 비하인드 영상","yt:bTEbJrdE_Yc"],["BH 비하인드",BHB("224498728344")]],
+    [["Tiffany 화보 · DAZED","https://dazedkorea.com/2026/11/27/%ec%9a%b0%eb%a6%ac%ec%9d%98-%ec%a7%84%ec%98%81/"],["커버 · DAZED (11.16)","https://www.instagram.com/p/DfyPhkLA-Jd/"],["BH 비하인드 영상","yt:bTEbJrdE_Yc"],["BH 비하인드",BHB("224498728344")]],
     {f:"DAZED_2026.12.txt", src:"DAZED KOREA 2026년 12월호 · 「우리의 진영」 · 인쇄본"}],
   ["COSMOPOLITAN","2026.11월호","커버 화보 · ‘100일의 거짓말’ 인터뷰 · 린드버그","q8NztXND1sk",
     [["커버 기사 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1911501"],["린드버그 화보 · COSMOPOLITAN","https://www.cosmopolitan.co.kr/article/1912571"],["BH 비하인드 영상","yt:KDym2HOWI6w"]],
     {f:"COSMO_2026.11.txt", src:"COSMOPOLITAN KOREA 2026년 11월호 · 「100일의 거짓말 박진영이 안경 쓴 화보 진짜 귀하다」 · 에디터 서지현 · 2026.11.08"}],
   ["ELLE KOREA","2026.11월호","김유정과 1930년대 경성 커플 화보","a598jt5Iv_8",
-    [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1911768"],["BH 비하인드 영상","yt:xSOLgsndAXw"],["BH 비하인드",BHB("224459436359")]],
+    [["화보 기사 · ELLE","https://www.elle.co.kr/article/1911658"],["화보 인터뷰 · ELLE","https://www.elle.co.kr/article/1911768"],["화보 · ELLE (10.21)","https://www.instagram.com/p/DevFOI6Hw60/"],["100일 커플의 거짓말 4가지 · ELLE (10.24)","https://www.instagram.com/p/De3cJyOO1US/"],["BH 비하인드 영상","yt:xSOLgsndAXw"],["BH 비하인드",BHB("224459436359")]],
     {f:"ELLE_2026.11.txt", src:"ELLE KOREA 2026년 11월호 · 「김유정·박진영의 100점 비주얼 합은 거짓말 아닙니다」 · 에디터 전혜진 · 2026.10.31"}],
   ["ELLE MEN HK","2026.08월호","커버 화보 & 인터뷰 · 張弛自若 · 루이 비통","uE0_5mL8zgg",[["티저 · Pop","yt:Xn1Qwn0EOq4"],["화보 영상 · 촬영 감독","https://www.instagram.com/p/Dg2J5JHM9gu/"],["BH 비하인드 영상","yt:Z8NuaYi0W1g"]]],
   ["WWD KOREA","2026.06월호","‘Said & Done’ 커버 화보 & 인터뷰","img:https://cdn.wwdkorea.com/news/photo/202608/20104_300281_2521.jpg",[["화보 인터뷰 · WWD","https://www.wwdkorea.com/news/articleView.html?idxno=20104"],["셀프캠 인사 · WWD","https://www.instagram.com/reel/DYcRQGPSyE8/"],["BH 비하인드",BHB("224310559315")]]],
@@ -212,7 +220,7 @@ const mags = [
   ["W KOREA","2025.05.29","본캐 박진영이 생각하는 ‘미지의 서울’ 이호수의 매력은? · 몰튼 브라운 화보 촬영","Ldn5pVbbepM",[["화보 기사 · W KOREA","https://www.wkorea.com/2025/05/23/%eb%b0%b0%ec%9a%b0-%eb%b0%95%ec%a7%84%ec%98%81%ea%b3%bc-%eb%aa%b0%ed%8a%bc-%eb%b8%8c%eb%9d%bc%ec%9a%b4%ec%9d%98-%ec%96%b4%eb%8a%90-%ec%97%ac%eb%a6%84%eb%82%a0/"],["BH 비하인드 영상","yt:w59GTJACqjs"]]],
   ["MEN NOBLESSE","2025.05","Fill The Blank 인터뷰","GBpgBitR6co",[["화보 인터뷰 · MEN Noblesse","https://www.mennoblesse.com/article/%EC%82%AC%EC%9C%A0%ED%95%98%EB%8A%94-%EC%A7%84%EC%98%81/"],["BH 비하인드 영상","yt:HfF6KGhh5lc"]]],
   ["W KOREA","2025.03월호","노정의와 ‘마녀’ 커플 케미","ecVqZDpFNLE",[["화보 인터뷰 · W KOREA","https://www.wkorea.com/2025/02/22/%EB%84%88%EB%8A%94-%EB%82%98%EC%9D%98-%EA%B5%AC%EC%9B%90-%EB%B0%95%EC%A7%84%EC%98%81%EA%B3%BC-%EB%85%B8%EC%A0%95%EC%9D%98/"],["BH 비하인드 영상","yt:iScFvNm_SNY"]]],
-  ["HARPER'S BAZAAR","2022.10","진영이 추천하는 애정템 (제작비 지원) · 나르시소 로드리게즈 향수","OKymGACmuzU",[]],
+  ["HARPER'S BAZAAR","2022.10","진영이 추천하는 애정템 (제작비 지원) · 나르시소 로드리게즈 향수","OKymGACmuzU",[["화보 · BAZAAR (09.30)","https://www.instagram.com/p/CjHWNDxj9HN/"],["화보 영상 · BAZAAR (10.06)","https://www.instagram.com/p/CjXAYY7umBS/"]]],
   ["DAZED KOREA","2022.08월호","‘유미의 세포들2’ 화보 영상 · 인사 영상","8dpHl5Cs9Ew",[["인사 영상","yt:v_315EXB1HI"],["화보 인터뷰 · DAZED","https://dazedkorea.com/2022/07/21/%ec%a7%84%ec%98%81%ec%9d%b4-%ea%b3%b5%ec%83%81%ed%95%98%eb%8a%94-%ea%b0%80%ec%b9%98%ea%b4%80%ec%9d%80-%ec%9e%90%ea%b7%b9%ec%a0%81%ec%9d%b4%ec%a7%80-%ec%95%8a%ea%b3%a0-%eb%8b%ac%eb%a6%ac-%eb%ac%b4/"]]],
   ["ARENA HOMME+","2022.08월호","진영은 어떤 소모임 세포를 가지고 있을까?","wDoUpBYBivI",[["화보 인터뷰 · ARENA","https://www.arenakorea.com/news/articleView.html?idxno=51494"]]],
   ["CINE21","2022.08 · 제1369호","#21아이덴티티 · ‘유미의 세포들2’","fhduNH7Q4D4",[["인터뷰 기사 · CINE21","https://cine21.com/news/view/?mag_id=100737"]]],
@@ -221,7 +229,7 @@ const mags = [
   ["ELLE KOREA","2022.07월호","김고은과 윰밥 커플 연애상담소","NIrSveTYapE",[["화보 기사 · ELLE","https://www.elle.co.kr/article/67256"],["레트로 화보 · ELLE","https://www.elle.co.kr/article/67629"],["BH 비하인드 영상","yt:zfgbeoKtxRY"],["BH 비하인드",BHB("223752402130")]]],
   ["MARIE CLAIRE","2022.06","밸런스 게임","Jtwx8qNsvQA",[["화보 인터뷰 · MARIE CLAIRE","https://www.marieclairekorea.com/celebrity/2022/05/park-jin-young/"],["BH 비하인드",BHB("223752402065")]]],
   ["SINGLES","2022.04","모스키노와 함께한 진영의 스윗한 하루 · 토이2 버블검 향수","HsQeIZoYAnw",[],null,"메이킹"],
-  ["TMRW","2021.12","tmrw 스페셜 에디션 커버 화보 · The Last Christmas","fWLe4YjlL3U",[["커버 · 진영","https://www.instagram.com/p/CW-xQAmBfk4/"],["BH 비하인드",BHB("223752401366")]],null,"메이킹"],
+  ["TMRW","2021.12","tmrw 스페셜 에디션 커버 화보 · The Last Christmas","fWLe4YjlL3U",[["커버 · 진영","https://www.instagram.com/p/CW-xQAmBfk4/"],["커버 · tmrw (12.02)","https://www.instagram.com/p/CW-s0kRocJh/"],["BH 비하인드",BHB("223752401366")]],null,"메이킹"],
   ["SINGLES","2021.12월호","‘유미의 세포들’ 비하인드 · 싱터뷰 · 모스키노 토이2 향수","XEPzz2cnOdI",[["화보 인터뷰 · SINGLES","https://m.singleskorea.com/star/2021/11/712670"],["BH 비하인드 영상","yt:kZPakbF5z8s"]]],
   ["W KOREA","2021.04","극한의 밸런스 게임","5FqEbuL2XaQ",[["화보 인터뷰 · W KOREA (2021.03)","https://www.wkorea.com/2021/03/28/%EB%81%9D%EC%9D%98-%EC%8B%9C%EC%9E%91-%EC%A7%84%EC%98%81/"],["BH 비하인드","https://www.instagram.com/p/CM_zAWSBCu9/"]]],
   ["W KOREA","2020.02","갓세븐(GOT7) 진영, 팬들의 사랑을 느낀 #W짤터뷰 ♥ 아가새들 모두 모여라!","zUlqqhu91Wk",[]],
@@ -230,7 +238,7 @@ const mags = [
   ["韓流ぴあ","2023.04월호","표지 화보 촬영 비하인드 (일본)","it7Dvs-b4VY",[],null,"메이킹"],
   ["HIGH CUT","2017.03.06","지우와 함께한 〈눈발〉 화보","img:https://www.instagram.com/p/BRSyDkcDhQC/media/?size=l#top",[["화보 · HIGH CUT","https://www.instagram.com/p/BRSyDkcDhQC/"]]],
   ["CECI","2017.03월호","진영 화보","img:https://img-store.theqoo.net/quVqY.jpg",[["화보 모음 · 더쿠","https://theqoo.net/jinyoung/1015918032"]]],
-  ["GRAZIA","2018.07","화보 메이킹 필름","Z-xeDuNJkn4",[],null,"메이킹"]
+  ["GRAZIA","2018.07","화보 메이킹 필름","Z-xeDuNJkn4",[["5자 토크 · GRAZIA (06.19)","https://www.instagram.com/p/BkL_dRMHnz_/"]],null,"메이킹"]
 ];
 
 // 매거진 화보가 아닌 언론 인터뷰 기사

@@ -690,15 +690,15 @@ const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=a6a0ad0b"></script>
-<script src="data/film.js?v=bee52f5a"></script>
-<script src="data/interview.js?v=17fb8805"></script>
+<script src="data/film.js?v=96b3bdd6"></script>
+<script src="data/interview.js?v=5e4f41c9"></script>
 <script src="data/official.js?v=5dd18370"></script>
 <script src="data/concerts.js?v=f4459987"></script>
 <script src="data/awards.js?v=977fee53"></script>
 <script src="data/profile.js?v=25f739a8"></script>
-<script src="data/picks.js?v=7262acd2"></script>
+<script src="data/picks.js?v=7e68c0ff"></script>
 <script src="data/recv.js?v=68ba29bc"></script>
-<script src="data/en.js?v=8d2ac1be"></script>
+<script src="data/en.js?v=70ce87de"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -921,6 +921,7 @@ async function togIV(btn,f){
   box.hidden = false; card.classList.add('ivopen'); btn.textContent='📖 접기';
   card.scrollIntoView({behavior:'smooth', block:'start'});
 }
+const magIg = k => (k=MAGIG[k]) ? `<details class="epfold" onclick="event.stopPropagation()"><summary>인스타그램 ${k.length}개</summary><div class="eplist col">${k.map(p=>`<a href="https://www.instagram.com/p/${p[0]}/" target="_blank" rel="noopener">${p[1]} ↗</a>`).join('')}</div></details>` : '';
 // 큰 카드에는 인터뷰 전문 버튼을 넣지 않음 (전문은 아래 인터뷰 목록에서)
 $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
   // v가 'img:주소'면 영상 대신 화보 사진을 썸네일로 쓰고, 누르면 첫 번째 기사 링크로 이동
@@ -931,7 +932,7 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
       : `<a class="mini" href="${l[1]}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${LI(l[1])}${l[0]} ↗</a>`).join('');
     return `<div class="vc${go?'':' nolink'}" onclick="${go?`window.open('${go}','_blank','noopener')`:''}">
     <div class="th photo"><img src="${im}" alt="${mag} ${ttl} 화보" loading="lazy" referrerpolicy="no-referrer"><span class="pbadge">PHOTO</span></div><div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    ${lk2?`<div class="btns">${lk2}</div>`:''}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}</div></div>`;
+    ${lk2?`<div class="btns">${lk2}</div>`:''}${magIg(mag+'|'+dt)}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}</div></div>`;
   }
   const lk = links.map(l=>l[1].startsWith('yt:')
     ? `<button class="mini" onclick="event.stopPropagation();openM('${l[1].slice(3)}','${JQ(mag)} · ${JQ(l[0])}')">${YTI}${l[0]}</button>`
@@ -941,7 +942,7 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
     : `<div class="th nov"><span>${mag}</span></div>`;
   return `<div class="vc${v?'':' nolink'}" ${v?`onclick="openM('${v}','${JQ(mag)} · ${JQ(ttl)}')"`:''}>
     ${thumb}<div class="bd"><span class="yr">${dt} · ${mag}</span><span class="nm">${ttl}</span>
-    ${lk?`<div class="btns">${lk}</div>`:''}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}</div></div>`;
+    ${lk?`<div class="btns">${lk}</div>`:''}${magIg(mag+'|'+dt)}${sumBox(isum([...links.map(l=>l[1]),iv?iv.f:'']))}</div></div>`;
 }).join('');
 
 // th: 썸네일 칸을 붙일 때 사진이 없으면 보일 이름
@@ -1307,6 +1308,7 @@ const EN_PATTERNS = [
   [/^(작사|작곡) (\d+)곡$/, (m,a,n) => `${a==='작사'?'Lyrics':'Music'} ${n} songs`],
   [/^영상 목록 (\d+)편$/, 'Video list ($1)'],
   [/^팬캠 영상목록 (\d+)편$/, 'Fancam list ($1)'],
+  [/^인스타그램 (\d+)개$/, 'Instagram ($1)'],
   [/^총 (\d+)편$/, '$1 episodes'],
   [/^(#[\d-]+) ([^·]+) \+ ([^·]+)$/, (m,n,a,b) => `${n} ${enLook(a)||a} + ${enLook(b)||b}`],      // GOT2DAY 회차: "#03 잭슨 + 진영"
   [/^([\d.]+) ([가-힣]+)$/, (m,a,b) => { const e = enLook(b); return e ? `${a} ${e}` : null; }],      // 공연 직캠: "2025.01.31 서울"
@@ -1340,6 +1342,7 @@ const EN_PATTERNS = [
   [/^(미니|정규) (\d+)집( 리패키지| 스페셜 에디션)?$/, (m,a,n,x) => `${ORD(+n)} ${a==='미니'?'Mini ':''}Album${x?(x.includes('리')?' Repackage':' Special Edition'):''}`],
   [/^싱글 (\d+(?:st|nd|rd|th))( \(일본 데뷔\))?$/, (m,a,b) => `${a} Single${b?' (Japan debut)':''}`],
   [/^(.+) OST$/, (m,a) => EN_WORKS[a] ? `${EN_WORKS[a]} OST` : null],
+  [/^(.+) \((\d\d\.\d\d)\)$/, (m,a,d) => { const e = enLook(a); return e ? `${e} (${d})` : null; }],   // 이름 뒤 날짜: "무빙 커버 (10.19)"
   [/^(.+) 비하인드$/, (m,a) => { const e = enLook(a); return e ? `${e} behind` : null; }],
   [/^(.*?) ?(공식 티저|메인 예고편|메인 예고|공식 클립|공식 예고편)$/, (m,a,b) => {          // 카드 출처: "tvN DRAMA 공식 티저"
     const pre = a ? (/[가-힣]/.test(a) ? enLook(a) : a) : '';
