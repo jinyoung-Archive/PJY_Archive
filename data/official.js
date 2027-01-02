@@ -200,6 +200,7 @@ const bhyt = [
 
 // BH 네이버 블로그 [글 번호, 날짜, 제목, 대표 사진 주소] · 사진 주소는 m.blog.naver.com/bhent/글번호 의 og:image · 없으면 빈자리로 나와요
 const bh = [
+  ["224536419183","2027.01.02","매일두유 BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjEyMzBfNTYg/MDAxNzk4NTk1OTI3NDkz.ZMbCz-BTlkuBvJZE2Z4VhiJAR6pGdqcq8Qj775QTPwMg.o5fO7qwVS5Nj-tvVJsX48e6zsQCr0QfnfYM9JAK1_aog.JPEG/1.jpg?type=w2"],
   ["224498728344","2026.11.30","DAZED X Tiffany & Co. BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjExMzBfMjIw/MDAxNzk2MDM1MzMyNjMw.g23YrXybbvj6nsfhzuYKZKvjOtKgSTS12lcMY4L3c7kg.6VeKa7uY_Gwl5WNFPAHEVfK52C1bNrovB01gitxtEBcg.JPEG/1.jpg?type=w2"],
   ["224490050602","2026.11.24","'CODE#' VCR BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjExMjNfMTQz/MDAxNzk1Mzk5MzM5NTgx.NlN5o6MGGz-B0Yd0dHcK_M2WgjuEz5-0QRCNm5NXHZMg.krP2aFzFBcWiukqaPFr4_XSBhFQ26WAITPgsamIeMSYg.JPEG/1.jpg?type=w2"],
   ["224459436359","2026.11.01","ELLE BHIND SHOOT","https://blogthumb.pstatic.net/MjAyNjEwMzBfMjMx/MDAxNzkzMzYwMjI5Njk3.gC18sBhABSKWn7xUIAl0acbDWIBlEYcRmoms2D9VVcUg.oWNcX6XhsDvYB2Gwk2smrT22gek8Pmn9BmSwJuEl2UMg.JPEG/1.jpg?type=w2"],
@@ -231,6 +232,7 @@ const bh = [
 ];
 
 const bhig = [
+  ["DhrQP14D9QL", "2027.01.02", "비하인드", "사진", "BHIND SHOOT · 매일두유 광고 촬영 현장"],
   ["Dhm3v-TD1RD", "2026.12.31", "소식", "영상", "A Wishful 2027 · 진영의 새해 첫 곡 〈행운을 빌어 줘〉 (BH 배우 단체)", "images/ig/Dhm3v-TD1RD.jpg", 11],
   ["DhfIcSaBXra", "2026.12.27", "비하인드", "영상", "최유리 콘서트 2026 머무름 ENCORE 게스트 무대 비하인드"],
   ["Dhaic3lH0o_", "2026.12.26", "음악·공연", "사진", "1st 콘서트 투어 CODE# IN TAIPEI"],
