@@ -170,6 +170,7 @@ const MAGPIC = {
 // 매거진은 큰 카드와 아래 인터뷰 목록 두 곳에 나옴 · 인터뷰 없이 화보·촬영 영상만 있으면 끝에 ,null,"메이킹"을 붙여 인터뷰 목록에서 뺌
 // 화보 카드 아래 접히는 인스타그램 목록 — "매체|날짜": [[게시물 코드, 이름]…] · 게시물이 1~2개면 mags의 버튼으로 넣기
 const MAGIG = {
+  "W KOREA|2025.05.29": [["DJ-7zVNPCKe", "디지털 커버 (05.23)"], ["DJ_F__LvxRl", "화보 (05.23)"], ["DKMQ5V_vzT9", "화보 영상 (05.28)"], ["DK52XPXPZ5f", "BH 비하인드 (06.15)"]],
   "VOGUE KOREA|2026.04": [["DXd-bxTCTEq", "화보 1 (04.23)"], ["DXd-dzMieVL", "화보 영상 (04.23)"], ["DXd-y9IiZp4", "화보 2 (04.23)"]],
   "COSMOPOLITAN|2026.06월호": [["DYVqJi2JKvI", "마카오 예고 영상 (05.15)"], ["DY0ju5SFHzj", "마카오 화보 (05.27)"], ["DY6kJ97pt8h", "마카오 즐기는 방법 (05.29)"], ["DZCSkkcJfmz", "애프터눈 티 (06.01)"], ["DZE3aymxw5u", "마카오 여행 소감 (06.02)"], ["DZL1s0Jp8WO", "성격 급한 손님 (06.05)"]],
   "WWD KOREA|2026.06월호": [["DYhNV3bybgK", "커버 1 (05.19)"], ["DYhNOcNyti3", "커버 2 (05.19)"], ["DYio7vakq7b", "화보 (05.20)"], ["DY56951yXCB", "무빙 커버 (05.29)"], ["DZBpWFOyVAu", "패션 필름 (06.01)"]],
@@ -232,6 +233,9 @@ const mags = [
   ["TMRW","2021.12","tmrw 스페셜 에디션 커버 화보 · The Last Christmas","fWLe4YjlL3U",[["커버 · 진영","https://www.instagram.com/p/CW-xQAmBfk4/"],["커버 · tmrw (12.02)","https://www.instagram.com/p/CW-s0kRocJh/"],["BH 비하인드",BHB("223752401366")]],null,"메이킹"],
   ["SINGLES","2021.12월호","‘유미의 세포들’ 비하인드 · 싱터뷰 · 모스키노 토이2 향수","XEPzz2cnOdI",[["화보 인터뷰 · SINGLES","https://m.singleskorea.com/star/2021/11/712670"],["BH 비하인드 영상","yt:kZPakbF5z8s"]]],
   ["W KOREA","2021.04","극한의 밸런스 게임","5FqEbuL2XaQ",[["화보 인터뷰 · W KOREA (2021.03)","https://www.wkorea.com/2021/03/28/%EB%81%9D%EC%9D%98-%EC%8B%9C%EC%9E%91-%EC%A7%84%EC%98%81/"],["BH 비하인드","https://www.instagram.com/p/CM_zAWSBCu9/"]]],
+  ["ELLE KOREA","2020.11","톰 포드 뷰티 · 센슈얼 홀리데이","img:https://www.instagram.com/p/CHyw0wVDovd/media/?size=l",[["센슈얼 홀리데이 · ELLE (11.20)","https://www.instagram.com/p/CHyw0wVDovd/"],["센슈얼 홀리데이 · ELLE (12.02)","https://www.instagram.com/p/CISZnL1DL_C/"]],null,"메이킹"],
+  ["VOGUE KOREA","2020.04","톰 포드 뷰티 · 뷰티 필름","img:https://www.instagram.com/p/B_B-y98HL4w/media/?size=l",[["뷰티 필름 · VOGUE (04.16)","https://www.instagram.com/p/B_B-y98HL4w/"]],null,"메이킹"],
+  ["W KOREA","2020.02","톰 포드 뷰티 · 향수 〈로즈 프릭〉 뷰티 필름","img:images/ad/B8DI9qeHLum.jpg",[["뷰티 필름 · W KOREA (02.02)","https://www.instagram.com/p/B8DI9qeHLum/"],["진영 · W KOREA (02.02)","https://www.instagram.com/p/B8EPoV6BSes/"],["촬영 현장 · W KOREA (02.26)","https://www.wkorea.com/2020/02/26/%EC%A7%84%EC%98%81%EC%9D%98-pink-fatal/"]],null,"메이킹"],
   ["W KOREA","2020.02","갓세븐(GOT7) 진영, 팬들의 사랑을 느낀 #W짤터뷰 ♥ 아가새들 모두 모여라!","zUlqqhu91Wk",[]],
   ["ALLURE KOREA","2019.02","‘사이코메트리 그녀석’ 화보 영상","S6e1TEXvO5g",[["화보 인터뷰 · ALLURE","https://www.allurekorea.com/2019/02/21/flash/"]]],
   ["MEN NOBLESSE","2021.09월호","다재다능한 ‘진영’ · 티파니앤코 화보 (9/10월호)","img:https://noblesse.com/wp-content/uploads/2025/12/1e6efd58a521d351.jpg",[["화보 인터뷰 · NOBLESSE","https://noblesse.com/%eb%8b%a4%ec%9e%ac%eb%8b%a4%eb%8a%a5%ed%95%9c-%ec%a7%84%ec%98%81/"],["화보 · MEN NOBLESSE","https://www.instagram.com/p/CTQhhzqP_Co/"]]],
