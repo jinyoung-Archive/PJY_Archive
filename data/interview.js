@@ -171,7 +171,7 @@ const MAGPIC = {
 // 화보 카드 아래 접히는 인스타그램 목록 — "매체|날짜": [[게시물 코드, 이름]…] · 게시물이 1~2개면 mags의 버튼으로 넣기
 const MAGIG = {
   "W KOREA|2025.05.29": [["DJ-7zVNPCKe", "디지털 커버 (05.23)"], ["DJ_F__LvxRl", "화보 (05.23)"], ["DKMQ5V_vzT9", "화보 영상 (05.28)"], ["DK52XPXPZ5f", "BH 비하인드 (06.15)"]],
-  "VOGUE KOREA|2026.04": [["DXd-bxTCTEq", "화보 1 (04.23)"], ["DXd-dzMieVL", "화보 영상 (04.23)"], ["DXd-y9IiZp4", "화보 2 (04.23)"]],
+  "VOGUE KOREA|2026.04": [["DXd-bxTCTEq", "화보 1 (04.23)"], ["DXd-dzMieVL", "화보 영상 (04.23)"], ["DXd-y9IiZp4", "화보 2 (04.23)"], ["DXeFYChFLBu", "화보 · 템퍼 (04.23)"], ["DXgjWFUFOpw", "화보 · 템퍼 (04.24)"], ["DXeFXzDT62E", "BH 비하인드 (04.23)"]],
   "COSMOPOLITAN|2026.06월호": [["DYVqJi2JKvI", "마카오 예고 영상 (05.15)"], ["DY0ju5SFHzj", "마카오 화보 (05.27)"], ["DY6kJ97pt8h", "마카오 즐기는 방법 (05.29)"], ["DZCSkkcJfmz", "애프터눈 티 (06.01)"], ["DZE3aymxw5u", "마카오 여행 소감 (06.02)"], ["DZL1s0Jp8WO", "성격 급한 손님 (06.05)"]],
   "WWD KOREA|2026.06월호": [["DYhNV3bybgK", "커버 1 (05.19)"], ["DYhNOcNyti3", "커버 2 (05.19)"], ["DYio7vakq7b", "화보 (05.20)"], ["DY56951yXCB", "무빙 커버 (05.29)"], ["DZBpWFOyVAu", "패션 필름 (06.01)"]],
   "ELLE MEN HK|2026.08월호": [["DcScE3iH-Rl", "화보 1 (08.21)"], ["DcScpc8TkM9", "화보 영상 (08.21)"], ["DcSduN4HzsW", "화보 2 (08.21)"]],
