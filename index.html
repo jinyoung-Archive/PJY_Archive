@@ -138,6 +138,7 @@ h3.sub::before{content:"";width:8px;height:8px;border-radius:50%;background:var(
 .play::before{content:"";border-left:11px solid var(--deep);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
 .th.photo{overflow:hidden}
 .th.photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.th.photo img[src$="#top"]{object-position:center top}   /* 사진 주소 끝에 #top을 붙이면 위쪽부터 보임 */
 .th .pbadge{position:absolute;left:10px;bottom:10px;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:2px 7px;z-index:1}
 .th.nov{background:linear-gradient(135deg,var(--bg2),var(--pink));display:grid;place-items:center}
 .th.nov::after{display:none}
@@ -517,7 +518,7 @@ footer{padding:56px 20px 48px;word-break:keep-all;text-align:center;font-size:12
     <span class="chip"><b>생일</b><span>1994. 9. 22 <span id="age"></span></span></span>
     <span class="chip"><b>출생</b>경상남도 진해시 용원동 (현 창원시)</span>
     <span class="chip"><b>별명</b><span class="nick"><span><i>녕긔, 녕긔탱긔</i><small>(NO.1 보다는 ONLY 1 이라서 좋아하는 별명)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크','',48)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('CsNcCgv6u3E','섹션TV 연예통신 2017.04.23 · 좋아하는 별명','',75)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
-    <span class="chip"><b>공식 캐릭터</b><span class="nick"><span><i>녕터리 · 녕복이</i></span></span></span>
+    <span class="chip"><b>공식 캐릭터</b><span class="nick"><span><i>녕터리 · 녕복이</i> <a class="mini" href="https://www.instagram.com/nyeongboki_jr/" target="_blank" rel="noopener" aria-label="녕복이 인스타그램 @nyeongboki_jr" title="녕복이 인스타그램 @nyeongboki_jr"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><use href="#igp"/></svg>↗</a> <a class="mini" href="https://x.com/Nyeongboki_jr" target="_blank" rel="noopener" aria-label="녕복이 X @Nyeongboki_jr" title="녕복이 X @Nyeongboki_jr"><svg class="igi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>↗</a></span></span></span>
     <span class="chip mid"><b>시그니처 표정</b><span class="nick"><span><i>ㅍㅅㅍ</i></span></span></span>
     <span class="chip"><b>MBTI</b><span class="nick"><span><i>ISFJ</i><small>(잠시 ENFJ였던 적 있음)</small> <button class="mini" aria-label="유튜브 영상 보기" title="유튜브" onclick="openM('K0CGqyP3DuY','마리끌레르 2022.11 · 프로필 팩트체크','',168)"><svg class="yti" viewBox="0 0 24 17" aria-hidden="true"><path fill="#FF0000" d="M23.5 2.66A3 3 0 0 0 21.38.53C19.5 0 12 0 12 0S4.5 0 2.62.53A3 3 0 0 0 .5 2.66C0 4.55 0 8.5 0 8.5s0 3.95.5 5.84a3 3 0 0 0 2.12 2.13C4.5 17 12 17 12 17s7.5 0 9.38-.53a3 3 0 0 0 2.12-2.13C24 12.45 24 8.5 24 8.5s0-3.95-.5-5.84z"/><path fill="#fff" d="M9.55 12.14V4.86L15.82 8.5z"/></svg></button></span></span></span>
     <span class="chip"><b>팬 호칭</b><span class="nick"><span><i>아가새</i><small>(아이갓세븐),</small> <i>녕수니, 녕순이</i><small>(진영이는 꿋꿋이 녕순이라고 부름)</small></span></span></span>
@@ -689,15 +690,15 @@ const BHB = id => `https://blog.naver.com/bhent/${id}`;
 const TW = id => `https://pbs.twimg.com/media/${id}.jpg?name=small`;
 </script>
 <script src="data/music.js?v=a6a0ad0b"></script>
-<script src="data/film.js?v=333cd77b"></script>
-<script src="data/interview.js?v=e2e42c33"></script>
-<script src="data/official.js?v=8fe925db"></script>
+<script src="data/film.js?v=bee52f5a"></script>
+<script src="data/interview.js?v=17fb8805"></script>
+<script src="data/official.js?v=5dd18370"></script>
 <script src="data/concerts.js?v=f4459987"></script>
-<script src="data/awards.js?v=b30ba300"></script>
+<script src="data/awards.js?v=977fee53"></script>
 <script src="data/profile.js?v=25f739a8"></script>
-<script src="data/picks.js?v=13aef352"></script>
+<script src="data/picks.js?v=7262acd2"></script>
 <script src="data/recv.js?v=68ba29bc"></script>
-<script src="data/en.js?v=9afdf3ad"></script>
+<script src="data/en.js?v=8d2ac1be"></script>
 <script>
 const YTE = id => `https://www.youtube-nocookie.com/embed/${id}`;
 const TH = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
@@ -945,15 +946,15 @@ $('#mags').innerHTML = mags.map(([mag,dt,ttl,v,links,iv])=>{
 
 // th: 썸네일 칸을 붙일 때 사진이 없으면 보일 이름
 // 기사 주소가 비어 있고 {f,src}(인터뷰 전문)가 있으면 링크 대신 '인터뷰 전문' 버튼을 붙임
-const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), vb=a.find(x=>x&&x.yt), X=a.slice(5).filter(x=>typeof x==='string'), isI=x=>/^(https?:|images\/)/.test(x), im=X.find(isI), sm=X.find(x=>x&&!isI(x)), yt=/^yt:/.test(a[4])?a[4].slice(3):'', go=yt?'':a[4]; // 주소가 'yt:영상ID'면 팝업 재생
-  const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="${yt?`openM('${yt}','${JQ(a[3])} · ${JQ(a[2])}')`:`this.querySelector('.ivb').click()`}"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${yt?'<span class="play"></span>':''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:yt?YTI+a[3]:a[3]}</small>${iv||vb?`<span class="btns">${vb?`<button class="mini" onclick="event.preventDefault();event.stopPropagation();openM('${vb.yt}','${JQ(a[3])} · ${JQ(vb.l)}')">${YTI}${vb.l}</button>`:''}${iv?ivBtn(iv):''}</span>`:''}</span></${go?'a':'div'}>`;
+const artHTML = (a,th) => { const iv=a.find(x=>x&&x.f), vb=a.find(x=>x&&x.yt), ub=a.find(x=>x&&x.u), X=a.slice(5).filter(x=>typeof x==='string'), isI=x=>/^(https?:|images\/)/.test(x), im=X.find(isI), sm=X.find(x=>x&&!isI(x)), yt=/^yt:/.test(a[4])?a[4].slice(3):'', go=yt?'':a[4]; // 주소가 'yt:영상ID'면 팝업 재생
+  const l = `<${go?`a class="ar${th?' wth':''}" href="${go}" target="_blank" rel="noopener"`:`div class="ar${th?' wth':''}" style="cursor:pointer" onclick="${yt?`openM('${yt}','${JQ(a[3])} · ${JQ(a[2])}')`:`this.querySelector('.ivb').click()`}"`}>${th?`<span class="arth"><i>${th}</i>${im?`<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${yt?'<span class="play"></span>':''}</span>`:''}<span class="dt">${a[0]}</span><span class="tx">${a[1]?`<span class="tag">${a[1]}</span>`:''}${a[2]}<small>${go?`${LI(go)}${a[3]} ↗`:yt?YTI+a[3]:a[3]}</small>${iv||vb||ub?`<span class="btns">${ub?`<button class="mini" onclick="event.preventDefault();event.stopPropagation();window.open('${ub.u}','_blank','noopener')">${LI(ub.u)}${ub.l} ↗</button>`:''}${vb?`<button class="mini" onclick="event.preventDefault();event.stopPropagation();openM('${vb.yt}','${JQ(a[3])} · ${JQ(vb.l)}')">${YTI}${vb.l}</button>`:''}${iv?ivBtn(iv):''}</span>`:''}</span></${go?'a':'div'}>`;
   // 요약 HTML이 있거나 ISUM에 요약이 있으면 '인터뷰 요약' 펼치기 칸을 붙임
   const h = sm || isum([go,iv?iv.f:''].filter(Boolean));
   return h||iv ? `<div class="arw">${l}${h?`<details class="arsum"><summary>인터뷰 요약</summary>${h}${SUMEND}</details>`:''}${ivBox(iv)}</div>` : l; };
 // 매거진 화보 인터뷰를 언론 인터뷰와 같은 줄로 바꿈: 인터뷰 기사가 있으면 기사로, 없으면 전문, 그것도 없으면 영상 팝업
 const magArt = ([mag,dt,ttl,v,links,iv]) => {
   const L = links.filter(l=>/^http/.test(l[1])&&!/blog\.naver|instagram/.test(l[1])), A = L.find(l=>/인터뷰/.test(l[0]))||L[0], T = links.find(l=>/^yt:/.test(l[1])&&/터뷰/.test(l[0]));
-  return [dt, /화보/.test(ttl+links.map(l=>l[0]))?'화보':'인터뷰', ttl, mag, A?A[1]:iv?'':T?T[1]:'yt:'+v,
+  return [dt, /화보/.test(ttl+links.map(l=>l[0]))?'화보':'인터뷰', ttl, mag, A?A[1]:iv?'':T?T[1]:v.startsWith('img:')?(links[0]||['',''])[1]:'yt:'+v,
     MAGPIC[v]||(v.startsWith('img:')?v.slice(4):`https://i.ytimg.com/vi/${v}/mqdefault.jpg`), isum([...links.map(l=>l[1]),iv?iv.f:'']), iv]; };
 // 인터뷰 목록 = 매거진 + 언론, 날짜순 (날짜 없는 월호는 그 달의 맨 뒤)
 const ivDay = d => d.match(/^\d{4}\.\d{2}(\.\d{2})?/)[0];
@@ -981,14 +982,15 @@ function renderBL(){
 }
 renderBL();
 let bhtab='진영 유튜브', bhcat='전체', bhlim=20;
-const YTSRC={'진영 유튜브':pjyyt,'BH 유튜브':bhyt,'BH 인스타':bhig,'GOT7 유튜브':g7yt,'JYPACTORS 인스타':jypig};
+const YTSRC={'진영 유튜브':pjyyt,'BH 유튜브':bhyt,'BH 인스타':bhig,'녕복이 인스타':nyig,'GOT7 유튜브':g7yt,'JYPACTORS 인스타':jypig};
 const YTLNK={'진영 유튜브':'<a href="https://www.youtube.com/@jinyounggg" target="_blank" rel="noopener">박진영 PJY 유튜브 채널 ↗</a>',
   'BH 인스타':'<a href="https://www.instagram.com/bhent_official/" target="_blank" rel="noopener">'+IGI+'@bhent_official ↗</a>',
   'GOT7 유튜브':'<a href="https://www.youtube.com/@GOT7_isourname" target="_blank" rel="noopener">GOT7 공식 유튜브 채널 ↗</a>',
+  '녕복이 인스타':'<a href="https://www.instagram.com/nyeongboki_jr/" target="_blank" rel="noopener">'+IGI+'@nyeongboki_jr ↗</a><a href="https://x.com/Nyeongboki_jr" target="_blank" rel="noopener">X @Nyeongboki_jr ↗</a><span class="ytnote">박진영 공식 캐릭터 녕복이 & jr. 계정입니다</span>',
   'JYPACTORS 인스타':'<a href="https://www.instagram.com/jypactors_official/" target="_blank" rel="noopener">'+IGI+'@jypactors_official ↗</a><span class="ytnote">BH 이적 전 소속사(2015~2020) · 지금은 업데이트되지 않는 계정입니다</span>',
   'BH 유튜브':'<a href="https://www.youtube.com/@bhent" target="_blank" rel="noopener">BH 유튜브 채널 ↗</a><a href="https://www.youtube.com/playlist?list=PLl5Op18rRk4guWuyeHIR9VY983HG9B-ZD" target="_blank" rel="noopener">BH ParkJinYoung 재생목록 (공식) ↗</a><a href="https://www.youtube.com/playlist?list=PLN8B_uQlGnKQ" target="_blank" rel="noopener">BH ParkJinYoung 재생목록 (아카이브) ↗</a>'};
 function renderBH(){
-  const n=['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','GOT7 유튜브','JYPACTORS 인스타'], Y=YTSRC[bhtab];
+  const n=['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','녕복이 인스타','GOT7 유튜브','JYPACTORS 인스타'], Y=YTSRC[bhtab];
   $('#bhtabs').innerHTML = n.map(k=>`<button class="tab ${k===bhtab?'on':''}" onclick="bhtab='${k}';bhcat='전체';bhlim=20;renderBH()">${k}</button>`).join('');
   $('#bhyt-wrap').style.display = Y ? '' : 'none';
   $('#bhbl-wrap').style.display = bhtab==='BH 블로그' ? '' : 'none';
@@ -1194,7 +1196,7 @@ const SUBNAV = {
   film: ['드라마','영화','광고 · 홍보','브랜드 행사','뮤직비디오','방송 예능, MC','유튜브','라디오','오디오북'].filter(k=>film[k]),
   interview: [...document.querySelectorAll('#interview h3.sub')].map(h=>h.textContent),
   concert: Object.keys(concerts),
-  bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','GOT7 유튜브','JYPACTORS 인스타'],
+  bh: ['진영 유튜브','BH 유튜브','BH 인스타','BH 블로그','진영 버블','녕복이 인스타','GOT7 유튜브','JYPACTORS 인스타'],
   awards: ['전체','수상','후보','시상'],
   picks: Object.keys(picks),
   recv: RTABS.length>1 ? RTABS : [],

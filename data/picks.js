@@ -5,6 +5,8 @@
 // 넷째 칸 '출처 링크'가 같은 유튜브 영상이면 그 주소(말한 시간 포함)를 씀 · 주소가 ''이면 넷째 칸 링크를 그대로 씀
 // ★ 새 인터뷰·영상에서 추천작을 넣을 때는 여기에 출처도 한 줄 추가하고, 화보 & 인터뷰 탭에도 그 기사가 있는지 확인
 const PSRC = [
+  [/〈맥스무비〉 2017\.04/, "https://theqoo.net/total/1022200944"],
+  [/〈들어봐! 유리의 숲 2〉 EP\.01 \(2026\.05\.29\)/, "https://www.youtube.com/watch?v=0DaB2xalsVs&t=2226s"],
   [/BH 〈A Wishful 2027〉 \(2026\.12\.31\)/, "https://www.instagram.com/p/Dhm3v-TD1RD/?img_index=11"],
   [/〈W KOREA〉 짤터뷰 \(2020\.02\)/, "https://www.youtube.com/watch?v=zUlqqhu91Wk"],
   [/V LIVE 〈책읽는 남자〉 \(2016\.02\)/, ""],
@@ -152,7 +154,7 @@ const picks = {
     ["나의 사랑 나의 신부", "", "2014"],
     ["나를 찾아줘", "Gone Girl", "2014", "", "", "〈나일론〉 2014.12 — 최근에 본 영화 중 최고"],
     ["위대한 개츠비", "The Great Gatsby", "2013", "", "", "〈하이컷〉 (2014) · 〈그라치아〉 2014.12 — 해보고 싶은 파티로 꼽은 장면"],
-    ["언어의 정원", "言の葉の庭", "2013"],
+    ["언어의 정원", "言の葉の庭", "2013", "", "", "〈맥스무비〉 2017.04"],
     ["어바웃 타임", "About Time", "2013", "https://www.youtube.com/watch?v=yPdMqs-LUok&t=1578s", "", "V LIVE 〈RADIO APART〉 (2019.07)"],
     ["신세계", "", "2013", "", "", "〈더스타〉 2017.08 (JJ Project)"],
     ["숨바꼭질", "", "2013"],
@@ -172,7 +174,7 @@ const picks = {
     ["불꽃처럼 나비처럼", "", "2009"],
     ["동사서독", "東邪西毒", "2009", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — “너무 보고 싶은데” 아직 못 본 영화"],
     ["점퍼", "Jumper", "2008", "https://www.allurekorea.com/2019/02/21/flash/", "", "〈얼루어〉 2019.02 — 어릴 때 꿈꾼 초능력, 순간이동"],
-    ["다크 나이트", "The Dark Knight", "2008", "https://www.youtube.com/watch?v=E1DcNpBpwyI&t=1825s", "", "〈백은하의 주고받고〉 2026.11 — 좋아하는 배우 히스 레저"],
+    ["다크 나이트", "The Dark Knight", "2008", "https://www.youtube.com/watch?v=E1DcNpBpwyI&t=1825s", "", "〈맥스무비〉 2017.04 · 〈백은하의 주고받고〉 2026.11 — 좋아하는 배우 히스 레저"],
     ["고死: 피의 중간고사", "", "2008"],
     ["본 얼티메이텀", "The Bourne Ultimatum", "2007"],
     ["밀양", "", "2007", "", "", "〈언플러그드바바〉 〈눈발〉 인터뷰 (2017.03) — 감독이 추천해 〈눈발〉을 준비하며 참고"],
@@ -202,7 +204,7 @@ const picks = {
     ["리플리", "The Talented Mr.Ripley", "1999"],
     ["셀러브리티", "Celebrity", "1998"],
     ["8월의 크리스마스", "", "1998", "https://www.youtube.com/watch?v=qZ0Bi28GIfM&t=2670s", "", "V LIVE 〈배우What수다〉 부산국제영화제 특집 (2019.10) — 처음 영화에 반한 한국 영화"],
-    ["타이타닉", "Titanic", "1997", "https://cine21.com/news/view/?mag_id=100737", "", "〈씨네21〉 [LIST] 2022.08 — 최고의 영화"],
+    ["타이타닉", "Titanic", "1997", "https://cine21.com/news/view/?mag_id=100737", "", "〈맥스무비〉 2017.04 · 〈씨네21〉 [LIST] 2022.08 — 최고의 영화"],
     ["비트", "", "1997"],
     ["첨밀밀", "甜蜜蜜", "1996", "https://www.youtube.com/watch?v=E1DcNpBpwyI&t=2833s", "", "〈아레나 옴므 플러스〉 2017.10 — 빠져 있는 홍콩 영화 · 〈백은하의 주고받고〉 2026.11 — “맨날 다시 봐요”"],
     ["중경삼림", "重慶森林", "1994", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — 중경삼림 팬 · 홍콩 미드레벨 에스컬레이터"],
@@ -211,7 +213,7 @@ const picks = {
     ["러브레터", "ラブレター", "1995", "https://jisin.jp/international/knews/1627499/", "", "〈여성자신〉 2015.06 — 홋카이도의 설경을 직접 보고 싶다며 꼽은 작품"],
     ["패왕별희", "霸王别姬", "1993"],
     ["심야식당", "深夜食堂", "2015", "https://www.harpersbazaar.co.kr/article/37253", "", "〈하퍼스 바자〉 2016.10 — 소소한 일상을 그린 이런 편안한 이야기를 해보고 싶다고"],
-    ["여인의 향기", "Scent of a Woman", "1992", "https://www.youtube.com/watch?v=bR32rRtzu1U&t=508s https://www.youtube.com/watch?v=E1DcNpBpwyI&t=2918s", "", "〈하퍼스 바자〉 2016.10 — 알 파치노처럼 사람 자체가 멋있는 배우를 좋아한다며 꼽은 영화 · V LIVE 눕방 라이브 (2016.11.04) — 인생 영화 · 〈아레나 옴므 플러스〉 2017.10 — “전에는 제 인생 영화” · 〈백은하의 주고받고〉 2026.11 — 알 파치노 · 휴대폰 이름을 ‘Scent’로"],
+    ["여인의 향기", "Scent of a Woman", "1992", "https://www.youtube.com/watch?v=bR32rRtzu1U&t=508s https://www.youtube.com/watch?v=E1DcNpBpwyI&t=2918s", "", "〈하퍼스 바자〉 2016.10 — 알 파치노처럼 사람 자체가 멋있는 배우를 좋아한다며 꼽은 영화 · V LIVE 눕방 라이브 (2016.11.04) — 인생 영화 · 〈맥스무비〉 2017.04 · 〈아레나 옴므 플러스〉 2017.10 — “전에는 제 인생 영화” · 〈백은하의 주고받고〉 2026.11 — 알 파치노 · 휴대폰 이름을 ‘Scent’로"],
     ["아이다호", "My Own Private Idaho", "1991", "https://www.youtube.com/watch?v=E1DcNpBpwyI&t=1813s", "", "〈W KOREA〉 2021.03 — “보고 너무 좋아 올릴 수밖에 없었다” (인스타그램) · 〈백은하의 주고받고〉 2026.11 — 리버 피닉스의 묘한 연약함"],
     ["천장지구", "天若有情", "1990", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — 빠져 있는 홍콩 영화"],
     ["아비정전", "阿飛正傳", "1990", "https://www.arenakorea.com/news/articleView.html?idxno=36238", "", "〈아레나 옴므 플러스〉 2017.10 — 빠져 있는 홍콩 영화"],
@@ -220,7 +222,7 @@ const picks = {
     ["뜨거운 오후", "Dog Day Afternoon", "1975", "https://www.youtube.com/watch?v=E1DcNpBpwyI&t=1820s", "", "〈맨 노블레스〉 2025.04 — 도전해보고 싶은 캐릭터 · SR타임스 2025.05 — 알 파치노가 연기한 은행 강도 같은 역할을 해보고 싶다고 · 〈백은하의 주고받고〉 2026.11 — 좋아하는 배우 알 파치노"],
     ["형사 서피코", "Serpico", "1973", "", "", "버블 (2023.01.22)"],
     ["대부", "The Godfather", "1972"],
-    ["이유없는 반항", "Rebel Without a Cause", "1955"]
+    ["이유없는 반항", "Rebel Without a Cause", "1955", "", "", "〈맥스무비〉 2017.04"]
   ],
   "음악":[
     ["행운을 빌어 줘", "원필 (DAY6)", "2022", "", "", "BH 〈A Wishful 2027〉 (2026.12.31) — 2027년 새해 첫 곡으로 고른 노래"],
@@ -293,7 +295,7 @@ const picks = {
     ["아티스트 추천", "Ludwig Göransson", "–", "", "", "버블 (2026.03.29) — 영화음악 전부 추천 · 씨너스 · 오펜하이머 주제곡"],
     ["DeBÍ TiRAR MáS FOToS (앨범)", "Bad Bunny", "2025", "", "", "버블 (2026.03.29) — 요즘 듣는 앨범"],
     ["아티스트 추천", "Bad Bunny", "–", "https://www.youtube.com/watch?v=kZ6et9sanKQ&t=1552s", "", "〈리무진서비스〉 EP.217 최근 자주 듣는 음악 (2026.05) · 버블 라이브 (2026.06.29 · 2026.08.25)"],
-    ["생각을 멈추다 보면", "최유리", "2023", "https://www.youtube.com/watch?v=YYI-fGoCGfI&t=365s", "", "〈정용화의 엘피룸〉 EP.08 (2025.05) 플레이리스트"]
+    ["생각을 멈추다 보면", "최유리", "2023", "https://www.youtube.com/watch?v=YYI-fGoCGfI&t=365s", "", "〈정용화의 엘피룸〉 EP.08 (2025.05) 플레이리스트 · 〈들어봐! 유리의 숲 2〉 EP.01 (2026.05.29) — 군대에서 많이 들은 노래"]
   ],
   "책":[
     ["성경", "", "종교", "https://www.arenakorea.com/news/articleView.html?idxno=51494", "", "〈아레나 옴므 플러스〉 2022.08 — 요즘 읽는 책 · 하루 한 장이라도 천천히"],
